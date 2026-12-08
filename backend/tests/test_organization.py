@@ -1,6 +1,8 @@
+import pytest
 from fastapi.testclient import TestClient
 
 from app.core import permissions as perm
+from app.models import Parity
 from tests.conftest import TEST_PASSWORD
 
 FACULTY = {"name": "Факультет математики та інформатики", "code": "FMI", "short_name": "ФМІ"}
@@ -110,3 +112,63 @@ def test_department_cannot_be_its_own_parent(client: TestClient, auth_headers) -
 def test_department_admin_cannot_manage_faculties(client: TestClient, auth_headers) -> None:
     headers = auth_headers(perm.DEPARTMENT_ADMIN)
     assert client.post("/api/v1/faculties", json=FACULTY, headers=headers).status_code == 403
+
+
+def test_faculty_with_lessons_in_its_groups_cannot_be_deleted(
+    client: TestClient, auth_headers, db, reference
+) -> None:
+    from app.models import ScheduleEntry, ScheduleGroup
+
+    entry = ScheduleEntry(
+        semester_id=reference["semester"],
+        subject_id=reference["subject"],
+        lesson_type_id=reference["lesson_type"],
+        pair_time_id=reference["pair1"],
+        day_of_week=1,
+        week_parity=Parity.ODD,
+    )
+    db.add(entry)
+    db.flush()
+    db.add(ScheduleGroup(entry_id=entry.id, group_id=reference["group1"]))
+    db.commit()
+
+    headers = auth_headers(perm.SUPER_ADMIN)
+    response = client.delete(f"/api/v1/faculties/{reference['faculty']}", headers=headers)
+    assert response.status_code == 409, response.text
+    assert "пов'язано 1 заняття розкладу" in response.json()["detail"]
+    # Факультет лишився на місці.
+    assert client.get(f"/api/v1/faculties/{reference['faculty']}", headers=headers).status_code == 200
+
+
+def test_department_with_lessons_in_its_groups_cannot_be_deleted(
+    client: TestClient, auth_headers, db, reference
+) -> None:
+    from app.models import ScheduleEntry, ScheduleGroup
+
+    entry = ScheduleEntry(
+        semester_id=reference["semester"],
+        subject_id=reference["subject"],
+        lesson_type_id=reference["lesson_type"],
+        pair_time_id=reference["pair1"],
+        day_of_week=1,
+        week_parity=Parity.ODD,
+    )
+    db.add(entry)
+    db.flush()
+    db.add(ScheduleGroup(entry_id=entry.id, group_id=reference["group1"]))
+    db.commit()
+
+    response = client.delete(
+        f"/api/v1/departments/{reference['department']}", headers=auth_headers(perm.SUPER_ADMIN)
+    )
+    assert response.status_code == 409, response.text
+
+
+@pytest.mark.parametrize("body", [{"name": None}, {"is_active": None}])
+def test_faculty_patch_rejects_null_for_required_fields(
+    client: TestClient, auth_headers, reference, body
+) -> None:
+    response = client.patch(
+        f"/api/v1/faculties/{reference['faculty']}", json=body, headers=auth_headers(perm.SUPER_ADMIN)
+    )
+    assert response.status_code == 422, response.text

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Перша UIkit, який включає style guide і використати його як бібліотеку UI компонентів,… · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-20" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 20 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Дизайн / макет</p>
+    <h1>Перша UIkit, який включає style guide і використати його як бібліотеку UI компонентів,…</h1>
+    <p class="ip-task">Завдання лаби 3: Перша UIkit, який включає style guide і використати його як бібліотеку UI компонентів, стилів, шрифтів, кольорів всіх сторінок застосунку - UI-дизайнер, Frontend developer</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>UI-дизайнер, Frontend developer</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>UI kit є в коді як токени <code>frontend/src/styles/tokens.css</code>: кольори, шрифти, розміри, відступи, радіуси й тіні. Компоненти використовують лише змінні, тож палітру можна змінити в одному місці. Повний style guide зі зразками компонентів — на сторінці <a href="../design-system.html">дизайн-системи</a>.</p>
+<h2>Палітра (світла тема)</h2>
+<table>
+<thead>
+<tr>
+<th>Токен</th>
+<th>Значення</th>
+<th>Роль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bg</code></td>
+<td><code>#f4f1e9</code></td>
+<td>полотно, теплий папір</td>
+</tr>
+<tr>
+<td><code>--surface</code></td>
+<td><code>#ffffff</code></td>
+<td>картки</td>
+</tr>
+<tr>
+<td><code>--text</code></td>
+<td><code>#17253c</code></td>
+<td>основний текст</td>
+</tr>
+<tr>
+<td><code>--text-soft</code></td>
+<td><code>#565f6d</code></td>
+<td>вторинний текст</td>
+</tr>
+<tr>
+<td><code>--primary</code></td>
+<td><code>#23456e</code></td>
+<td>головна дія, активний день</td>
+</tr>
+<tr>
+<td><code>--gold</code></td>
+<td><code>#95651f</code></td>
+<td>акцент, позначка «сьогодні»</td>
+</tr>
+<tr>
+<td><code>--success</code></td>
+<td><code>#256b51</code></td>
+<td>пара зараз іде</td>
+</tr>
+<tr>
+<td><code>--warning</code></td>
+<td><code>#8a5a12</code></td>
+<td>перенесення</td>
+</tr>
+<tr>
+<td><code>--danger</code></td>
+<td><code>#a63a3a</code></td>
+<td>скасування</td>
+</tr>
+<tr>
+<td><code>--type-lec</code></td>
+<td><code>#2f5d99</code></td>
+<td>лекція</td>
+</tr>
+<tr>
+<td><code>--type-lab</code></td>
+<td><code>#a8552b</code></td>
+<td>лабораторна</td>
+</tr>
+<tr>
+<td><code>--type-pract</code></td>
+<td><code>#26705d</code></td>
+<td>практичне заняття</td>
+</tr>
+<tr>
+<td><code>--type-elect</code></td>
+<td><code>#635090</code></td>
+<td>вибіркова дисципліна</td>
+</tr>
+</tbody>
+</table>
+<p>Темна тема задана через <code>light-dark()</code> у тих самих токенах; перемикач у шапці ставить <code>data-theme</code> і зберігає вибір у <code>localStorage</code>.</p>
+<h2>Типографіка й форма</h2>
+<ul>
+<li>Заголовки — Playfair Display (антиква); інтерфейс — Manrope; час і номери пар — JetBrains Mono.</li>
+<li>Шкала шрифтів: від <code>--fs-2xs</code> (12 px) до <code>--fs-3xl</code> (28–36 px, адаптивно).</li>
+<li>Відступи кратні 4 px (<code>--sp-1</code> … <code>--sp-16</code>).</li>
+<li>Радіуси: 6, 9, 12, 16, 22 px і пілюля (<code>--r-xs</code> … <code>--r-pill</code>).</li>
+</ul>
+<h2>Компоненти</h2>
+<p>Кнопки (primary, soft, ghost, danger), поля, селекти, чипи, бейджі, картки пар, таблиця занять, діалоги, меню «Дії», порожні стани, скелетони. Фокус видимий через <code>--ring</code> (<code>:focus-visible</code>); на телефоні тап-зони для іконок, дій і кнопок у таблицях піднято до 44 × 44 px (<code>design.md</code>, розділ 10).</p>
+<p><img alt="Публічний розклад, застосовані токени" src="../assets/screens/public-week.png" /></p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-19.html" rel="prev" title="Дизайн однієї зі сторінок застосунку на основі об’єктно-орієнтованого підходу (OPA —…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Дизайн однієї зі сторінок застосунку на основі об’єктно-орієнтованого підходу (OPA —…</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-20" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-21.html" rel="next" title="Мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту, які…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту, які…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

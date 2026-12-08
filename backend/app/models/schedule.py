@@ -5,10 +5,12 @@ from sqlalchemy import (
     Date,
     Enum,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
     UniqueConstraint,
+    text,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -41,10 +43,14 @@ class ScheduleEntry(Base, TimestampMixin):
     кількох груп/викладачів/аудиторій (ТЗ, розділи 20-28)."""
 
     __tablename__ = "schedule_entries"
+    __table_args__ = (
+        # Пошук конфліктів і зайнятих слотів: семестр + день + пара.
+        Index("ix_schedule_entries_semester_day_pair", "semester_id", "day_of_week", "pair_time_id"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     semester_id: Mapped[int] = mapped_column(
-        ForeignKey("semesters.id", ondelete="CASCADE"), nullable=False, index=True
+        ForeignKey("semesters.id", ondelete="CASCADE"), nullable=False
     )
     subject_id: Mapped[int] = mapped_column(
         ForeignKey("subjects.id", ondelete="RESTRICT"), nullable=False, index=True
@@ -80,70 +86,90 @@ class ScheduleEntry(Base, TimestampMixin):
 
 class ScheduleTeacher(Base):
     __tablename__ = "schedule_teachers"
-    __table_args__ = (UniqueConstraint("entry_id", "teacher_id", name="uq_schedule_teacher"),)
+    __table_args__ = (
+        UniqueConstraint("entry_id", "teacher_id", name="uq_schedule_teacher"),
+        # Зворотний напрям (ресурс -> заняття) для пошуку розкладу і конфліктів.
+        Index("ix_schedule_teachers_teacher_entry", "teacher_id", "entry_id"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     entry_id: Mapped[int] = mapped_column(
         ForeignKey("schedule_entries.id", ondelete="CASCADE"), nullable=False, index=True
     )
     teacher_id: Mapped[int] = mapped_column(
-        ForeignKey("teachers.id", ondelete="RESTRICT"), nullable=False, index=True
+        ForeignKey("teachers.id", ondelete="RESTRICT"), nullable=False
     )
     entry: Mapped[ScheduleEntry] = relationship(back_populates="teachers")
 
 
 class ScheduleRoom(Base):
     __tablename__ = "schedule_rooms"
-    __table_args__ = (UniqueConstraint("entry_id", "room_id", name="uq_schedule_room"),)
+    __table_args__ = (
+        UniqueConstraint("entry_id", "room_id", name="uq_schedule_room"),
+        # Зворотний напрям (ресурс -> заняття) для пошуку розкладу і конфліктів.
+        Index("ix_schedule_rooms_room_entry", "room_id", "entry_id"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     entry_id: Mapped[int] = mapped_column(
         ForeignKey("schedule_entries.id", ondelete="CASCADE"), nullable=False, index=True
     )
     room_id: Mapped[int] = mapped_column(
-        ForeignKey("rooms.id", ondelete="RESTRICT"), nullable=False, index=True
+        ForeignKey("rooms.id", ondelete="RESTRICT"), nullable=False
     )
     entry: Mapped[ScheduleEntry] = relationship(back_populates="rooms")
 
 
 class ScheduleGroup(Base):
     __tablename__ = "schedule_groups"
-    __table_args__ = (UniqueConstraint("entry_id", "group_id", name="uq_schedule_group"),)
+    __table_args__ = (
+        UniqueConstraint("entry_id", "group_id", name="uq_schedule_group"),
+        # Зворотний напрям (ресурс -> заняття) для пошуку розкладу і конфліктів.
+        Index("ix_schedule_groups_group_entry", "group_id", "entry_id"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     entry_id: Mapped[int] = mapped_column(
         ForeignKey("schedule_entries.id", ondelete="CASCADE"), nullable=False, index=True
     )
     group_id: Mapped[int] = mapped_column(
-        ForeignKey("groups.id", ondelete="RESTRICT"), nullable=False, index=True
+        ForeignKey("groups.id", ondelete="RESTRICT"), nullable=False
     )
     entry: Mapped[ScheduleEntry] = relationship(back_populates="groups")
 
 
 class ScheduleSubgroup(Base):
     __tablename__ = "schedule_subgroups"
-    __table_args__ = (UniqueConstraint("entry_id", "subgroup_id", name="uq_schedule_subgroup"),)
+    __table_args__ = (
+        UniqueConstraint("entry_id", "subgroup_id", name="uq_schedule_subgroup"),
+        # Зворотний напрям (ресурс -> заняття) для пошуку розкладу і конфліктів.
+        Index("ix_schedule_subgroups_subgroup_entry", "subgroup_id", "entry_id"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     entry_id: Mapped[int] = mapped_column(
         ForeignKey("schedule_entries.id", ondelete="CASCADE"), nullable=False, index=True
     )
     subgroup_id: Mapped[int] = mapped_column(
-        ForeignKey("subgroups.id", ondelete="RESTRICT"), nullable=False, index=True
+        ForeignKey("subgroups.id", ondelete="RESTRICT"), nullable=False
     )
     entry: Mapped[ScheduleEntry] = relationship(back_populates="subgroups")
 
 
 class ScheduleStream(Base):
     __tablename__ = "schedule_streams"
-    __table_args__ = (UniqueConstraint("entry_id", "stream_id", name="uq_schedule_stream"),)
+    __table_args__ = (
+        UniqueConstraint("entry_id", "stream_id", name="uq_schedule_stream"),
+        # Зворотний напрям (ресурс -> заняття) для пошуку розкладу і конфліктів.
+        Index("ix_schedule_streams_stream_entry", "stream_id", "entry_id"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     entry_id: Mapped[int] = mapped_column(
         ForeignKey("schedule_entries.id", ondelete="CASCADE"), nullable=False, index=True
     )
     stream_id: Mapped[int] = mapped_column(
-        ForeignKey("streams.id", ondelete="RESTRICT"), nullable=False, index=True
+        ForeignKey("streams.id", ondelete="RESTRICT"), nullable=False
     )
     entry: Mapped[ScheduleEntry] = relationship(back_populates="streams")
 
@@ -157,10 +183,27 @@ class ScheduleException(Base, TimestampMixin):
     """
 
     __tablename__ = "schedule_exceptions"
+    __table_args__ = (
+        # Винятки конкретного заняття за датою (список винятків, сортування за датою).
+        Index("ix_schedule_exceptions_entry_on_date", "entry_id", "on_date"),
+        # Підзапити «заняття, де викладач/аудиторія — заміна/перенесення».
+        Index("ix_schedule_exceptions_new_teacher_id", "new_teacher_id"),
+        Index("ix_schedule_exceptions_new_room_id", "new_room_id"),
+        # Не більше однієї зміни основного заняття на дату (скасування, перенесення, заміна).
+        # Додаткові заняття (ADD) сюди не належать: їх кілька на дату можливі, перевіряє сервіс.
+        Index(
+            "uq_schedule_exceptions_regular_change",
+            "entry_id",
+            "on_date",
+            unique=True,
+            postgresql_where=text("action <> 'ADD'"),
+            sqlite_where=text("action <> 'ADD'"),
+        ),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     entry_id: Mapped[int] = mapped_column(
-        ForeignKey("schedule_entries.id", ondelete="CASCADE"), nullable=False, index=True
+        ForeignKey("schedule_entries.id", ondelete="CASCADE"), nullable=False
     )
     action: Mapped[ExceptionAction] = mapped_column(
         Enum(ExceptionAction, name="exception_action"), nullable=False

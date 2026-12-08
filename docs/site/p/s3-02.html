@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-02" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 2 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Дизайн / макет</p>
+    <h1>Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність</h1>
+    <p class="ip-task">Завдання лаби 3: Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність - UI-дизайнер, BA, тестувальник</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>UI-дизайнер, BA, тестувальник</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Прототип MVP складається з двох частин.</p>
+<h2>1. Клікабельний вайрфрейм-прототип</h2>
+<p><a href="../../sprint-2/wireframes-mvp.html"><code>wireframes-mvp.html</code></a>: 12 екранів, між якими можна переходити кліком по меню, вкладках і кнопках-посиланнях (маршрут: публічний розклад → вхід → керування → зміни на дату → довідники → семестр → експорт → журнал). Інтерактивні елементи:</p>
+<table>
+<thead>
+<tr>
+<th>Екран</th>
+<th>Що можна натиснути</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Публічний розклад</td>
+<td>перемикач «День / Тиждень»</td>
+</tr>
+<tr>
+<td>Керування → Розклад</td>
+<td>«+ Заняття» відкриває форму з попередженням про конфлікт</td>
+</tr>
+<tr>
+<td>Зміни на дату</td>
+<td>«Дії» → діалог; вибір «Скасувати / Заміна / Перенести» змінює поля форми</td>
+</tr>
+<tr>
+<td>Дані</td>
+<td>вкладки «Викладачі» / «Дзвінки»</td>
+</tr>
+<tr>
+<td>Групи</td>
+<td>«+ Додати групу» (курс з назви)</td>
+</tr>
+<tr>
+<td>Кафедри</td>
+<td>🗑 відкриває попередження про каскадне видалення</td>
+</tr>
+<tr>
+<td>Користувачі</td>
+<td>«Редагувати» відкриває ролі з областю</td>
+</tr>
+<tr>
+<td>Семестр</td>
+<td>«Змінити дати»</td>
+</tr>
+<tr>
+<td>Експорт</td>
+<td>вибір груп, лічильник, активація кнопки</td>
+</tr>
+<tr>
+<td>Журнал дій</td>
+<td>фільтри за типом події</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Працюючий застосунок (SPA)</h2>
+<p>Інтерактивну частину MVP реалізовано як SPA на React + Vite + TypeScript у каталозі <code>frontend/</code>, додано в коміті <code>86093de</code> від 19.10.2026. Запускається в Docker (<code>docker compose up</code>), адреса <code>http://localhost:5180</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Інтерактивний елемент</th>
+<th>Компонент</th>
+<th>Що перевіряє автотест</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Вибір групи й підгрупи, перемикач «день / тиждень»</td>
+<td><code>pages/SchedulePage.tsx</code></td>
+<td><code>SchedulePage.test.tsx</code>: перемикання підгрупи; у режимі дня стрілки рухають на один день</td>
+</tr>
+<tr>
+<td>Картка пари, підсвітка пари, що триває зараз, позначка заміни, скасована пара</td>
+<td><code>components/LessonCard.tsx</code></td>
+<td><code>LessonCard.test.tsx</code></td>
+</tr>
+<tr>
+<td>Сітка тижня і смуга днів</td>
+<td><code>components/WeekGrid.tsx</code>, <code>components/DayStrip.tsx</code></td>
+<td><code>WeekGrid.test.tsx</code>, <code>DayStrip.test.tsx</code></td>
+</tr>
+<tr>
+<td>Форма заняття з перевіркою конфліктів до збереження</td>
+<td><code>components/LessonForm.tsx</code></td>
+<td>конфлікт перевіряє backend: <code>test_schedule_api.py::test_room_conflict_blocks_without_override</code></td>
+</tr>
+<tr>
+<td>Зміна на дату: вкладка «Зміни на дату» (<code>/changes</code>), «Дії» → «Заміна / перенесення»</td>
+<td><code>pages/DispatcherPage.tsx</code>, <code>components/ExceptionForm.tsx</code></td>
+<td>логіку перевіряє <code>test_schedule_changes_api.py</code></td>
+</tr>
+<tr>
+<td>Призначення ролей чіпами з областю дії</td>
+<td><code>pages/UsersPage.tsx</code></td>
+<td><code>UsersPage.test.tsx</code></td>
+</tr>
+<tr>
+<td>Підтвердження видалення з переліком наслідків</td>
+<td><code>components/DeleteImpactDialog.tsx</code></td>
+<td><code>DeleteImpactDialog.test.tsx</code></td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Зміни на дату: форма скасування, заміни чи перенесення" src="../assets/screens/admin-change-form.png" /></p>
+<p>Тести фронтенду: 15 файлів; за прогоном 08.12.2026 проходять 85 тестів. Ручні сценарії форм: TC-03…TC-07 у <code>s3-29</code>. Структура: <a href="../design.html">Дизайн</a>, розділи 6 і 7.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-01.html" rel="prev" title="Всі мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту,…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Всі мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту,…</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-02" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-03.html" rel="next" title="Описати вимоги використовуючи Use case specification (декілька use case для перших,…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Описати вимоги використовуючи Use case specification (декілька use case для перших,…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

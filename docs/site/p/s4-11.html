@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Створити реєстр ризиків (Risk register) · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-11" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 11 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Шаблон / таблиця</p>
+    <h1>Створити реєстр ризиків (Risk register)</h1>
+    <p class="ip-task">Завдання Лаби 6: створити реєстр ризиків (Risk register) - PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Реєстр ризиків</h2>
+<p>Оцінка: ймовірність (1–5) × вплив (1–5). Бал 15 і вище — високий ризик (<code>risk-change.md</code>, розділ 1). Колонка «11.11» — оцінка з версії 1.1 джерела. Колонка «08.12» — переоцінка після змін 25–26.11: вона є пропозицією PM, поки він її не підтвердить.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ризик</th>
+<th>Категорія</th>
+<th>11.11: Ймов. × Вплив = Бал</th>
+<th>08.12: Ймов. × Вплив = Бал</th>
+<th>Статус 08.12</th>
+<th>Відповідь</th>
+<th>Власник</th>
+<th>Чому змінено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>Немає окремого PM і QA; ролі перетинаються</td>
+<td>Команда</td>
+<td>3 × 4 = 12</td>
+<td>3 × 4 = 12</td>
+<td>активний</td>
+<td>RACI, перехресне тестування, рев'ю ментора</td>
+<td>Team Lead</td>
+<td>без змін: розподіл ролей не змінився; автотестів стало більше</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>Нечіткі відповіді замовника</td>
+<td>Вимоги</td>
+<td>4 × 4 = 16</td>
+<td>4 × 4 = 16</td>
+<td>активний</td>
+<td>припущення в документах, ітеративні демо</td>
+<td>БА</td>
+<td>без змін: відповідей замовника в джерелах немає; зміни 25–26.11 (ієрархія, Excel) зроблено без письмового погодження</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td>Складність парності й конфліктів</td>
+<td>Технічні</td>
+<td>4 × 5 = 20</td>
+<td>3 × 5 = 15</td>
+<td>знижено</td>
+<td>окремий сервіс, тести на всі комбінації, міграція 0006</td>
+<td>техлід</td>
+<td>ймовірність знижено: є тести на парність і на зміни на дату; але RV-03 (разова заміна діяла на всіх датах) показав, що такий дефект реальний, тому вплив і бал високі</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>Переробка через зміну вимог</td>
+<td>Вимоги</td>
+<td>3 × 4 = 12</td>
+<td>4 × 4 = 16</td>
+<td>активний</td>
+<td>журнал змін, межі MVP</td>
+<td>PM</td>
+<td>ймовірність зросла: 25–26.11 внесено 8 змін (CH-07…CH-14), частина поза описом ролей (ієрархія з областю дії), і лише частина записана в журналі</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>Docker-середовище не стартує</td>
+<td>Технічні</td>
+<td>3 × 4 = 12</td>
+<td>3 × 4 = 12</td>
+<td>активний</td>
+<td>healthchecks, README, повторний прогін</td>
+<td>DevOps</td>
+<td>ймовірність не знижено: після 18.11 змінено міграції 0004–0006 і <code>entrypoint.sh</code>, повного прогону <code>docker compose</code> після змін немає</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>Втрата даних при рестарті</td>
+<td>Технічні</td>
+<td>2 × 5 = 10</td>
+<td>2 × 5 = 10</td>
+<td>знижено</td>
+<td>том <code>rozklad_pgdata</code>, міграції, seed лише в порожню БД</td>
+<td>DevOps</td>
+<td>без змін за ймовірністю; міграція 0006 додає обмеження на звичайні зміни, тому дані з дублями можуть зірвати її (є тест <code>test_migration_0006.py</code>)</td>
+</tr>
+<tr>
+<td>R-07</td>
+<td>Неповне тестування</td>
+<td>Якість</td>
+<td>3 × 4 = 12</td>
+<td>3 × 4 = 12</td>
+<td>контроль</td>
+<td>RTM, чек-листи, тести</td>
+<td>QA</td>
+<td>без змін: автотестів 535 і 85, але ручні TC-01…TC-12 востаннє пройдено 18.11, після 25–26.11 їх не перепрогнано; E2E немає</td>
+</tr>
+<tr>
+<td>R-08</td>
+<td>Нереалістичний обсяг Excel</td>
+<td>Технічні</td>
+<td>2 × 4 = 8</td>
+<td>2 × 4 = 8</td>
+<td>знижено</td>
+<td>обмеження MVP, тести на 1–15 груп</td>
+<td>PM</td>
+<td>без змін: формат переписано під паперовий вигляд, його покривають <code>test_excel_service</code> (44) і <code>test_export_api</code> (14)</td>
+</tr>
+<tr>
+<td>R-09</td>
+<td>Відсутня історія в Jira</td>
+<td>Процес</td>
+<td>4 × 2 = 8</td>
+<td>4 × 2 = 8</td>
+<td>прийнято</td>
+<td>Jira ROZ створено 08.12, беклог перенесено</td>
+<td>PM</td>
+<td>Jira створено 08.12</td>
+</tr>
+<tr>
+<td>R-10</td>
+<td>Сумісність на мобільних</td>
+<td>Якість</td>
+<td>2 × 4 = 8</td>
+<td>2 × 4 = 8</td>
+<td>знижено</td>
+<td>mobile-first, ручний прогін 360–430 px</td>
+<td>UI/UX</td>
+<td>без змін за оцінкою; після 26.11 змінено ComboBox і публічні сторінки, прогін 390×844 після змін не виконано</td>
+</tr>
+<tr>
+<td>R-11</td>
+<td>Незакомічена робота 25–26.11</td>
+<td>Процес</td>
+<td>—</td>
+<td>3 × 4 = 12</td>
+<td>активний</td>
+<td>закомітити в гілку з PR; резервна копія робочої копії</td>
+<td>Team Lead</td>
+<td>новий ризик: інкремент є лише в робочій копії (на 08.12 — 79 змінених файлів і 67 нових записів у <code>git status</code>), історія git його не містить</td>
+</tr>
+</tbody>
+</table>
+<p>Категорії в колонці — угруповання з <a href="s4-10.html">s4-10</a>. У джерелі їх не було.</p>
+<p>Високі ризики після переоцінки 08.12: <strong>R-02 (16)</strong>, <strong>R-04 (16)</strong>, <strong>R-03 (15)</strong>. Раніше високим був R-03 (20).</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-10.html" rel="prev" title="Визначити вплив категорій ризику і ймовірність їх впливу"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Визначити вплив категорій ризику і ймовірність їх впливу</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-11" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-12.html" rel="next" title="Створити журнал змін (Change log)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Створити журнал змін (Change log)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

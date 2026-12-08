@@ -11,10 +11,34 @@ from sqlalchemy.orm import Session
 from app.api.deps import require_permission
 from app.core import permissions
 from app.core.database import get_db
+from app.core.scope import can_manage_user, scope_for
 from app.models import AuditLog, User
 
 router = APIRouter(prefix="/audit", tags=["audit"])
 view_perm = require_permission(permissions.AUDIT_VIEW)
+
+
+def _visible_user_ids(db: Session, actor: User) -> set[int]:
+    """Користувачі, записи яких бачить actor: він сам і ті, кого він може керувати.
+
+    Користувач «під керуванням» — це кожна його роль, яку actor міг би видати
+    (та сама перевірка, що й для редагування). Одна чужа роль виключає всього користувача,
+    тому роль видатного рівня (наприклад, головний адмін) не виходить назовні через
+    іншу, дрібнішу роль того ж користувача.
+    """
+    visible = {actor.id}
+    visible.update(user.id for user in db.scalars(select(User)) if can_manage_user(db, actor, user))
+    return visible
+
+
+def _restrict_to_scope(stmt, db: Session, actor: User):
+    """Не глобальний актор бачить записи лише про себе і про користувачів, якими керує.
+
+    Записи без користувача (системні) бачить лише глобальна область.
+    """
+    if scope_for(actor, permissions.AUDIT_VIEW).is_global:
+        return stmt
+    return stmt.where(AuditLog.user_id.in_(sorted(_visible_user_ids(db, actor))))
 
 
 class AuditLogRead(BaseModel):
@@ -38,9 +62,10 @@ def list_logs(
     limit: int = Query(default=100, ge=1, le=500),
     offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),
-    _=Depends(view_perm),
+    actor: User = Depends(view_perm),
 ) -> list[AuditLogRead]:
     stmt = select(AuditLog).order_by(AuditLog.id.desc())
+    stmt = _restrict_to_scope(stmt, db, actor)
     if action:
         stmt = stmt.where(AuditLog.action == action)
     if entity_type:

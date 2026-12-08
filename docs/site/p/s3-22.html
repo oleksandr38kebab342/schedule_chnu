@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії… · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-22" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 22 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Jira / трекер</p>
+    <h1>Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії…</h1>
+    <p class="ip-task">Завдання Лаби 5: Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії користувача, задачі, інші елементи беклогу. Заповнити поля в різних типах задач (назву, специфікацію історії користувача, критерії прийнятності, оцінки і інші поля) - PM, BA</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM, BA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Roadmap і декомпозиція вимог у Jira</h2>
+<p>У Jira-проєкті ROZ є 7 епіків з датами на Timeline, 15 історій з описом, критеріями приймання, пріоритетом, Story Points, оцінкою і терміном, а також декомпозиція на Task і Bug.</p>
+<p><img alt="Roadmap (Timeline) у Jira" src="../assets/screens/jira-timeline.jpg" /></p>
+<h2>Що заповнено в кожній історії</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Назва і опис</td>
+<td>формула «Як…, я хочу…, щоб…» з текстом історії</td>
+</tr>
+<tr>
+<td>Критерії приймання (AC)</td>
+<td>2–4 критерії в описі кожної історії</td>
+</tr>
+<tr>
+<td>Пріоритет</td>
+<td>Must / Should з беклогу</td>
+</tr>
+<tr>
+<td>Story Points</td>
+<td>3, 5 або 8</td>
+</tr>
+<tr>
+<td>Original Estimate</td>
+<td>PERT-оцінка E в годинах (див. <a href="s4-15.html">s4-15</a>)</td>
+</tr>
+<tr>
+<td>Термін (due date)</td>
+<td>заповнено</td>
+</tr>
+<tr>
+<td>Епік</td>
+<td>прив'язка до одного з E-01…E-07</td>
+</tr>
+</tbody>
+</table>
+<h2>Історії в Jira</h2>
+<p>Ключі ROZ-8…ROZ-22 відповідають US-01…US-15.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Історія</th>
+<th>Епік</th>
+<th style="text-align: right;">SP</th>
+<th>Спринт</th>
+<th style="text-align: right;">AC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>Керувати факультетами й кафедрами</td>
+<td>E-01 Довідники</td>
+<td style="text-align: right;">5</td>
+<td>ROZ Спринт 2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>Додавати викладачів і прив'язувати до кафедр</td>
+<td>E-01 Довідники</td>
+<td style="text-align: right;">5</td>
+<td>ROZ Спринт 2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>Створювати групи й підгрупи</td>
+<td>E-01 Довідники</td>
+<td style="text-align: right;">3</td>
+<td>ROZ Спринт 2</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>Задати семестр і парність першого тижня</td>
+<td>E-02 Календар</td>
+<td style="text-align: right;">5</td>
+<td>ROZ Спринт 2</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>US-05</td>
+<td>Створити заняття з кількома ресурсами</td>
+<td>E-03 Розклад</td>
+<td style="text-align: right;">8</td>
+<td>ROZ Спринт 3</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td>Бачити конфлікт до збереження</td>
+<td>E-04 Конфлікти</td>
+<td style="text-align: right;">8</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>US-07</td>
+<td>Зберегти пару попри конфлікт із причиною</td>
+<td>E-04 Конфлікти</td>
+<td style="text-align: right;">5</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>US-08</td>
+<td>Перенести, скасувати, замінити пару на дату</td>
+<td>E-04 Конфлікти</td>
+<td style="text-align: right;">8</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>US-09</td>
+<td>Переглянути розклад групи без входу</td>
+<td>E-05 Публічний розклад</td>
+<td style="text-align: right;">8</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>US-10</td>
+<td>Мобільний екран «Сьогодні»</td>
+<td>E-05 Публічний розклад</td>
+<td style="text-align: right;">5</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>US-11</td>
+<td>Особистий розклад викладача і заміни</td>
+<td>E-05 Публічний розклад</td>
+<td style="text-align: right;">5</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>US-12</td>
+<td>Експортувати Excel для друку</td>
+<td>E-06 Excel</td>
+<td style="text-align: right;">8</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td>US-13</td>
+<td>Керувати користувачами й ролями</td>
+<td>E-07 Адмін</td>
+<td style="text-align: right;">5</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>US-14</td>
+<td>Бачити журнал дій</td>
+<td>E-07 Адмін</td>
+<td style="text-align: right;">5</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>US-15</td>
+<td>Тести й RTM для перевірки вимог</td>
+<td>E-07 Адмін</td>
+<td style="text-align: right;">8</td>
+<td>ROZ Спринт 4</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Сума SP за спринтами: 18 (Спринт 2), 8 (Спринт 3), 65 (Спринт 4), разом 91.</p>
+<h2>Декомпозиція</h2>
+<ul>
+<li>8 нефункціональних вимог як Task з міткою <code>nfr</code> (див. <a href="s3-10.html">s3-10</a>);</li>
+<li>11 задач артефактів спринтів 1–4 з міткою <code>docs</code>;</li>
+<li>9 задач Спринту 5 (S5-1…S5-9, див. <a href="s4-19.html">s4-19</a>);</li>
+<li>13 дефектів як Bug (див. <a href="s4-09.html">s4-09</a>).</li>
+</ul>
+<p>Тексти AC — також на картках <a href="s3-12.html">s3-12</a> і в <a href="https://chnu-team-trvos159.atlassian.net/wiki/spaces/ROZ">Confluence</a>.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-21.html" rel="prev" title="Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та…</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-22" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-23.html" rel="next" title="Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

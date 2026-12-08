@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jira та Scrum: мапінг · Документація проєкту</title>
+<meta name="description" content="Jira та Scrum: мапінг — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group" open><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html" class="is-active">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Jira та Scrum: мапінг</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 2 · Управління</p>
+<h1>Jira та Scrum: мапінг</h1>
+<p class="page-head__lead">Структура борду, епіки, історії та імпорт беклогу.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Спринт 2–4 · PM · 18.11.2026</strong></p>
+<h2>1. Стан Jira</h2>
+<p><strong>Проєкт у Jira Software Cloud не створено; Confluence не ведеться.</strong></p>
+<p>Ця сторінка — <strong>мапінг</strong>, за яким беклог переноситься в Jira: створити проєкт,
+епіки, історії та заповнити поля. Задачі створюються з поточними датами. Якщо
+Jira вже існує, її поточний стан не є частиною цього репозиторію.</p>
+<p><a id="scrum"></a></p>
+<h2>2. Налаштування проєкту</h2>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Продукт</td>
+<td>Jira Software Cloud</td>
+</tr>
+<tr>
+<td>Тип проєкту</td>
+<td><strong>Company-managed Scrum</strong> (не Team-managed)</td>
+</tr>
+<tr>
+<td>Назва</td>
+<td><code>Rozklad CHNU</code></td>
+</tr>
+<tr>
+<td>Ключ</td>
+<td><code>ROZ</code></td>
+</tr>
+<tr>
+<td>Борд</td>
+<td>Scrum, колонки: To Do · In Progress · In Review · Done</td>
+</tr>
+<tr>
+<td>Спринти</td>
+<td>2 тижні, за графіком курсу</td>
+</tr>
+<tr>
+<td>Оцінка</td>
+<td>Story points (Fibonacci)</td>
+</tr>
+<tr>
+<td>Епіки</td>
+<td>E-01…E-07 (див. нижче)</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Типи задач і поля</h2>
+<table>
+<thead>
+<tr>
+<th>Тип</th>
+<th>Використання</th>
+<th>Обов'язкові поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic</td>
+<td>великий блок продукту</td>
+<td>summary, owner</td>
+</tr>
+<tr>
+<td>Story</td>
+<td>користувацька історія</td>
+<td>summary, description, AC, SP, epic</td>
+</tr>
+<tr>
+<td>Task</td>
+<td>технічна/дослідницька робота</td>
+<td>summary, estimate, epic</td>
+</tr>
+<tr>
+<td>Bug</td>
+<td>дефект</td>
+<td>steps, expected/actual, severity</td>
+</tr>
+<tr>
+<td>Sub-task</td>
+<td>декомпозиція</td>
+<td>summary, assignee</td>
+</tr>
+</tbody>
+</table>
+<p>Додаткові поля: <code>Acceptance Criteria</code>, <code>Sprint</code>, <code>Story Points</code>, <code>Priority</code>,
+<code>Component</code> (backend/frontend/docs), <code>Risk</code>.</p>
+<p><a id="mapping"></a></p>
+<h2>4. Епіки та історії</h2>
+<table>
+<thead>
+<tr>
+<th>Епік</th>
+<th>Історії</th>
+<th>Jira-ключ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01 Довідники</td>
+<td>US-01…US-03</td>
+<td><em>не створено</em></td>
+</tr>
+<tr>
+<td>E-02 Календар</td>
+<td>US-04</td>
+<td><em>не створено</em></td>
+</tr>
+<tr>
+<td>E-03 Ядро розкладу</td>
+<td>US-05</td>
+<td><em>не створено</em></td>
+</tr>
+<tr>
+<td>E-04 Конфлікти/зміни</td>
+<td>US-06…US-08</td>
+<td><em>не створено</em></td>
+</tr>
+<tr>
+<td>E-05 Публічний перегляд</td>
+<td>US-09…US-11</td>
+<td><em>не створено</em></td>
+</tr>
+<tr>
+<td>E-06 Excel</td>
+<td>US-12</td>
+<td><em>не створено</em></td>
+</tr>
+<tr>
+<td>E-07 Адмін/безпека</td>
+<td>US-13…US-15</td>
+<td><em>не створено</em></td>
+</tr>
+</tbody>
+</table>
+<p>Повні історії, пріоритети та оцінки — у <a href="backlog.html#stories">беклозі</a>.</p>
+<p><a id="sprints"></a></p>
+<h2>5. Мапінг спринтів</h2>
+<table>
+<thead>
+<tr>
+<th>Спринт</th>
+<th>Sprint goal</th>
+<th>Історії</th>
+<th>Статус у Jira</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>каркас, вимоги, дизайн</td>
+<td>US-01…US-04</td>
+<td>не заводився</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ядро розкладу</td>
+<td>US-05, US-09</td>
+<td>не заводився</td>
+</tr>
+<tr>
+<td>4</td>
+<td>конфлікти, зміни, Excel</td>
+<td>US-06…US-15</td>
+<td>не заводився</td>
+</tr>
+<tr>
+<td>5</td>
+<td>регресія, демо</td>
+<td>фіналізація</td>
+<td>не заводився</td>
+</tr>
+</tbody>
+</table>
+<p><a id="confluence"></a></p>
+<h2>6. Confluence</h2>
+<p>Структура простору (якщо створювати вперед):</p>
+<pre><code class="language-text">Rozklad CHNU
+├── 00 Огляд проєкту
+├── 01 Вимоги та межі
+├── 02 Архітектура
+├── 03 Дизайн
+├── 04 Беклог і оцінки
+├── 05 Тестування
+├── 06 Ризики та зміни
+└── 07 Демо та захист
+</code></pre>
+<p>Кожна сторінка має посилання на відповідний HTML-артефакт цього сайту.
+Історії в Jira можуть посилатися на Confluence через <code>Remote Link</code>; це
+робиться <strong>вперед</strong>, з поточними датами.</p>
+<h2>7. Перенесення беклогу у Jira</h2>
+<ol>
+<li>Створити Company-managed Scrum проєкт.</li>
+<li>Створити епіки E-01…E-07.</li>
+<li>Додати історії з <a href="backlog.html">беклогу</a>; заповнити Summary, Description,
+   Acceptance Criteria, Story Points, Epic.</li>
+<li>Створити Sprint 5 (поточний) і додати незавершені задачі.</li>
+<li>Минулі спринти 2–4 створити як спринти з поточною датою; дати старту і
+   завершення минулими датами не підставляти.</li>
+<li>Додати посилання на цей сайт у полі Description або Remote Link.</li>
+</ol>
+<p>Готовий орієнтовний CSV для ручного створення/імпорту:
+<a href="assets/jira-backlog.csv"><code>jira-backlog.csv</code></a>. У ньому <strong>немає дат створення</strong> —
+лише епіки, історії, пріоритети, оцінки й спринти.</p>
+<h2>8. Роль Jira в проєкті</h2>
+<ul>
+<li>Джерело правди — репозиторій (код, тести, документація); Jira є трекером.</li>
+<li>Борд створюється вперед, а мапінг із цієї сторінки використовується для його
+  наповнення.</li>
+</ul>
+<h2>9. Trello / органайзер</h2>
+<p>Структура робочого простору (документально):</p>
+<pre><code class="language-text">Backlog | Sprint | In Progress | Review | Done
+</code></pre>
+<p>Фактична дошка Trello не є частиною репозиторію.</p>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

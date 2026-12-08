@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вимоги та Vision &amp; Scope · Документація проєкту</title>
+<meta name="description" content="Вимоги та Vision &amp; Scope — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group" open><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html" class="is-active">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Вимоги та Vision &amp; Scope</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 2 · Вимоги</p>
+<h1>Вимоги та Vision &amp; Scope</h1>
+<p class="page-head__lead">FR/NFR, бізнес-правила, use cases, критерії приймання.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Спринт 2–3 · БА + QA + техлід · версія 1.1 · 04.11.2026</strong></p>
+<p>Джерела: <code>tehnichne_zavdannya_online_rozklad.md</code> (розділи 3–42, 93–113),
+<a href="koncepciya-produktu.html">концепція</a>, <a href="personas.html">персони</a>,
+<a href="backlog.html">беклог</a>, <a href="quality.html">тести</a>.</p>
+<p><a id="vision"></a></p>
+<h2>1. Vision &amp; Scope</h2>
+<h3>1.1. Бачення</h3>
+<p>Для диспетчерів, викладачів і студентів університету, яким потрібен надійний
+актуальний розклад, <strong>Інформаційна система управління та відображення
+навчального розкладу</strong> — це вебзастосунок, що формує, перевіряє на конфлікти
+й показує розклад з урахуванням підгруп, потоків, парності тижнів і винятків.
+На відміну від розрізнених Excel/Word-файлів, система виявляє конфлікт до
+збереження, веде журнал змін, зручна на телефоні та вивантажує Excel «як для
+друку».</p>
+<h3>1.2. Межі</h3>
+<table>
+<thead>
+<tr>
+<th>У скоупі MVP</th>
+<th>Поза скоупом</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>довідники, календар, ядро розкладу</td>
+<td>автогенерація розкладу</td>
+</tr>
+<tr>
+<td>конфлікти, override, audit</td>
+<td>Telegram-бот, push</td>
+</tr>
+<tr>
+<td>точкові зміни (cancel/move/replace)</td>
+<td>SSO/LDAP</td>
+</tr>
+<tr>
+<td>публічний перегляд, Excel</td>
+<td>мобільний застосунок, LMS</td>
+</tr>
+<tr>
+<td>RBAC, адмінка, Docker</td>
+<td>імпорт з Excel (майбутнє)</td>
+</tr>
+</tbody>
+</table>
+<h3>1.3. Користувачі</h3>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Основна мета</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Суперадміністратор</td>
+<td>керувати всім, включаючи права й аудит</td>
+</tr>
+<tr>
+<td>Головний адміністратор</td>
+<td>керувати навчальною структурою</td>
+</tr>
+<tr>
+<td>Адміністратор факультету / кафедри</td>
+<td>керувати своїм підрозділом</td>
+</tr>
+<tr>
+<td>Диспетчер</td>
+<td>складати й правити розклад</td>
+</tr>
+<tr>
+<td>Викладач</td>
+<td>бачити особистий розклад і зміни</td>
+</tr>
+<tr>
+<td>Студент</td>
+<td>бачити розклад групи / підгрупи / потоку без входу</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Функціональні вимоги</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Вимога</th>
+<th>Пріоритет</th>
+<th>Реалізація / доказ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01</td>
+<td>CRUD факультетів, кафедр, викладачів, груп, підгруп, потоків</td>
+<td>Must</td>
+<td><code>/data</code>, <code>/groups</code>, <code>/departments</code>; <code>test_reference_api.py</code></td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>Дисципліни, типи занять, корпуси, аудиторії, час пар</td>
+<td>Must</td>
+<td><code>/data</code>; <code>test_reference_api.py</code></td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>Академічні роки, семестри, генерація тижнів</td>
+<td>Must</td>
+<td><code>/semester</code>; <code>test_calendar_service.py</code></td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>Створення/редагування/видалення заняття з кількома аудиторіями</td>
+<td>Must</td>
+<td><code>/dispatcher</code>; <code>test_schedule_api.py</code></td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>Конфлікти групи, викладача, аудиторії, підгрупи з рівнями</td>
+<td>Must</td>
+<td><code>services/conflicts.py</code>; <code>test_conflicts_service.py</code></td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>Override лише з правом і причиною; запис в audit</td>
+<td>Must</td>
+<td><code>routes/schedule.py</code>; <code>test_schedule_changes_api.py</code></td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>Точкові зміни: скасування, перенесення, заміна</td>
+<td>Must</td>
+<td><code>/schedule/{id}/exceptions</code>; тести</td>
+</tr>
+<tr>
+<td>FR-08</td>
+<td>Публічний розклад групи/викладача/аудиторії на день/тиждень</td>
+<td>Must</td>
+<td><code>/public</code>; <code>test_public_api.py</code></td>
+</tr>
+<tr>
+<td>FR-09</td>
+<td>Мобільний перегляд «Сьогодні», підсвітка поточної пари</td>
+<td>Should</td>
+<td><code>frontend/</code>; <code>SchedulePage.test.tsx</code></td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>Excel-експорт групи/груп, Landscape, ODD/EVEN</td>
+<td>Must</td>
+<td><code>ExcelExportService</code>; <code>test_excel_service.py</code>, <code>test_export_api.py</code></td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>Redis-кеш з інвалідацією</td>
+<td>Should</td>
+<td><code>cache.py</code>; тести</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>RBAC і permission-перевірка на backend</td>
+<td>Must</td>
+<td><code>require_permission</code>; <code>test_scope_routes.py</code>, <code>test_users_api.py</code></td>
+</tr>
+<tr>
+<td>FR-13</td>
+<td>Журнал дій зі старими/новими значеннями</td>
+<td>Must</td>
+<td><code>/audit</code>; <code>test_schedule_changes_api.py</code>, <code>test_scope_routes.py</code>, <code>test_auto_audit.py</code></td>
+</tr>
+<tr>
+<td>FR-14</td>
+<td>Нормалізація назв аудиторій і природне сортування груп</td>
+<td>Must</td>
+<td><code>models/facilities.py</code>; тести</td>
+</tr>
+<tr>
+<td>FR-15</td>
+<td>Docker-розгортання з міграціями й demo seed</td>
+<td>Must</td>
+<td><code>docker-compose.yml</code>; <code>docs/sprint-5</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="nfr"></a></p>
+<h2>3. Нефункціональні вимоги</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Вимога</th>
+<th>Критерій</th>
+<th>Доказ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-01</td>
+<td>Продуктивність читання</td>
+<td>кешована відповідь ≤ 300 мс p95 (ціль)</td>
+<td>Redis, ручний прогін</td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>Безпека</td>
+<td>паролі хешуються; JWT; RBAC на backend</td>
+<td><code>auth</code>, тести</td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>Коректність календаря</td>
+<td>тижні від старту; ІІ семестр з 1</td>
+<td><code>test_calendar_service.py</code></td>
+</tr>
+<tr>
+<td>NFR-04</td>
+<td>Надійність</td>
+<td>healthchecks; міграції при старті; дані в томі</td>
+<td>Docker Compose</td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>Сумісність</td>
+<td>сучасні Chrome/Firefox/Safari; mobile 360+</td>
+<td>ручний прогін</td>
+</tr>
+<tr>
+<td>NFR-06</td>
+<td>Доступність</td>
+<td>контраст, фокус, клавіатура, aria</td>
+<td>UI-перевірка</td>
+</tr>
+<tr>
+<td>NFR-07</td>
+<td>Підтримуваність</td>
+<td>модульний моноліт, шари, тести</td>
+<td>структура <code>backend/</code></td>
+</tr>
+<tr>
+<td>NFR-08</td>
+<td>Локалізація</td>
+<td>українська UI, українські дати/тижні</td>
+<td>UI, тести дат</td>
+</tr>
+</tbody>
+</table>
+<p><a id="business-rules"></a></p>
+<h2>4. Бізнес-правила</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Правило</th>
+<th>Наслідок</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BR-01</td>
+<td>Конфлікт викладача або аудиторії — <code>ERROR</code>, блокує збереження</td>
+<td>override лише з правом і причиною</td>
+</tr>
+<tr>
+<td>BR-02</td>
+<td>Конфлікт групи/підгрупи — <code>WARNING</code></td>
+<td>зберігається з попередженням</td>
+</tr>
+<tr>
+<td>BR-03</td>
+<td><code>BOTH</code> перетинається з <code>ODD</code> і <code>EVEN</code>; <code>ODD</code> + <code>EVEN</code> не конфліктують</td>
+<td>логіка парності</td>
+</tr>
+<tr>
+<td>BR-04</td>
+<td>Тиждень рахується від дати старту семестру, не ISO</td>
+<td>номер тижня</td>
+</tr>
+<tr>
+<td>BR-05</td>
+<td>Другий семестр починає нумерацію з 1</td>
+<td>парність</td>
+</tr>
+<tr>
+<td>BR-06</td>
+<td><code>HOLIDAY</code>/<code>VACATION</code> закривають день; <code>WORKING_DAY</code> відкриває вихідний</td>
+<td>календар</td>
+</tr>
+<tr>
+<td>BR-07</td>
+<td>Назви аудиторій нормалізуються, але оригінал зберігається</td>
+<td>пошук і друк</td>
+</tr>
+<tr>
+<td>BR-08</td>
+<td>Студент бачить пари без підгрупи та своєї підгрупи; чужі — ні</td>
+<td>фільтр підгрупи</td>
+</tr>
+</tbody>
+</table>
+<p><a id="use-cases"></a></p>
+<h2>5. Use cases</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Use case</th>
+<th>Актори</th>
+<th>Основна умова успіху</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC-01</td>
+<td>Створити заняття</td>
+<td>диспетчер</td>
+<td>заняття збережено або показано конфлікт</td>
+</tr>
+<tr>
+<td>UC-02</td>
+<td>Дозволити конфлікт</td>
+<td>диспетчер з правом</td>
+<td>причина в audit, заняття збережено</td>
+</tr>
+<tr>
+<td>UC-03</td>
+<td>Перенести пару на дату</td>
+<td>диспетчер</td>
+<td>стара дата <code>MOVED_OUT</code>, нова <code>MOVED_IN</code></td>
+</tr>
+<tr>
+<td>UC-04</td>
+<td>Переглянути розклад групи</td>
+<td>студент</td>
+<td>день/тиждень з назвами, без входу</td>
+</tr>
+<tr>
+<td>UC-05</td>
+<td>Експортувати Excel</td>
+<td>диспетчер</td>
+<td><code>.xlsx</code> відкривається й друкується</td>
+</tr>
+<tr>
+<td>UC-06</td>
+<td>Керувати користувачем</td>
+<td>суперадмін</td>
+<td>роль/пароль/активність змінені</td>
+</tr>
+</tbody>
+</table>
+<h3>UC-01 — Створити заняття (скорочено)</h3>
+<p><strong>Передумова:</strong> диспетчер увійшов, семестр і довідники завантажені.</p>
+<ol>
+<li>Диспетчер відкриває «Заняття» → «+ Заняття».</li>
+<li>Обирає дисципліну, тип, пару, день, парність, аудиторію.</li>
+<li>Додає групи/підгрупи/потоки, викладачів, аудиторії.</li>
+<li>Система перевіряє конфлікти.</li>
+<li>Якщо конфліктів немає — зберігає; якщо <code>ERROR</code> — показує пояснення й
+   блокує; з правом і причиною — зберігає та пише audit.</li>
+</ol>
+<p><strong>Післяумова:</strong> заняття в розкладі; кеш інвалідовано; запис в audit.</p>
+<h2>6. Критерії приймання (високий рівень)</h2>
+<ul>
+<li>[x] Усі Must-вимоги реалізовані й покриті тестами.</li>
+<li>[x] Публічний розклад без входу; адмінка — з ролями.</li>
+<li>[x] Конфлікт блокує збереження; override — з причиною.</li>
+<li>[x] Excel експортується й відкривається.</li>
+<li>[x] Docker-стек піднімається однією командою.</li>
+<li>[x] Документація та демо-дані актуальні.</li>
+</ul>
+<h2>7. Трасування</h2>
+<p>Детальна матриця «вимога → тест» — у <a href="quality.html#rtm">Quality → RTM</a>.
+Історії та оцінки — у <a href="backlog.html">беклозі</a>.</p>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

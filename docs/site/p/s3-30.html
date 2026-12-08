@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чек-листи тестування · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-30" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 30 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Шаблон / таблиця</p>
+    <h1>Чек-листи тестування</h1>
+    <p class="ip-task">Завдання Лаби 5: чек-листи тестування ( для функціональних тестів, які не було покрито тест-кейсами в Requirements Traceability Matrix; для тестів інтерфейсу/ui тестів; для інших видів тестів, наприклад, тестів локалізації чи безпеки)</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>QA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Чек-листи тестування</h2>
+<p>Джерело — <code>quality.md</code>, розділ 5. Чек-листи охоплюють функціональні перевірки, які не покрито тест-кейсами, UI-тести і безпеку. Чек-лист локалізації — нижче, його склали за кодом і тестами.</p>
+<h3>Функціональний (для перевірок поза тест-кейсами)</h3>
+<table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRUD довідників і занять</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Конфлікти та override</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Перенесення, скасування, заміна</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Публічний перегляд</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Журнал дій</td>
+<td>виконано: розклад, довідники й користувачі (довідники й користувачі — з 08.12.2026, AU-01 у <a href="s4-09.html">s4-09</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3>UI і доступність</h3>
+<table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Контраст тексту</td>
+<td>виконано (базові рівні; повний WCAG не проводився)</td>
+</tr>
+<tr>
+<td>Фокус і клавіатура</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Тап-зони ≥ 40 px</td>
+<td>виконано (піднято до 44×44 для іконок і дій, <code>design.md</code> розділ 10)</td>
+</tr>
+<tr>
+<td>Світла і темна тема</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Mobile 360–430 px</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>aria-label для іконок</td>
+<td>виконано</td>
+</tr>
+</tbody>
+</table>
+<h3>Безпека</h3>
+<table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Паролі хешуються</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>JWT і RBAC на backend</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Немає запису через публічний роутер</td>
+<td>виконано (<code>test_public_router_is_read_only</code>)</td>
+</tr>
+<tr>
+<td>SQL-ін'єкції — ORM</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>XSS — React escape</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Текст користувача не стає формулою в Excel</td>
+<td>виконано (<code>test_export_never_stores_user_text_as_formula</code>)</td>
+</tr>
+</tbody>
+</table>
+<h3>Продуктивність</h3>
+<table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Кешована відповідь ≤ 300 мс p95</td>
+<td>виконано: p95 88–188 мс під навантаженням 50–100 користувачів (<a href="s3-31.html">s3-31</a>)</td>
+</tr>
+</tbody>
+</table>
+<h3>Локалізація (NFR-08)</h3>
+<p>Перевірено за кодом і тестами. Статуси — з перевірки: «виконано» означає, що є код або тест, який це забезпечує.</p>
+<table>
+<thead>
+<tr>
+<th>Пункт</th>
+<th>Де перевірено</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Мова сторінки — українська (<code>lang="uk"</code>)</td>
+<td><code>frontend/index.html</code></td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Назви днів тижня українською («Понеділок» …)</td>
+<td><code>frontend/src/lib/dates.ts</code>, <code>backend/app/services/excel_export.py</code></td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Дата словами: «15 жовтня», «Середа, 15 жовтня»</td>
+<td><code>dates.ts</code> (<code>formatDayMonth</code>, <code>formatLongDate</code>); <code>dates.test.ts</code> «підписує дату українською»</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>День тижня 1 = понеділок … 7 = неділя</td>
+<td><code>dates.test.ts</code> «рахує день тижня як 1=Пн…7=Нд»</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Підписи парності в картці і формі: «I Непарний», «II Парний»</td>
+<td><code>frontend/src/lib/lessons.ts</code>, <code>components/LessonForm.tsx</code></td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Підписи парності у фільтрі адмінки: «I Непарний», «II Парний», як у картках</td>
+<td><code>pages/AdminSchedulePage.tsx</code> (спільний <code>PARITY_LABEL</code>)</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Курс: «I курс», «Без курсу» в експорті</td>
+<td><code>excel_export.py</code> (<code>course_label</code>, <code>_NO_COURSE</code>)</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Назви типів занять українською</td>
+<td><code>frontend/src/lib/lessons.test.ts</code> «розпізнає типи занять»</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Сортування за українським алфавітом</td>
+<td><code>AdminSchedulePage.tsx</code> (<code>localeCompare(…, 'uk')</code>)</td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Пошук без урахування регістру кирилиці</td>
+<td><code>ComboBox.tsx</code>, <code>MultiSelect.tsx</code>, <code>Picker.tsx</code> (<code>toLocaleLowerCase('uk')</code>)</td>
+<td>виконано; автотесту немає, перевірити вручну</td>
+</tr>
+<tr>
+<td>Повідомлення про помилки українською</td>
+<td><code>backend/app/api/routes/schedule.py</code>, <code>teachers.py</code> («Групу не знайдено», «Викладач використовується у заняттях…»)</td>
+<td>виконано для перевірених маршрутів; повний перелік не звірено</td>
+</tr>
+<tr>
+<td>Нормалізація аудиторій («А.203А», «А203А», «А-203А»)</td>
+<td><code>test_reference_api.py::test_normalize_room_code_collapses_separators</code>, <code>test_public_api.py::test_room_search_ignores_separators</code></td>
+<td>виконано</td>
+</tr>
+<tr>
+<td>Часовий пояс українського календаря</td>
+<td>у коді не знайдено явного пояса</td>
+<td><strong>не перевірено</strong></td>
+</tr>
+</tbody>
+</table>
+<h3>Шаблон</h3>
+<p>Заготовка — <a href="../templates/checklists.csv">порожній шаблон</a> з колонками категорія, пункт, статус, примітка.</p>
+<p><a class="tpl-download" href="../templates/checklists.csv">Завантажити шаблон (CSV)</a></p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-29.html" rel="prev" title="Тестування: тест-кейси для тих вимог які вже розроблені, або плануються в наступний…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Тестування: тест-кейси для тих вимог які вже розроблені, або плануються в наступний…</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-30" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-31.html" rel="next" title="Use case для тестування нефункціональних вимог ( наприклад, вимог продуктивності)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Use case для тестування нефункціональних вимог ( наприклад, вимог продуктивності)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

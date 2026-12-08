@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виявлення і опис User roles · Спринт 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-1.html#s1-15" data-back>← Спринт 1</a>
+  <span class="ip-pos">Пункт 15 з 20</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 1 · Документ</p>
+    <h1>Виявлення і опис User roles</h1>
+    <p class="ip-task">Завдання лаби 2:виявлення і опис User roles -БА+ PM + UI/UX дизайнер + тімліди</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>БА+ PM + UI/UX дизайнер + тімліди</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Сім ролей за розділами 3–4 ТЗ. Перевірка прав — лише на backend. Набір прав для кожної ролі задано в <code>backend/app/core/permissions.py</code>, ієрархію й області дії — в <code>backend/app/core/scope.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Ключові права (за аналізом)</th>
+<th>Область</th>
+<th>Ключ у коді</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Суперадміністратор</td>
+<td>усі, зокрема <code>users.manage</code>, <code>roles.manage</code>, <code>settings.manage</code>, <code>audit.view</code></td>
+<td>вся система</td>
+<td><code>super_admin</code></td>
+</tr>
+<tr>
+<td>Головний адміністратор</td>
+<td>усі <code>schedule.*</code>, довідники, <code>users.manage</code>, <code>audit.view</code>; без системних налаштувань</td>
+<td>вся навчальна структура</td>
+<td><code>chief_admin</code></td>
+</tr>
+<tr>
+<td>Адміністратор факультету</td>
+<td><code>*.manage</code> довідників, <code>schedule.*</code>, <code>users.manage</code> нижчих рівнів, <code>audit.view</code></td>
+<td>свій факультет</td>
+<td><code>faculty_admin</code></td>
+</tr>
+<tr>
+<td>Адміністратор кафедри</td>
+<td><code>schedule.view</code>, <code>schedule.export</code>, <code>department.manage</code>, <code>teacher.manage</code>, <code>group.manage</code>, <code>subject.manage</code>, <code>users.manage</code> лише для викладачів кафедри</td>
+<td>своя кафедра</td>
+<td><code>department_admin</code></td>
+</tr>
+<tr>
+<td>Диспетчер розкладу</td>
+<td><code>schedule.create / edit / delete / move / cancel / override_conflict / import / export</code></td>
+<td>за призначенням</td>
+<td><code>dispatcher</code></td>
+</tr>
+<tr>
+<td>Викладач</td>
+<td><code>schedule.view</code> (особистий розклад)</td>
+<td>особистий розклад</td>
+<td><code>teacher</code></td>
+</tr>
+<tr>
+<td>Студент</td>
+<td><code>schedule.view</code></td>
+<td>своя група, підгрупа або потік</td>
+<td><code>student</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Ієрархія</h2>
+<p>Роль можна видати лише строго нижчого рівня, ніж власна. Суперадміністратор — виняток: видає будь-яку роль. Рівні (<code>ROLE_LEVELS</code> у <code>scope.py</code>): суперадмін 100, головний адмін 80, адмін факультету 60, адмін кафедри і диспетчер 40, викладач 10, студент 0.</p>
+<h2>Що змінилося під час реалізації</h2>
+<p>Порівняно з першою версією аналізу в коді права уточнено:</p>
+<ul>
+<li>окремих прав <code>teacher.view</code> і <code>room.view</code> у коді немає: перегляд розкладу викладача закрито загальним <code>schedule.view</code>;</li>
+<li>адміністратор кафедри має <code>schedule.view</code> і <code>schedule.export</code>, яких не було у першій версії таблиці;</li>
+<li>адміністратори факультету і головний адміністратор мають <code>users.manage</code> і <code>audit.view</code>; область керування користувачами обмежується факультетом (<code>scope.py</code>).</li>
+</ul>
+<p>Персони, з яких вийшли ролі, — на сторінці <a href="s1-14.html">персон</a>.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s1-14.html" rel="prev" title="Аналіз User Personas"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Аналіз User Personas</span></a>
+  <a class="ip-list" href="../sprint-1.html#s1-15" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s1-16.html" rel="next" title="Розробка Product vision"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Розробка Product vision</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

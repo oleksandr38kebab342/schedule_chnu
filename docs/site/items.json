@@ -1,0 +1,1258 @@
+[
+ {
+  "n": 0,
+  "heading": "Спринт 0. Ініціація проєкту. Бізнес-аналіз. Список завдань проекту, який повинен бути зроблений (зробіть собі копію чек-листа) - оцінюється в першому спринті - 9.09 - 23.09",
+  "intro": [],
+  "items": [
+   {
+    "id": "s0-01",
+    "text": "Налагодження комунікацій з клієнтом та всередині команди + Trello для команди- PM",
+    "title": "Налагодження комунікацій з клієнтом та всередині команди + Trello для команди",
+    "roles": "PM",
+    "kind": "meeting",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s0-02",
+    "text": "Органайзер проєкту - PM",
+    "title": "Органайзер проєкту",
+    "roles": "PM",
+    "kind": "template",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s0-03",
+    "text": "Список команд та їх учасників, ролі. - PM",
+    "title": "Список команд та їх учасників, ролі",
+    "roles": "PM",
+    "kind": "template",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s0-04",
+    "text": "Опис ідеї проєкту (концепція продукту)-БА+ PM + UI/UX дизайнер + техліди + ментор",
+    "title": "Опис ідеї проєкту (концепція продукту)",
+    "roles": "БА+ PM + UI/UX дизайнер + техліди + ментор",
+    "kind": "doc",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s0-05",
+    "text": "Stakeholder List- PM + БА",
+    "title": "Stakeholder List",
+    "roles": "PM + БА",
+    "kind": "template",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s0-06",
+    "text": "Stakeholder Onion Diagram- PM + БА",
+    "title": "Stakeholder Onion Diagram",
+    "roles": "PM + БА",
+    "kind": "diagram",
+    "lab": null,
+    "summary_of_lab": null
+   }
+  ]
+ },
+ {
+  "n": 1,
+  "heading": "Спринт 1. - 23.09 -  7.10",
+  "intro": [
+   "Список завдань проєкту, який повинен бути зроблений (зробіть собі копію чек-листа) - максимум 4 бали"
+  ],
+  "items": [
+   {
+    "id": "s1-01",
+    "text": "Завдання лаби 1: Налагодження комунікацій з клієнтом та всередині команди + Trello для команди",
+    "title": "Налагодження комунікацій з клієнтом та всередині команди + Trello для команди",
+    "roles": "PM",
+    "kind": "meeting",
+    "lab": 1,
+    "summary_of_lab": null,
+    "same_as": "s0-01"
+   },
+   {
+    "id": "s1-02",
+    "text": "Завдання лаби 1: Інтерв'ю з замовником для виявлення первинних вимог - вся команда",
+    "title": "Інтерв'ю з замовником для виявлення первинних вимог",
+    "roles": "вся команда",
+    "kind": "meeting",
+    "lab": 1,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-03",
+    "text": "Завдання лаби 1: Органайзер проєкту - PM",
+    "title": "Органайзер проєкту",
+    "roles": "PM",
+    "kind": "template",
+    "lab": 1,
+    "summary_of_lab": null,
+    "same_as": "s0-02"
+   },
+   {
+    "id": "s1-04",
+    "text": "Завдання лаби 1: Список команд та їх учасників, ролі. - PM",
+    "title": "Список команд та їх учасників, ролі",
+    "roles": "PM",
+    "kind": "template",
+    "lab": 1,
+    "summary_of_lab": null,
+    "same_as": "s0-03"
+   },
+   {
+    "id": "s1-05",
+    "text": "Завдання лаби 1: Опис ідеї проєкту (концепція продукту)-БА+ PM + UI/UX-дизайнер + тімліди",
+    "title": "Опис ідеї проєкту (концепція продукту)",
+    "roles": "БА+ PM + UI/UX-дизайнер + тімліди",
+    "kind": "doc",
+    "lab": 1,
+    "summary_of_lab": null,
+    "same_as": "s0-04"
+   },
+   {
+    "id": "s1-06",
+    "text": "Завдання лаби 1: Stakeholder List- PM + БА",
+    "title": "Stakeholder List",
+    "roles": "PM + БА",
+    "kind": "template",
+    "lab": 1,
+    "summary_of_lab": null,
+    "same_as": "s0-05"
+   },
+   {
+    "id": "s1-07",
+    "text": "Завдання лаби 1: Stakeholder Onion Diagram- PM + БА",
+    "title": "Stakeholder Onion Diagram",
+    "roles": "PM + БА",
+    "kind": "diagram",
+    "lab": 1,
+    "summary_of_lab": null,
+    "same_as": "s0-06"
+   },
+   {
+    "id": "s1-08",
+    "text": "Завдання лаби 1: Stakeholder Register- PM + БА",
+    "title": "Stakeholder Register",
+    "roles": "PM + БА",
+    "kind": "template",
+    "lab": 1,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-09",
+    "text": "Завдання лаби 1: Support Level Matrix - PM + БА",
+    "title": "Support Level Matrix",
+    "roles": "PM + БА",
+    "kind": "template",
+    "lab": 1,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-10",
+    "text": "Завдання лаби 1: Stakeholders Engegement_Communication_Plan - PM + БА",
+    "title": "Stakeholders Engegement_Communication_Plan",
+    "roles": "PM + БА",
+    "kind": "template",
+    "lab": 1,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-11",
+    "text": "Завдання лаби 2:Agenda інтерв’ю  - PM",
+    "title": "Agenda інтерв’ю",
+    "roles": "PM",
+    "kind": "template",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-12",
+    "text": "Завдання лаби 2:Follow-up інтерв’ю - PM",
+    "title": "Follow-up інтерв’ю",
+    "roles": "PM",
+    "kind": "template",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-13",
+    "text": "Завдання лаби 2:Business Objectives and Success Criteria (SMART) -БА",
+    "title": "Business Objectives and Success Criteria (SMART)",
+    "roles": "БА",
+    "kind": "doc",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-14",
+    "text": "Завдання лаби 2:Аналіз User Personas - БА + UI/UX дизайнер",
+    "title": "Аналіз User Personas",
+    "roles": "БА + UI/UX дизайнер",
+    "kind": "doc",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-15",
+    "text": "Завдання лаби 2:виявлення і опис User roles -БА+ PM + UI/UX дизайнер + тімліди",
+    "title": "Виявлення і опис User roles",
+    "roles": "БА+ PM + UI/UX дизайнер + тімліди",
+    "kind": "doc",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-16",
+    "text": "Завдання лаби 2: Розробка  Product vision- БА+ PM + UI/UX дизайнер + тімліди",
+    "title": "Розробка Product vision",
+    "roles": "БА+ PM + UI/UX дизайнер + тімліди",
+    "kind": "doc",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-17",
+    "text": "Завдання лаби 2: Розробка user story map -БА+ PM + UI/UX дизайнер + тімліди",
+    "title": "Розробка user story map",
+    "roles": "БА+ PM + UI/UX дизайнер + тімліди",
+    "kind": "doc",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-18",
+    "text": "Завдання лаби 2: варфрейми застосунку (максимально схематичні, можна на папері або Figma чи інше пз) -  UI/UX + БА",
+    "title": "Варфрейми застосунку (максимально схематичні, можна на папері або Figma чи інше пз)",
+    "roles": "UI/UX + БА",
+    "kind": "mockup",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s1-19",
+    "text": "Лаба 1",
+    "title": "Лаба 1",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 1
+   },
+   {
+    "id": "s1-20",
+    "text": "Частина роботи з розробки ПЗ: набори даних, перелік стеку технологій, міркування з дизайну архітектури, проєктування баз даних тощо (залежить від продукту) — тімлід, команда розробки.",
+    "title": "Розробка: набори даних, стек технологій, архітектура, проєктування БД",
+    "roles": "тімлід, команда розробки",
+    "kind": "dev",
+    "lab": null,
+    "summary_of_lab": null
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "heading": "Спринт 2.  Ініціація проєкту: інтеграційний менеджмент. Scope management, розробка вимог, дизайн: візуалізація вимог та дизайн системи, специфікація вимог. Agile, Scrum - максимум 4 бали - 8.10 -  21.10",
+  "intro": [],
+  "items": [
+   {
+    "id": "s2-01",
+    "text": "Завдання лаби 2: Описати бізнес-правила як окремий вид нефункціональних вимог роблять тестувальники, бізнес-аналітик та тім лід (дивись лекцію Види вимог)",
+    "title": "Бізнес-правила як окремий вид нефункціональних вимог",
+    "roles": "тестувальники, бізнес-аналітик, тімлід",
+    "kind": "doc",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-02",
+    "text": "Завдання лаби 2: діаграма BPMN або activity - роблять тестувальники і бізнес-аналітик",
+    "title": "Діаграма BPMN або activity",
+    "roles": "роблять тестувальники і бізнес-аналітик",
+    "kind": "diagram",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-03",
+    "text": "Завдання лаби 2: діаграми state-chart -  роблять тестувальники і бізнес-аналітик",
+    "title": "Діаграми state-chart",
+    "roles": "роблять тестувальники і бізнес-аналітик",
+    "kind": "diagram",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-04",
+    "text": "Завдання лаби 2: діаграми use case -   роблять тестувальники і бізнес-аналітик",
+    "title": "Діаграми use case",
+    "roles": "роблять тестувальники і бізнес-аналітик",
+    "kind": "diagram",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-05",
+    "text": "Завдання лаби 2: розробити діаграму, яка потрібна окремій команді  - роблять тестувальники і бізнес-аналітик",
+    "title": "Розробити діаграму, яка потрібна окремій команді",
+    "roles": "роблять тестувальники і бізнес-аналітик",
+    "kind": "diagram",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-06",
+    "text": "Завдання лаби 2: Презентація продукту -БА+ PM + UI/UX дизайнер + тімліди+вся команда",
+    "title": "Презентація продукту",
+    "roles": "БА+ PM + UI/UX дизайнер + тімліди+вся команда",
+    "kind": "meeting",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-07",
+    "text": "Завдання лаби 2: Vision and Scope document (БА+UI/UX дизайнер )",
+    "title": "Vision and Scope document",
+    "roles": "БА+UI/UX дизайнер",
+    "kind": "doc",
+    "lab": 2,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-08",
+    "text": "уточнити варфрейми застосунку -  UI/UX + БА",
+    "title": "Уточнити варфрейми застосунку",
+    "roles": "UI/UX + БА",
+    "kind": "mockup",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-09",
+    "text": "Завдання лаби 3: Project Charter - PM + вся команда",
+    "title": "Project Charter",
+    "roles": "PM + вся команда",
+    "kind": "doc",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-10",
+    "text": "Завдання лаби 3: діаграма Ганта для Project Charter- PM",
+    "title": "Діаграма Ганта для Project Charter",
+    "roles": "PM",
+    "kind": "diagram",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-11",
+    "text": "Завдання лаби 3: Технічні вимоги в документі Requirements - тімлід, команда розробки",
+    "title": "Технічні вимоги в документі Requirements",
+    "roles": "тімлід, команда розробки",
+    "kind": "doc",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-12",
+    "text": "Завдання лаби 3: Діаграма архітектурних компонентів - тімлід, команда розробки",
+    "title": "Діаграма архітектурних компонентів",
+    "roles": "тімлід, команда розробки",
+    "kind": "diagram",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-13",
+    "text": "Завдання лаби 3: Sequence Diagram взаємодії з API-тімлід, команда розробки",
+    "title": "Sequence Diagram взаємодії з API",
+    "roles": "тімлід, команда розробки",
+    "kind": "diagram",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-14",
+    "text": "Завдання лаби 3: Діаграма розгортання -тімлід, команда розробки",
+    "title": "Діаграма розгортання",
+    "roles": "тімлід, команда розробки",
+    "kind": "diagram",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-15",
+    "text": "Завдання лаби 3: ER-діаграми, діаграми баз даних для всіх мікросервісів  -тімлід, команда розробки",
+    "title": "ER-діаграми, діаграми баз даних для всіх мікросервісів",
+    "roles": "тімлід, команда розробки",
+    "kind": "diagram",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-16",
+    "text": "Завдання лаби 3: sitemap - UX-дизайнер, BA, Frontend developer, тестувальник",
+    "title": "Sitemap",
+    "roles": "UX-дизайнер, BA, Frontend developer, тестувальник",
+    "kind": "diagram",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-17",
+    "text": "Завдання лаби 3: user journey map -  UX-дизайнер, BA, Frontend developer, тестувальник",
+    "title": "User journey map",
+    "roles": "UX-дизайнер, BA, Frontend developer, тестувальник",
+    "kind": "diagram",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-18",
+    "text": "Завдання лаби 3: Деталізовані вайрфрейми сторінок програмного забезпечення MVP-версії продукту — UX-дизайнер, BA, тестувальник",
+    "title": "Деталізовані вайрфрейми сторінок програмного забезпечення MVP-версії продукту",
+    "roles": "UX-дизайнер, BA, тестувальник",
+    "kind": "mockup",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-19",
+    "text": "Завдання лаби 3: Дизайн однієї зі сторінок застосунку на основі об’єктно-орієнтованого підходу (OPA — фреймворк)-   UX-дизайнер, BA, команда розробки",
+    "title": "Дизайн однієї зі сторінок застосунку на основі об’єктно-орієнтованого підходу (OPA —…",
+    "roles": "UX-дизайнер, BA, команда розробки",
+    "kind": "mockup",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-20",
+    "text": "Завдання лаби 3: Перша UIkit, який включає style guide і використати його як бібліотеку UI компонентів, стилів, шрифтів, кольорів всіх сторінок застосунку - UI-дизайнер, Frontend developer",
+    "title": "Перша UIkit, який включає style guide і використати його як бібліотеку UI компонентів,…",
+    "roles": "UI-дизайнер, Frontend developer",
+    "kind": "mockup",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-21",
+    "text": "Завдання лаби 3: мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту, які необхідні для перших спринтів  UI-дизайнер",
+    "title": "Мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту, які…",
+    "roles": "UI-дизайнер",
+    "kind": "mockup",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-22",
+    "text": "Завдання лаби 3: Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність, яка необхідна для перших спринтів  UI-дизайнер, BA, тестувальник",
+    "title": "Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність, яка…",
+    "roles": "UI-дизайнер, BA, тестувальник",
+    "kind": "mockup",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-23",
+    "text": "Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного продукту та зробити налаштування, які вказані в описі завдання лаби (Обов’язково зробити тип проєкту Scrum Company, а не Team, інакше доведеться переробляти!!! в Moodle є відео!!!) - PM",
+    "title": "Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного…",
+    "roles": "PM",
+    "kind": "jira",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-24",
+    "text": "Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити декомпозицію вимог: епіки, історії користувача, додати інші елементи беклогу (дослідницькі, нефункціональні), запустити перший спринт розробки - PM, BA, тестувальник",
+    "title": "Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити…",
+    "roles": "PM, BA, тестувальник",
+    "kind": "jira",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-25",
+    "text": "Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма: презентація, есе, доповідь, звіт). В Moodle є відео!!! - PM",
+    "title": "Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма:…",
+    "roles": "PM",
+    "kind": "jira",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-26",
+    "text": "Workshop: User story format and Acceptance criteria (only for 2-5 user stories or Product Backlog items,  for example, Registration and Login that you took to the 1st Development Sprint. Обов’язково використовуйте  Index Card Generator Template (Google Sheets) — BA, QA, PM, Team Lead with developers. В Workshop бере участь вся команда",
+    "title": "Workshop: User story format and Acceptance criteria (2–5 історій)",
+    "roles": "BA, QA, PM, Team Lead, вся команда",
+    "kind": "meeting",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s2-27",
+    "text": "Лаба 2",
+    "title": "Лаба 2",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 2
+   },
+   {
+    "id": "s2-28",
+    "text": "Лаба 3 частина",
+    "title": "Лаба 3 частина",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 3
+   },
+   {
+    "id": "s2-29",
+    "text": "Частина роботи з розробки ПЗ, Development part: plan and start the 1st development sprint (1-2 user stories or Product Backlog items,  for example, Registration and Login  for the Main page of the application) - Developers and QA",
+    "title": "Розробка: план і старт першого спринту розробки",
+    "roles": "Developers and QA",
+    "kind": "dev",
+    "lab": null,
+    "summary_of_lab": null
+   }
+  ]
+ },
+ {
+  "n": 3,
+  "heading": "Спринт 3.  Планування, виконання, моніторинг, контроль проєкту. Scope management. Беклог продукту, дорожні карти продукту. Планування спринту та естімація. Планування тестування. Трекінг проєкту в Jira.  Agile, Scrum - максимум 4 бали - 22.10 -  4.11",
+  "intro": [],
+  "items": [
+   {
+    "id": "s3-01",
+    "text": "Завдання лаби 3: всі мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту, UI-дизайнер",
+    "title": "Всі мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту,…",
+    "roles": "UI-дизайнер",
+    "kind": "mockup",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-02",
+    "text": "Завдання лаби 3: Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність - UI-дизайнер, BA, тестувальник",
+    "title": "Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність",
+    "roles": "UI-дизайнер, BA, тестувальник",
+    "kind": "mockup",
+    "lab": 3,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-03",
+    "text": "Завдання лаби 4: описати вимоги використовуючи Use case specification (декілька use case для перших, поточних і планового спринтів розробки for Product Backlog items for MVP) - BA, QA, Team Lead with developers",
+    "title": "Описати вимоги використовуючи Use case specification (декілька use case для перших,…",
+    "roles": "BA, QA, Team Lead with developers",
+    "kind": "doc",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-04",
+    "text": "Завдання лаби 4: Workshop: User story format and Acceptance criteria (декілька історій користувача для перших, поточних і планового спринтів розробки). Обов’язково використовуйте  Index Card Generator Template (Google Sheets) — BA, QA, PM, Team Lead with developers. В Workshop бере участь вся команда",
+    "title": "Workshop: User story format and Acceptance criteria (кілька історій)",
+    "roles": "BA, QA, PM, Team Lead, вся команда",
+    "kind": "meeting",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-05",
+    "text": "Завдання лаби 4: Definition of Ready list (чек-лист критеріїв готовності до початку спринту) для всіх елементів беклогу — один список — PM, Scrum Master.",
+    "title": "Definition of Ready list (чек-лист критеріїв готовності до початку спринту) для всіх…",
+    "roles": "PM, Scrum Master.",
+    "kind": "template",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-06",
+    "text": "Завдання лаби 4: уточнити беклог і оновити user story map на основі результатів візуалізації вимог і нових вимог стейкхолдерів - БА, PO, PM",
+    "title": "Уточнити беклог і оновити user story map на основі результатів візуалізації вимог і…",
+    "roles": "БА, PO, PM",
+    "kind": "doc",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-07",
+    "text": "Завдання лаби 4: Грумінг беклогу — уточнення User Story Map в беклозі (епіки, історії користувача, критерії, екрани додатка, підготовка до естимації). Рекомендовано використовувати наступний шаблон:  BA,  PM, Scrum Master.",
+    "title": "Грумінг беклогу — уточнення User Story Map",
+    "roles": "BA, PM, Scrum Master",
+    "kind": "meeting",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-08",
+    "text": "Завдання лаби 4: Створення беклогу фізично. Рекомендовано використовувати наступний шаблон або Jira (проєкт для організації, тип проєкту Scrum):  BA,  PM, Scrum Master.",
+    "title": "Створення беклогу фізично",
+    "roles": "BA, PM, Scrum Master",
+    "kind": "template",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-09",
+    "text": "Завдання лаби 4: Провести воркшоп із збору та аналізу нефункціональних вимог (NFR) — BA, QA, PM, Team Lead with developers. В Workshop  бере участь вся команда.",
+    "title": "Провести воркшоп із збору та аналізу нефункціональних вимог (NFR)",
+    "roles": "BA, QA, PM, Team Lead, вся команда",
+    "kind": "meeting",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-10",
+    "text": "Завдання лаби 4: Задокументувати та додати частину нефункціональних елементів в беклог, які необхідні для перших спринтів розробки - BA, команда розробки",
+    "title": "Задокументувати та додати частину нефункціональних елементів в беклог, які необхідні…",
+    "roles": "BA, команда розробки",
+    "kind": "doc",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-11",
+    "text": "Завдання лаби 4: Sprint Pre-planning meeting (провести) - PM, Scrum Master, вся команда",
+    "title": "Sprint Pre-planning meeting (провести)",
+    "roles": "PM, Scrum Master, вся команда",
+    "kind": "meeting",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-12",
+    "text": "Завдання лаби 4: оновити беклог в шаблоні Index Card Generator Template (Google Sheets) після проведення  Sprint Pre-planning meeting - PM, BA",
+    "title": "Оновити беклог в шаблоні Index Card Generator Template (Google Sheets) після проведення…",
+    "roles": "PM, BA",
+    "kind": "template",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-13",
+    "text": "Завдання лаби 4: створити таблицю на основі шаблону - Template_story_map_estimation після проведення  Sprint Pre-planning meeting - PM, BA",
+    "title": "Створити таблицю на основі шаблону - Template_story_map_estimation після проведення …",
+    "roles": "PM, BA",
+    "kind": "template",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-14",
+    "text": "Завдання лаби 4: Definition of Done у вигляді списку в Google Таблицях для всіх елементів беклогу один список  -   PM, Scrum Master, тімлід.",
+    "title": "Definition of Done у вигляді списку в Google Таблицях для всіх елементів беклогу один…",
+    "roles": "PM, Scrum Master, тімлід.",
+    "kind": "template",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-15",
+    "text": "Завдання лаби 4: підготовка таблиці - для естімації на основі шаблону Template_3_points_estimate_var2",
+    "title": "Таблиця для естімації (Template_3_points_estimate_var2)",
+    "roles": "",
+    "kind": "template",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-16",
+    "text": "Завдання лаби 4: Початкова естимація методом відносного ранжування  (silent estimation). Необхідно провести сесію естимації елементів беклогу командою в межах Sprint Pre-planning meeting. Для початкового беклогу  ми повинні оцінити всі історії користувача в беклозі для MVP-версії. Необхідно пояснити команді, що буде оцінюватися песимістичний термін виконання завдань. Після естімації задач методом відносного ранжування необхідно всі отримані оцінки записати в картки та заповнити стовпець  Р - песимістична оцінка в таблиці естімації.",
+    "title": "Початкова естимація методом відносного ранжування (silent estimation)",
+    "roles": "вся команда",
+    "kind": "meeting",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-17",
+    "text": "Завдання лаби 4: Оцінка всіх елементів беклогу поодинці, N- номінальна оцінка- PM, Scrum Master, вся команда.",
+    "title": "Оцінка всіх елементів беклогу поодинці, N- номінальна оцінка",
+    "roles": "PM, Scrum Master, вся команда.",
+    "kind": "template",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-18",
+    "text": "Завдання лаби 4: Підготуватися і на парі взяти участь в Workshop: покер-планування -  PM, Scrum master, вся команда",
+    "title": "Підготуватися і на парі взяти участь в Workshop: покер-планування",
+    "roles": "PM, Scrum master, вся команда",
+    "kind": "meeting",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-19",
+    "text": "Завдання лаби 4: Оцінювання беклогу за допомогою покер-планування, заповнення оптимістичної оцінки - О- PM, Scrum Master, вся команда",
+    "title": "Оцінювання беклогу за допомогою покер-планування, заповнення оптимістичної оцінки - О",
+    "roles": "PM, Scrum Master, вся команда",
+    "kind": "meeting",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-20",
+    "text": "Завдання лаби 4: Дорожня карта продукту та план релізів у вигляді таблиці  - PM, Scrum Master, BA",
+    "title": "Дорожня карта продукту та план релізів у вигляді таблиці",
+    "roles": "PM, Scrum Master, BA",
+    "kind": "template",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-21",
+    "text": "Завдання Лаби 5: Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та зробити налаштування, які вказані в описі завдання лаби - PM",
+    "title": "Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та…",
+    "roles": "PM",
+    "kind": "jira",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-22",
+    "text": "Завдання Лаби 5: Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії користувача, задачі, інші елементи беклогу. Заповнити поля в різних типах задач (назву, специфікацію історії користувача, критерії прийнятності, оцінки і інші поля) - PM, BA",
+    "title": "Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії…",
+    "roles": "PM, BA",
+    "kind": "jira",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-23",
+    "text": "Завдання Лаби 5: Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні вимоги (User Stories with Acceptance Criteria) до потрібних історій користувача (“тікетів”) в Jira - PM, BA",
+    "title": "Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні…",
+    "roles": "PM, BA",
+    "kind": "jira",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-24",
+    "text": "Завдання Лаби 5: Зпроектувати, запланувати та запустити 1–2 спринти в JIRA - PM, вся команда",
+    "title": "Зпроектувати, запланувати та запустити 1–2 спринти в JIRA",
+    "roles": "PM, вся команда",
+    "kind": "jira",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-25",
+    "text": "Завдання Лаби 5: Дошка команди розробників (проєкту) в трекері Trello - PM",
+    "title": "Дошка команди розробників (проєкту) в трекері Trello",
+    "roles": "PM",
+    "kind": "jira",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-26",
+    "text": "Завдання Лаби 5: Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма: презентація, есе, доповідь, звіт) - PM",
+    "title": "Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма:…",
+    "roles": "PM",
+    "kind": "jira",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-27",
+    "text": "Завдання Лаби 5: перша версія тест-плану  - QA, PM",
+    "title": "Перша версія тест-плану",
+    "roles": "QA, PM",
+    "kind": "doc",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-28",
+    "text": "Завдання Лаби 5: перша версія матриці відповідності вимог (Requirement Traceability Matrix) QA, PM",
+    "title": "Перша версія матриці відповідності вимог (RTM)",
+    "roles": "QA, PM",
+    "kind": "template",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-29",
+    "text": "Завдання Лаби 5: тестування:  тест-кейси для тих вимог які вже розроблені, або плануються в наступний спринт  - QA",
+    "title": "Тестування: тест-кейси для тих вимог які вже розроблені, або плануються в наступний…",
+    "roles": "QA",
+    "kind": "doc",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-30",
+    "text": "Завдання Лаби 5: чек-листи тестування ( для функціональних тестів, які не було покрито тест-кейсами в Requirements Traceability Matrix; для тестів інтерфейсу/ui тестів; для інших видів тестів, наприклад, тестів локалізації чи безпеки)",
+    "title": "Чек-листи тестування",
+    "roles": "QA",
+    "kind": "template",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-31",
+    "text": "Завдання Лаби 5: use case для тестування нефункціональних вимог ( наприклад, вимог продуктивності).",
+    "title": "Use case для тестування нефункціональних вимог ( наприклад, вимог продуктивності)",
+    "roles": "QA",
+    "kind": "doc",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-32",
+    "text": "Уточнення і підтримка всіх артефактів продукту: документів (project charter, vision & scope), діаграм (всі діаграми), архітектурних схем, user story map, варфреймів, мокапів, прототипу, UIkit, беклогу продукту в Jira, тощо.",
+    "title": "Уточнення і підтримка всіх артефактів продукту",
+    "roles": "вся команда",
+    "kind": "doc",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-33",
+    "text": "Development part: plan and start the next development sprint (user stories or Product Backlog items) - Developers and QA",
+    "title": "Development part: plan and start the next development sprint (user stories or Product…",
+    "roles": "Developers and QA",
+    "kind": "dev",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-34",
+    "text": "Development part: deliver increment (result) of 1st development sprint - Developers and QA",
+    "title": "Development part: deliver increment (result) of 1st development sprint",
+    "roles": "Developers and QA",
+    "kind": "dev",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s3-35",
+    "text": "Лаба 3 (весь дизайн)",
+    "title": "Лаба 3 (весь дизайн)",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 3
+   },
+   {
+    "id": "s3-36",
+    "text": "Лаба 4 частина",
+    "title": "Лаба 4 частина",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 4
+   },
+   {
+    "id": "s3-37",
+    "text": "Лаба 5 частина",
+    "title": "Лаба 5 частина",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 5
+   }
+  ]
+ },
+ {
+  "n": 4,
+  "heading": "Спринт 4.  - Робота з беклогом. Тестування. Управління ризиками, змінами. Управління ресурсами, календарний план проєкту. Розробка програмного продукту. максимум 4 бали - 5.11 -  18.11",
+  "intro": [],
+  "items": [
+   {
+    "id": "s4-01",
+    "text": "Завдання лаби 4: описати вимоги використовуючи Use case specification (декілька use case для всіх Product Backlog items for MVP) - BA, QA, Team Lead with developers",
+    "title": "Описати вимоги використовуючи Use case specification (декілька use case для всіх…",
+    "roles": "BA, QA, Team Lead with developers",
+    "kind": "doc",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-02",
+    "text": "Завдання лаби 4: Workshop: User story format and Acceptance criteria (описати специфікації історій користувача і Acceptance criteria для всіх Product Backlog items for MVP). Обов’язково використовуйте  Index Card Generator Template (Google Sheets) — BA, QA, PM, Team Lead with developers. В Workshop бере участь вся команда",
+    "title": "Workshop: User story format and Acceptance criteria (усі історії MVP)",
+    "roles": "BA, QA, PM, Team Lead, вся команда",
+    "kind": "meeting",
+    "lab": 4,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-03",
+    "text": "Завдання лаби 5: Розрахувати відповідні значення часу виконання елементів беклогу та відхилення за формулами на основі оцінок O, P, N, наданих в лабораторній роботі та лекції та внести результати в таблицю естімації",
+    "title": "Розрахунок часу виконання елементів беклогу та відхилень (O, P, N)",
+    "roles": "PM, Scrum Master",
+    "kind": "template",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-04",
+    "text": "Завдання лаби 5: Доповнення User Story map розрахованими оцінками та розрахунки часу виконання окремих елементів беклогу та сумарних оцінок, відхилень - PM, Scrum Master",
+    "title": "Доповнення User Story map розрахованими оцінками та розрахунки часу виконання окремих…",
+    "roles": "PM, Scrum Master",
+    "kind": "template",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-05",
+    "text": "Завдання Лаби 5:готовий тест-план  - QA, PM",
+    "title": "Готовий тест-план",
+    "roles": "QA, PM",
+    "kind": "doc",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-06",
+    "text": "Завдання Лаби 5: готова матриця відповідності вимог (Requirement Traceability Matrix) QA, PM",
+    "title": "Готова матриця відповідності вимог (RTM)",
+    "roles": "QA, PM",
+    "kind": "template",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-07",
+    "text": "Завдання Лаби 5:  всі тест-кейси для MVP - QA",
+    "title": "Всі тест-кейси для MVP",
+    "roles": "QA",
+    "kind": "doc",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-08",
+    "text": "Завдання Лаби 5: Написання і виконання тестів командою QA (різні рівні і види тестування; модульні, інтеграційні) - QA + developers",
+    "title": "Написання і виконання тестів командою QA (різні рівні і види тестування; модульні,…",
+    "roles": "QA + developers",
+    "kind": "doc",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-09",
+    "text": "Завдання Лаби 5: Робота з дефектами: формування Bug report  і занесення помилок в Bug-трекер (в Jira або іншому трекері ) та в таблицю (приклад таблиці для заповнення Bug reports) - QA",
+    "title": "Робота з дефектами: формування Bug report і занесення помилок в Bug-трекер (в Jira або…",
+    "roles": "QA",
+    "kind": "template",
+    "lab": 5,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-10",
+    "text": "Завдання Лаби 6: визначити вплив категорій ризику і ймовірність їх впливу - PM",
+    "title": "Визначити вплив категорій ризику і ймовірність їх впливу",
+    "roles": "PM",
+    "kind": "doc",
+    "lab": 6,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-11",
+    "text": "Завдання Лаби 6: створити реєстр ризиків (Risk register) - PM",
+    "title": "Створити реєстр ризиків (Risk register)",
+    "roles": "PM",
+    "kind": "template",
+    "lab": 6,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-12",
+    "text": "Завдання Лаби 6: створити журнал змін (Change log) - PM",
+    "title": "Створити журнал змін (Change log)",
+    "roles": "PM",
+    "kind": "template",
+    "lab": 6,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-13",
+    "text": "Завдання Лаб 6: таблиця естімацій – Google-таблиця в форматі user story map з термінами виконання кожної задачі в годинах, з урахуванням ризиків, з сумарними термінами виконання етапів проєкту (або епіків) та сумарним часом виконання MVP-версії проєкту - PM",
+    "title": "Таблиця естімацій у форматі user story map з урахуванням ризиків",
+    "roles": "PM",
+    "kind": "template",
+    "lab": 6,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-14",
+    "text": "Завдання Лаб 6: Створення календарного плану проєкту- PM",
+    "title": "Створення календарного плану проєкту",
+    "roles": "PM",
+    "kind": "diagram",
+    "lab": 6,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-15",
+    "text": "Завдання Лаб 6: Додавання оцінок і термінів в Jira - PM",
+    "title": "Додавання оцінок і термінів в Jira",
+    "roles": "PM",
+    "kind": "jira",
+    "lab": 6,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-16",
+    "text": "Завдання Лаби 6: План управління ресурсами -PM",
+    "title": "План управління ресурсами",
+    "roles": "PM",
+    "kind": "doc",
+    "lab": 6,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-17",
+    "text": "Завдання Лаби 6: Розробка RACI-матриці - PM",
+    "title": "Розробка RACI-матриці",
+    "roles": "PM",
+    "kind": "template",
+    "lab": 6,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-18",
+    "text": "Уточнення і підтримка всіх артефактів продукту: документів (project charter, vision & scope), діаграм (всі діаграми), архітектурних схем, user story map, варфреймів, мокапів, прототипу, UIkit, беклогу продукту в Jira тощо.",
+    "title": "Уточнення і підтримка всіх артефактів продукту",
+    "roles": "вся команда",
+    "kind": "doc",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-19",
+    "text": "Development part: plan and start the next development sprint (user stories or Product Backlog items) - Developers and QA",
+    "title": "Development part: plan and start the next development sprint (user stories or Product…",
+    "roles": "Developers and QA",
+    "kind": "dev",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-20",
+    "text": "Development part: deliver increment (result) of current development sprint - Developers and QA",
+    "title": "Development part: deliver increment (result) of current development sprint",
+    "roles": "Developers and QA",
+    "kind": "dev",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s4-21",
+    "text": "Лаба 4 вся",
+    "title": "Лаба 4 вся",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 4
+   },
+   {
+    "id": "s4-22",
+    "text": "Лаба 5 вся",
+    "title": "Лаба 5 вся",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 5
+   },
+   {
+    "id": "s4-23",
+    "text": "Лаба 6",
+    "title": "Лаба 6",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 6
+   }
+  ]
+ },
+ {
+  "n": 5,
+  "heading": "Спринт 5 (останній)  — виконання, моніторинг і контроль робіт проєкту: управління вартістю, реалізація інкременту продукту з безперервною інтеграцією та постачанням (CI/CD), контроль відхилень і комунікації зі стейкхолдерами . максимум 4 бали - 19.11 -  останнє практичне заняття",
+  "intro": [],
+  "items": [
+   {
+    "id": "s5-01",
+    "text": "Завдання Лаби 7 - Список джерел фінансування",
+    "title": "Список джерел фінансування",
+    "roles": "",
+    "kind": "doc",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-02",
+    "text": "Завдання Лаби 7  - Вирішити кейс 1",
+    "title": "Вирішити кейс 1",
+    "roles": "",
+    "kind": "doc",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-03",
+    "text": "Завдання Лаби 7-Вирішити кейс 2",
+    "title": "Вирішити кейс 2",
+    "roles": "",
+    "kind": "doc",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-04",
+    "text": "Завдання Лаби 7 - Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)",
+    "title": "Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)",
+    "roles": "",
+    "kind": "template",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-05",
+    "text": "Завдання Лаби 7- Контроль вартості: аналіз освоєного обсягу",
+    "title": "Контроль вартості: аналіз освоєного обсягу",
+    "roles": "",
+    "kind": "template",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-06",
+    "text": "Завдання Лаби 7- Модель оплати, грошовий потік, окупність",
+    "title": "Модель оплати, грошовий потік, окупність",
+    "roles": "",
+    "kind": "template",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-07",
+    "text": "Завдання Лаби 7 - Середовище виконання: робочі процеси й автоматизація Jira, репозиторій і захист main, зв’язок Jira ↔ GitHub, CI на GitHub Actions, розгортання на staging, оновлена діаграма розгортання",
+    "title": "Середовище виконання: робочі процеси й автоматизація Jira, репозиторій і захист main,…",
+    "roles": "",
+    "kind": "doc",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-08",
+    "text": "Завдання Лаби 7 - Sprint Planning: ціль, беклог спринту, ємність, DoD",
+    "title": "Sprint Planning: ціль, беклог спринту, ємність, DoD",
+    "roles": "",
+    "kind": "template",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-09",
+    "text": "Завдання Лаби 7 - Виконання спринту: записи Daily, журнал перешкод, PR з code review, виконані тест-кейси, дефекти в Jira",
+    "title": "Виконання спринту: записи Daily, журнал перешкод, PR з code review, виконані…",
+    "roles": "",
+    "kind": "meeting",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-10",
+    "text": "Завдання Лаби 7 - Моніторинг і контроль: звіти Jira, аналіз відхилень за розкладом, вартістю, якістю, ризиками; журнал проблем; запити на зміни",
+    "title": "Моніторинг і контроль: звіти Jira, аналіз відхилень за розкладом, вартістю, якістю,…",
+    "roles": "",
+    "kind": "doc",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-11",
+    "text": "Завдання Лаби 7 - Sprint Review і ретроспектива: протокол Review, дошка ретро, 2–3 дії, реєстр засвоєних уроків",
+    "title": "Sprint Review і ретроспектива: протокол Review, дошка ретро, 2–3 дії, реєстр засвоєних…",
+    "roles": "",
+    "kind": "meeting",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-12",
+    "text": "Завдання Лаби 7 - Комунікації: матриця комунікацій, робочі домовленості, статус-звіт спринту",
+    "title": "Комунікації: матриця комунікацій, робочі домовленості, статус-звіт спринту",
+    "roles": "",
+    "kind": "template",
+    "lab": 7,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-13",
+    "text": "Development part: deliver increment (result) of current or last development sprint - Developers and QA",
+    "title": "Development part: deliver increment (result) of current or last development sprint",
+    "roles": "Developers and QA",
+    "kind": "dev",
+    "lab": null,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-14",
+    "text": "Завдання Лаби 8 -Завантажений архів з презентацією",
+    "title": "Завантажений архів з презентацією",
+    "roles": "",
+    "kind": "doc",
+    "lab": 8,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-15",
+    "text": "Завдання Лаби 8 - Оновити посилання в зведеному файлі з документацією (Органайзері) та оновити всю документацію в теках проєкту на Google Диску проєкту",
+    "title": "Оновити посилання в зведеному файлі з документацією (Органайзері) та оновити всю…",
+    "roles": "",
+    "kind": "doc",
+    "lab": 8,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-16",
+    "text": "Завдання Лаби 8- Успішний публічний захист проєкту перед аудиторією",
+    "title": "Успішний публічний захист проєкту перед аудиторією",
+    "roles": "",
+    "kind": "meeting",
+    "lab": 8,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-17",
+    "text": "Завдання Лаби 8-Посилання на репозиторій з кодом та README",
+    "title": "Посилання на репозиторій з кодом та README",
+    "roles": "",
+    "kind": "doc",
+    "lab": 8,
+    "summary_of_lab": null
+   },
+   {
+    "id": "s5-18",
+    "text": "Лаба 7",
+    "title": "Лаба 7",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 7
+   },
+   {
+    "id": "s5-19",
+    "text": "Лаба 8",
+    "title": "Лаба 8",
+    "roles": "",
+    "kind": "lab",
+    "lab": null,
+    "summary_of_lab": 8
+   }
+  ]
+ }
+]

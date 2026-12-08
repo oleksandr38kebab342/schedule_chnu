@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблиця естімацій у форматі user story map з урахуванням ризиків · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-13" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 13 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Шаблон / таблиця</p>
+    <h1>Таблиця естімацій у форматі user story map з урахуванням ризиків</h1>
+    <p class="ip-task">Завдання Лаб 6: таблиця естімацій – Google-таблиця в форматі user story map з термінами виконання кожної задачі в годинах, з урахуванням ризиків, з сумарними термінами виконання етапів проєкту (або епіків) та сумарним часом виконання MVP-версії проєкту - PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Таблиця естімацій з ризиками</h2>
+<p>Формат — story map: кожна історія з SP, E, σ і буфером. Буфер = E + σ. Це правило цієї таблиці, а не правило з джерел; PM має його підтвердити. Одиниця E — години (припущення, як у <a href="s5-04.html">бюджеті</a>). Ті самі E внесено в Jira як Original Estimate (<a href="s4-15.html">s4-15</a>). Колонка «Факт, год» — з <a href="../assets/files/tabel-faktychnykh-hodyn.csv">табеля (CSV)</a>, ті самі години внесено в Jira як worklog-и (Time tracking); години приблизні.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Епік</th>
+<th>Історія</th>
+<th style="text-align: right;">SP</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">σ</th>
+<th style="text-align: right;">Буфер (E + σ)</th>
+<th style="text-align: right;">Факт, год</th>
+<th>Ризики (за змістом)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>E-01</td>
+<td>Факультети й кафедри</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">9.00</td>
+<td>R-04</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>E-01</td>
+<td>Викладачі й кафедри</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">8.00</td>
+<td>—</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>E-01</td>
+<td>Групи, підгрупи</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">5.67</td>
+<td style="text-align: right;">6.00</td>
+<td>—</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>E-02</td>
+<td>Семестр і парність</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">8.50</td>
+<td>R-03</td>
+</tr>
+<tr>
+<td>US-05</td>
+<td>E-03</td>
+<td>Заняття з кількома ресурсами</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.67</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">14.67</td>
+<td style="text-align: right;">14.50</td>
+<td>R-03</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td>E-04</td>
+<td>Конфлікти до збереження</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">15.00</td>
+<td style="text-align: right;">2.33</td>
+<td style="text-align: right;">17.33</td>
+<td style="text-align: right;">19.00</td>
+<td>R-03</td>
+</tr>
+<tr>
+<td>US-07</td>
+<td>E-04</td>
+<td>Збереження пари попри конфлікт</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">7.50</td>
+<td>—</td>
+</tr>
+<tr>
+<td>US-08</td>
+<td>E-04</td>
+<td>Перенос, скасування, заміна</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.33</td>
+<td style="text-align: right;">1.67</td>
+<td style="text-align: right;">14.00</td>
+<td style="text-align: right;">13.50</td>
+<td>R-03, R-04</td>
+</tr>
+<tr>
+<td>US-09</td>
+<td>E-05</td>
+<td>Публічний розклад групи</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">13.33</td>
+<td style="text-align: right;">12.00</td>
+<td>—</td>
+</tr>
+<tr>
+<td>US-10</td>
+<td>E-05</td>
+<td>«Сьогодні» на телефоні</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">8.00</td>
+<td>R-10</td>
+</tr>
+<tr>
+<td>US-11</td>
+<td>E-05</td>
+<td>Особистий розклад викладача</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">8.50</td>
+<td>—</td>
+</tr>
+<tr>
+<td>US-12</td>
+<td>E-06</td>
+<td>Excel для друку</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14.33</td>
+<td style="text-align: right;">2.33</td>
+<td style="text-align: right;">16.67</td>
+<td style="text-align: right;">18.50</td>
+<td>R-04, R-08</td>
+</tr>
+<tr>
+<td>US-13</td>
+<td>E-07</td>
+<td>Користувачі й ролі</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">8.00</td>
+<td>R-04</td>
+</tr>
+<tr>
+<td>US-14</td>
+<td>E-07</td>
+<td>Журнал дій</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">9.33</td>
+<td style="text-align: right;">7.50</td>
+<td>—</td>
+</tr>
+<tr>
+<td>US-15</td>
+<td>E-07</td>
+<td>Тести й RTM</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">13.33</td>
+<td style="text-align: right;">14.00</td>
+<td>R-07</td>
+</tr>
+<tr>
+<td><strong>Разом</strong></td>
+<td></td>
+<td></td>
+<td style="text-align: right;"><strong>91</strong></td>
+<td style="text-align: right;"><strong>148.67</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>169.67</strong></td>
+<td style="text-align: right;"><strong>162.50</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Факт історій 162.5 год проти E = 148.67 (+9,3 %) і суми буферів 169.7: фактичні години вкладаються в буфер. Найбільші перевищення E — US-06 (+4.0), US-12 (+4.2), US-15 (+2.0); аналіз вартості — в <a href="s5-05.html">s5-05</a>.</li>
+<li>Сума буферів (169.7) — з точних значень; у рядках показано округлені числа.</li>
+<li>Ризики прив'язано до історій за змістом. R-02 (нечіткі відповіді замовника), R-05 (Docker), R-06 (дані) і R-11 (незакомічена робота) стосуються всього проєкту, тому в рядки не вписано. Зміни 25–26.11 (R-04) прив'язано до історій, яких вони торкнулися.</li>
+<li>R-03 (парність і конфлікти) після переоцінки 08.12 має бал 15 (був 20). Він прив'язаний до US-04, US-05, US-06 і US-08: від них залежать години на парність і конфлікти.</li>
+</ul>
+<h2>Підсумки за епіками</h2>
+<table>
+<thead>
+<tr>
+<th>Епік</th>
+<th style="text-align: right;">Історій</th>
+<th style="text-align: right;">SP</th>
+<th style="text-align: right;">Сума E</th>
+<th style="text-align: right;">Сума буферів історій</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01 Довідники</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">21.33</td>
+<td style="text-align: right;">24.33</td>
+</tr>
+<tr>
+<td>E-02 Календар</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">9.33</td>
+</tr>
+<tr>
+<td>E-03 Ядро розкладу</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.67</td>
+<td style="text-align: right;">14.67</td>
+</tr>
+<tr>
+<td>E-04 Конфлікти, зміни</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">35.50</td>
+<td style="text-align: right;">40.67</td>
+</tr>
+<tr>
+<td>E-05 Публічний перегляд</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">28.33</td>
+<td style="text-align: right;">32.00</td>
+</tr>
+<tr>
+<td>E-06 Excel</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14.33</td>
+<td style="text-align: right;">16.67</td>
+</tr>
+<tr>
+<td>E-07 Адміністрування</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">28.33</td>
+<td style="text-align: right;">32.00</td>
+</tr>
+<tr>
+<td><strong>Разом</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>91</strong></td>
+<td style="text-align: right;"><strong>148.67</strong></td>
+<td style="text-align: right;"><strong>169.67</strong></td>
+</tr>
+</tbody>
+</table>
+<h2>Сумарний час MVP</h2>
+<ul>
+<li><strong>ΣE = 148.7 год</strong>, σ проєкту = 5.71. Діапазон: <strong>143.0 … 154.4 год</strong> (E ± σ проєкту).</li>
+<li>Сума буферів (E + σ) по всіх історіях: 169.7 год. Це верхня межа, яку дає правило буфера з таблиці.</li>
+<li>Розрахунок — у <a href="s4-03.html">s4-03</a>.</li>
+</ul>
+<h2>Що не розраховано</h2>
+<ul>
+<li><strong>Години для кожної задачі.</strong> У беклозі історії розбито на задачі ≤ 1 день (<code>backlog.md</code>, розділ 8), але їх години не записано: табель і Jira ведуться на рівні історій.</li>
+<li><strong>Терміни за датами.</strong> Календар етапів — у <a href="s4-14.html">s4-14</a>.</li>
+</ul>
+<p><a class="tpl-download" href="../templates/estimation-table.csv">Завантажити шаблон (CSV)</a></p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-12.html" rel="prev" title="Створити журнал змін (Change log)"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Створити журнал змін (Change log)</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-13" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-14.html" rel="next" title="Створення календарного плану проєкту"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Створення календарного плану проєкту</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

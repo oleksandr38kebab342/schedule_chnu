@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Діаграми state-chart · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-03" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 3 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Діаграма</p>
+    <h1>Діаграми state-chart</h1>
+    <p class="ip-task">Завдання лаби 2: діаграми state-chart -  роблять тестувальники і бізнес-аналітик</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>роблять тестувальники і бізнес-аналітик</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Стан описує не заняття в цілому (шаблон зберігається один раз), а його появу на конкретну дату. Стан визначає функція <code>_regular_occurrence</code> у <code>services/schedule_view.py</code> за винятком на цю дату (<code>schedule_exceptions</code>). Переходи здійснюються через API: створення винятку <code>POST /api/v1/schedule/{entry_id}/exceptions</code> і видалення <code>DELETE /api/v1/schedule/exceptions/{id}</code>.</p>
+<pre class="mermaid">stateDiagram-v2
+    [*] --&gt; NORMAL : шаблон заняття на дату
+    [*] --&gt; MOVED_IN : MOVE з іншої дати
+    [*] --&gt; ADDED : ADD, додаткове заняття
+    NORMAL --&gt; CANCELLED : CANCEL
+    NORMAL --&gt; MOVED_OUT : MOVE на іншу дату
+    NORMAL --&gt; SHIFTED : MOVE в межах дня
+    NORMAL --&gt; REPLACED : REPLACE
+    CANCELLED --&gt; NORMAL : видалення винятку
+    MOVED_OUT --&gt; NORMAL : видалення винятку
+    SHIFTED --&gt; NORMAL : видалення винятку
+    REPLACED --&gt; NORMAL : видалення винятку
+    CANCELLED --&gt; [*]
+    MOVED_OUT --&gt; [*]
+    SHIFTED --&gt; [*]
+    REPLACED --&gt; [*]
+    MOVED_IN --&gt; [*]
+    ADDED --&gt; [*]
+</pre>
+<table>
+<thead>
+<tr>
+<th>Стан</th>
+<th>Як з'являється на даті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NORMAL</code></td>
+<td>винятку на дату немає</td>
+</tr>
+<tr>
+<td><code>CANCELLED</code></td>
+<td>виняток <code>CANCEL</code></td>
+</tr>
+<tr>
+<td><code>MOVED_OUT</code></td>
+<td><code>MOVE</code> з новою датою: пара зникає з цього дня</td>
+</tr>
+<tr>
+<td><code>MOVED_IN</code></td>
+<td><code>MOVE</code> з іншої дати: пара з'являється на цій даті</td>
+</tr>
+<tr>
+<td><code>SHIFTED</code></td>
+<td><code>MOVE</code> на ту саму дату з іншою парою, аудиторією або викладачем</td>
+</tr>
+<tr>
+<td><code>REPLACED</code></td>
+<td><code>REPLACE</code>: змінено викладача або аудиторію</td>
+</tr>
+<tr>
+<td><code>ADDED</code></td>
+<td><code>ADD</code>: додаткове заняття саме на цю дату</td>
+</tr>
+</tbody>
+</table>
+<p>Стани <code>SHIFTED</code> і <code>ADDED</code> у попередній версії діаграми (<code>modeling.md</code>) не було; додано за кодом. Стани <code>MOVED_IN</code> і <code>MOVED_OUT</code> мають одну спільну причину (<code>MOVE</code>), але показуються на різних датах.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-02.html" rel="prev" title="Діаграма BPMN або activity"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Діаграма BPMN або activity</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-03" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-04.html" rel="next" title="Діаграми use case"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Діаграми use case</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>

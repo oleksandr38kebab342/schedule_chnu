@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дорожня карта продукту та план релізів у вигляді таблиці · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-20" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 20 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Шаблон / таблиця</p>
+    <h1>Дорожня карта продукту та план релізів у вигляді таблиці</h1>
+    <p class="ip-task">Завдання лаби 4: Дорожня карта продукту та план релізів у вигляді таблиці  - PM, Scrum Master, BA</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM, Scrum Master, BA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Дорожня карта продукту і план релізів</h2>
+<p>Джерело — <code>backlog.md</code>, розділи 6 і 7. Реліз MVP-N — набір функцій, які ми поставляємо разом; спринт — коли їх робили.</p>
+<h3>Релізи</h3>
+<table>
+<thead>
+<tr>
+<th>Реліз</th>
+<th>Зміст</th>
+<th>Епіки</th>
+<th>Спринт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MVP-1</td>
+<td>довідники, RBAC, каркас</td>
+<td>E-01, E-07</td>
+<td>2</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-2</td>
+<td>календар, тижні, парність</td>
+<td>E-02</td>
+<td>2–3</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-3</td>
+<td>ядро розкладу, публічний перегляд</td>
+<td>E-03, E-05</td>
+<td>3–4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-4</td>
+<td>конфлікти, override, аудит</td>
+<td>E-04, E-07</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-5</td>
+<td>Redis, мобільний «Сьогодні»</td>
+<td>E-05</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-6</td>
+<td>Excel, фінальна адмінка</td>
+<td>E-06</td>
+<td>4–5</td>
+<td>Готово</td>
+</tr>
+</tbody>
+</table>
+<h3>Плани спринтів</h3>
+<table>
+<thead>
+<tr>
+<th>Спринт</th>
+<th>Sprint goal</th>
+<th>Ключові історії</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>каркас, вимоги, дизайн</td>
+<td>US-01…US-04</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ядро розкладу, беклог</td>
+<td>US-05, US-09</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>4</td>
+<td>конфлікти, зміни, Excel, тести</td>
+<td>US-06…US-15</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>5</td>
+<td>регресія, демо, захист</td>
+<td>фіналізація</td>
+<td>у роботі</td>
+</tr>
+</tbody>
+</table>
+<p>Статус Спринту 5 — «у роботі» (<code>backlog.md</code>, розділ 7), тому фіналізація (регресія, демо, захист) ще не закрита.</p>
+<p>Заготовка для таблиці релізів — <a href="../templates/roadmap-releases.csv">порожній шаблон</a> з колонками реліз, зміст, епіки, спринт, статус.</p>
+<p><a class="tpl-download" href="../templates/roadmap-releases.csv">Завантажити шаблон (CSV)</a></p>
+<h2>Примітки</h2>
+<ul>
+<li>Статуси релізів у <code>backlog.md</code> — станом на 11.11.2026. З того часу Excel-покращення від 25–26.11 є в робочій копії, але ще не закомічені (<code>README.md</code>).</li>
+<li>Розбіжність: спринт, у якому US-09 — 3 або 4, див. <code>s3-08</code>.</li>
+</ul>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-19.html" rel="prev" title="Оцінювання беклогу за допомогою покер-планування, заповнення оптимістичної оцінки - О"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Оцінювання беклогу за допомогою покер-планування, заповнення оптимістичної оцінки - О</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-20" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-21.html" rel="next" title="Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

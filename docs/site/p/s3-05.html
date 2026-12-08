@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Definition of Ready list (чек-лист критеріїв готовності до початку спринту) для всіх… · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-05" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 5 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Шаблон / таблиця</p>
+    <h1>Definition of Ready list (чек-лист критеріїв готовності до початку спринту) для всіх…</h1>
+    <p class="ip-task">Завдання лаби 4: Definition of Ready list (чек-лист критеріїв готовності до початку спринту) для всіх елементів беклогу — один список — PM, Scrum Master.</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM, Scrum Master.</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Список DoR для всіх елементів беклогу</h2>
+<p>Один список на весь беклог, як вимагає завдання. Джерело — <code>backlog.md</code>, розділ 3. Історія готова до спринту, якщо виконано всі пункти. Стан для US-01…US-15 перевірено за документами і кодом.</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Критерій</th>
+<th>Як перевірити</th>
+<th>Стан для US-01…US-15</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Має бізнес-цінність і актора</td>
+<td>формула «Як …, я хочу …, щоб …»</td>
+<td>виконано: усі 15 історій мають формулу</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Має критерії приймання (мінімум 2)</td>
+<td>підрахунок у <code>jira-backlog.csv</code></td>
+<td>виконано: від 2 до 4 критеріїв у кожній історії</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Залежності і дані визначені</td>
+<td>таблиця залежностей нижче</td>
+<td>виконано: залежності виведено з беклогу, вимог і коду</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Оцінка погоджена (SP)</td>
+<td>поле SP</td>
+<td>виконано: SP є у всіх 15 історіях (3, 5 або 8)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Зрозуміло, як перевірити</td>
+<td>тест або ручний сценарій</td>
+<td>виконано: кожна історія має тест або TC (таблиця нижче)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Немає відкритих блокерів</td>
+<td>список дефектів, <code>quality.md</code>, розділ 6</td>
+<td>виконано: BUG-01…BUG-06 мають статус closed</td>
+</tr>
+</tbody>
+</table>
+<p>Список у <a href="../templates/definition-of-ready.csv">таблиці для завантаження</a> порожній; заповнена версія — вище.</p>
+<p><a class="tpl-download" href="../templates/definition-of-ready.csv">Завантажити шаблон (CSV)</a></p>
+<h2>Залежності історій (пункт 3)</h2>
+<p>У джерелах окремого списку залежностей немає. Таблицю виведено з логіки беклогу, <code>requirements.md</code> і моделі даних.</p>
+<table>
+<thead>
+<tr>
+<th>Історія</th>
+<th>Залежить від</th>
+<th>Чому</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>—</td>
+<td>факультети й кафедри — основа структури</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>US-01</td>
+<td>викладач прив'язується до кафедри</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>US-01</td>
+<td>група належить факультету</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>—</td>
+<td>семестр — основа календаря</td>
+</tr>
+<tr>
+<td>US-05</td>
+<td>US-02, US-03, US-04</td>
+<td>заняття має викладача, групу і семестр</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td>US-05</td>
+<td>конфлікт перевіряється для заняття</td>
+</tr>
+<tr>
+<td>US-07</td>
+<td>US-06</td>
+<td>override має сенс лише для блокуючого конфлікту</td>
+</tr>
+<tr>
+<td>US-08</td>
+<td>US-04, US-05</td>
+<td>зміна на дату потребує семестру і заняття</td>
+</tr>
+<tr>
+<td>US-09</td>
+<td>US-05, US-08</td>
+<td>публічний розклад показує заняття і зміни</td>
+</tr>
+<tr>
+<td>US-10</td>
+<td>US-09</td>
+<td>мобільний вид того самого розкладу</td>
+</tr>
+<tr>
+<td>US-11</td>
+<td>US-02, US-08</td>
+<td>розклад викладача і заміни</td>
+</tr>
+<tr>
+<td>US-12</td>
+<td>US-04, US-05</td>
+<td>Excel будується за семестром і заняттями</td>
+</tr>
+<tr>
+<td>US-13</td>
+<td>US-01</td>
+<td>область дії ролі — факультет або кафедра</td>
+</tr>
+<tr>
+<td>US-14</td>
+<td>US-05, US-08, US-13</td>
+<td>журнал фіксує зміни розкладу, довідників і користувачів</td>
+</tr>
+<tr>
+<td>US-15</td>
+<td>US-05…US-14</td>
+<td>RTM покриває всі попередні вимоги</td>
+</tr>
+</tbody>
+</table>
+<h2>Як перевірити (пункт 5)</h2>
+<table>
+<thead>
+<tr>
+<th>Історія</th>
+<th>Перевірка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td><code>test_organization.py::test_faculty_crud_cycle</code>, <code>test_reference_api.py::test_department_crud</code></td>
+</tr>
+<tr>
+<td>US-02</td>
+<td><code>test_reference_api.py::test_update_teacher_departments_and_short_name</code></td>
+</tr>
+<tr>
+<td>US-03</td>
+<td><code>frontend/src/lib/groups.test.ts</code> (курс з назви); <code>test_reference_api.py::test_groups_listed_in_natural_order</code></td>
+</tr>
+<tr>
+<td>US-04</td>
+<td><code>test_calendar_service.py::test_first_week_is_one_and_odd</code>; <code>test_users_api.py::test_semester_update_regenerates_weeks</code></td>
+</tr>
+<tr>
+<td>US-05</td>
+<td><code>test_schedule_api.py::test_create_entry_without_conflict</code>; TC-03</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td><code>test_conflicts_service.py::test_same_room_same_parity_is_error</code>; <code>test_schedule_api.py::test_room_conflict_blocks_without_override</code></td>
+</tr>
+<tr>
+<td>US-07</td>
+<td><code>test_schedule_api.py::test_dispatcher_can_override_with_reason</code>, <code>test_override_without_permission_is_forbidden</code></td>
+</tr>
+<tr>
+<td>US-08</td>
+<td><code>test_schedule_changes_api.py</code> (перенесення, скасування, заміна)</td>
+</tr>
+<tr>
+<td>US-09</td>
+<td><code>test_public_api.py::test_schedule_is_readable_without_login</code>, <code>test_public_router_is_read_only</code></td>
+</tr>
+<tr>
+<td>US-10</td>
+<td><code>frontend/src/components/LessonCard.test.tsx</code>; ручно — TC-12 (390×844)</td>
+</tr>
+<tr>
+<td>US-11</td>
+<td><code>test_schedule_view.py::test_teacher_replacement_shows_substitute</code>; <code>test_schedule_changes_api.py::test_teacher_cannot_cancel_lesson</code></td>
+</tr>
+<tr>
+<td>US-12</td>
+<td><code>test_excel_service.py::test_workbook_is_valid_xlsx_with_header</code>; <code>test_export_api.py</code></td>
+</tr>
+<tr>
+<td>US-13</td>
+<td><code>test_users_api.py::test_admin_cannot_delete_self</code>, <code>test_delete_last_active_super_admin_is_blocked</code></td>
+</tr>
+<tr>
+<td>US-14</td>
+<td><code>test_schedule_changes_api.py::test_changes_are_written_to_audit_log</code>; <code>test_scope_routes.py::test_audit_list_requires_audit_permission</code>; <code>test_auto_audit.py::test_faculty_create_update_delete_are_logged_with_author</code></td>
+</tr>
+<tr>
+<td>US-15</td>
+<td>RTM (<code>s3-28</code>) і тест-кейси (<code>s3-29</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>Блокери (пункт 6)</h2>
+<p>Відкритих блокерів немає: усі дефекти BUG-01…BUG-06 у <code>quality.md</code>, розділ 6, мають статус closed. Обмеження з <code>quality.md</code>, розділ 9, описані, але не зупиняють роботу над історіями.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-04.html" rel="prev" title="Workshop: User story format and Acceptance criteria (кілька історій)"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Workshop: User story format and Acceptance criteria (кілька історій)</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-05" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-06.html" rel="next" title="Уточнити беклог і оновити user story map на основі результатів візуалізації вимог і…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Уточнити беклог і оновити user story map на основі результатів візуалізації вимог і…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Скрипти й index.html (хеш CSP) мають лишатися з LF навіть на Windows.
+* text=auto eol=lf
+*.xlsx binary
+*.png binary
+*.woff2 binary
+*.db binary

@@ -1,6 +1,6 @@
 import re
 
-from sqlalchemy import Boolean, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import Boolean, ForeignKey, Index, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
@@ -62,14 +62,18 @@ class Stream(Base, TimestampMixin):
 
 class StreamGroup(Base):
     __tablename__ = "stream_groups"
-    __table_args__ = (UniqueConstraint("stream_id", "group_id", name="uq_stream_group"),)
+    __table_args__ = (
+        UniqueConstraint("stream_id", "group_id", name="uq_stream_group"),
+        # Зворотний напрям: потоки, до яких належить група (для _target_entry_ids).
+        Index("ix_stream_groups_group_stream", "group_id", "stream_id"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     stream_id: Mapped[int] = mapped_column(
         ForeignKey("streams.id", ondelete="CASCADE"), nullable=False, index=True
     )
     group_id: Mapped[int] = mapped_column(
-        ForeignKey("groups.id", ondelete="CASCADE"), nullable=False, index=True
+        ForeignKey("groups.id", ondelete="CASCADE"), nullable=False
     )
 
     stream: Mapped[Stream] = relationship(back_populates="group_links")

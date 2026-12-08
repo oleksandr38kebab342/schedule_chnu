@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії) · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-04" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 4 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Шаблон / таблиця</p>
+    <h1>Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)</h1>
+    <p class="ip-task">Завдання Лаби 7 - Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Підхід</h2>
+<p>Бюджет MVP складено знизу вгору за Work Packages (WP). Епіки E-01…E-07 з <a href="../backlog.html#stories">беклогу</a> стали окремими WP. Додано допоміжні WP (управління, аналіз, дизайн, тестування, інфраструктура, документація), бо серед історій їх немає. Вартість WP = години × ставка. Резерв рахується окремо.</p>
+<p>Гроші фактично не витрачалися (бюджет 0 грн), тож це <strong>облікова (тіньова) вартість</strong>. Вона потрібна для контролю освоєного обсягу в <a href="s5-05.html">s5-05</a>.</p>
+<p>Години всіх 15 історій рахуються однаково: PERT E = (O + 4N + P) / 6 з <a href="s4-03.html">s4-03</a>. Для 10 історій O, N, P виведено з SP за правилом, яке записано в <a href="s3-13.html">s3-13</a> і <a href="s3-15.html">s3-15</a>.</p>
+<h2>Оцінки годин</h2>
+<ul>
+<li><strong>Історії (PERT).</strong> Для всіх 15 історій E = (O + 4N + P) / 6. Для 5 історій O, N, P — з беклогу. Для 10 історій вони виведені за SP: O = SP; для 3 SP — N = 5, P = 7; для 5 SP — N = 8, P = 12. <strong>ПРИПУЩЕННЯ:</strong> одиниця E — години.</li>
+<li><strong>Допоміжні WP</strong> (управління, аналіз, дизайн, тестування, інфраструктура, документація) — години <strong>ПРИПУЩЕННЯ</strong>, оцінка-заглушка, яку команда має переглянути.</li>
+</ul>
+<h3>Години по історіях (E)</h3>
+<table>
+<thead>
+<tr>
+<th>Історія</th>
+<th>WP</th>
+<th style="text-align: right;">SP</th>
+<th style="text-align: right;">E, год</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01 Факультети й кафедри</td>
+<td>WP-01</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.2</td>
+</tr>
+<tr>
+<td>US-02 Викладачі й кафедри</td>
+<td>WP-01</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.2</td>
+</tr>
+<tr>
+<td>US-03 Групи, підгрупи</td>
+<td>WP-01</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5.0</td>
+</tr>
+<tr>
+<td>US-04 Семестр і парність</td>
+<td>WP-02</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.2</td>
+</tr>
+<tr>
+<td>US-05 Заняття з кількома ресурсами</td>
+<td>WP-03</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.7</td>
+</tr>
+<tr>
+<td>US-06 Конфлікти до збереження</td>
+<td>WP-04</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">15.0</td>
+</tr>
+<tr>
+<td>US-07 Збереження пари попри конфлікт</td>
+<td>WP-04</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.2</td>
+</tr>
+<tr>
+<td>US-08 Перенос, скасування, заміна</td>
+<td>WP-04</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.3</td>
+</tr>
+<tr>
+<td>US-09 Публічний розклад групи</td>
+<td>WP-05</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.0</td>
+</tr>
+<tr>
+<td>US-10 «Сьогодні» на телефоні</td>
+<td>WP-05</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.2</td>
+</tr>
+<tr>
+<td>US-11 Особистий розклад викладача</td>
+<td>WP-05</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.2</td>
+</tr>
+<tr>
+<td>US-12 Excel для друку</td>
+<td>WP-06</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14.3</td>
+</tr>
+<tr>
+<td>US-13 Користувачі й ролі</td>
+<td>WP-07</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.2</td>
+</tr>
+<tr>
+<td>US-14 Журнал дій</td>
+<td>WP-07</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.2</td>
+</tr>
+<tr>
+<td>US-15 Тести й RTM</td>
+<td>WP-07</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.0</td>
+</tr>
+<tr>
+<td><strong>Разом</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>91</strong></td>
+<td style="text-align: right;"><strong>148.7</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Сума — з точних значень (148.67); у таблиці значення округлено до 0.1.</p>
+<h2>Бюджет за Work Packages (MVP)</h2>
+<p><a class="tpl-download" href="../templates/budget-work-packages.csv">Завантажити шаблон (CSV)</a></p>
+<table>
+<thead>
+<tr>
+<th>WP</th>
+<th>Зміст</th>
+<th style="text-align: right;">Години</th>
+<th style="text-align: right;">Ставка, грн/год</th>
+<th style="text-align: right;">Вартість, грн</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WP-01</td>
+<td>E-01 Довідники: US-01, US-02, US-03 (13 SP)</td>
+<td style="text-align: right;">21.3</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">8 000</td>
+</tr>
+<tr>
+<td>WP-02</td>
+<td>E-02 Календар: US-04 (5 SP)</td>
+<td style="text-align: right;">8.2</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">3 063</td>
+</tr>
+<tr>
+<td>WP-03</td>
+<td>E-03 Ядро розкладу: US-05 (8 SP)</td>
+<td style="text-align: right;">12.7</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">4 750</td>
+</tr>
+<tr>
+<td>WP-04</td>
+<td>E-04 Конфлікти, override, зміни: US-06, US-07, US-08 (21 SP)</td>
+<td style="text-align: right;">35.5</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">13 313</td>
+</tr>
+<tr>
+<td>WP-05</td>
+<td>E-05 Публічний перегляд: US-09, US-10, US-11 (18 SP)</td>
+<td style="text-align: right;">28.3</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">10 625</td>
+</tr>
+<tr>
+<td>WP-06</td>
+<td>E-06 Excel: US-12 (8 SP)</td>
+<td style="text-align: right;">14.3</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">5 375</td>
+</tr>
+<tr>
+<td>WP-07</td>
+<td>E-07 Адміністрування й безпека: US-13, US-14, US-15 (18 SP)</td>
+<td style="text-align: right;">28.3</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">10 625</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Разом історії</strong></td>
+<td style="text-align: right;"><strong>148.7</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>55 751</strong></td>
+</tr>
+<tr>
+<td>WP-08</td>
+<td>Управління проєктом: планування, ризики, RACI, звітність (PM / Team Lead)</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">400</td>
+<td style="text-align: right;">24 000</td>
+</tr>
+<tr>
+<td>WP-09</td>
+<td>Аналіз, вимоги, беклог, тест-план (BA)</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">18 000</td>
+</tr>
+<tr>
+<td>WP-10</td>
+<td>Дизайн, UI kit, прототип, перевірка mobile (UI/UX)</td>
+<td style="text-align: right;">60</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">18 000</td>
+</tr>
+<tr>
+<td>WP-11</td>
+<td>Тестування: тест-кейси, RTM, ручні сценарії, дефекти (QA, спільно)</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">15 000</td>
+</tr>
+<tr>
+<td>WP-12</td>
+<td>Інфраструктура: Docker, Nginx, Postgres, Redis, міграції, демо-дані</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">375</td>
+<td style="text-align: right;">11 250</td>
+</tr>
+<tr>
+<td>WP-13</td>
+<td>Документація: сайт, README, звіти</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">7 500</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Разом допоміжні WP</strong></td>
+<td style="text-align: right;"><strong>275</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>93 750</strong></td>
+</tr>
+<tr>
+<td></td>
+<td><strong>BAC: бюджет без резерву</strong></td>
+<td style="text-align: right;"><strong>423.7</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>149 501</strong></td>
+</tr>
+<tr>
+<td></td>
+<td>Резерв керівництва, 10 % від BAC</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">14 950</td>
+</tr>
+<tr>
+<td></td>
+<td><strong>Разом з резервом</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>164 451</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Вартість історій рахується з точних годин і округлюється до гривні; сума позицій може відрізнятися від підсумку на 1–2 грн.</p>
+<h2>Перевірка ємності</h2>
+<p>Ємність команди за <a href="../risk-change.html#resources">планом ресурсів</a>: Team Lead 12–16 год, UI/UX 8–12, BA 8–12, Full-Stack 12–16 год на тиждень, разом 40–56 год. Середина діапазону — 48 год на тиждень. За 12 тижнів (09.09–02.12) це 576 год.</p>
+<p>BAC 423.7 год плюс резерв (≈42 год) дає ≈ 466 год. Різниця ≈ 110 год (≈19 %) — години, які не розписані в WP: лабораторні, ритуали, навчання, непередбачене. Бюджет вкладається в ємність.</p>
+<h2>Припущення</h2>
+<p>Ці значення не взяті з джерел. Їх треба замінити, щоб розрахунок відображав реальність команди.</p>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значення</th>
+<th>Як замінити</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ставка PM / Team Lead</td>
+<td>400 грн/год</td>
+<td>ставка команди або 0</td>
+</tr>
+<tr>
+<td>Ставка розробки (Backend і Full-Stack, усереднено між 400 і 350)</td>
+<td>375 грн/год</td>
+<td>ставка команди</td>
+</tr>
+<tr>
+<td>Ставка BA / UI/UX</td>
+<td>300 грн/год</td>
+<td>ставка команди</td>
+</tr>
+<tr>
+<td>Одиниця E (години чи SP)</td>
+<td>години</td>
+<td>уточнити в беклозі або з ментором</td>
+</tr>
+<tr>
+<td>O, N, P для 10 історій</td>
+<td>виведено за SP</td>
+<td>оцінити на покері</td>
+</tr>
+<tr>
+<td>Години WP-08…WP-13</td>
+<td>60 / 60 / 60 / 40 / 30 / 25</td>
+<td>порівняти з табелем (розділ «План і факт»)</td>
+</tr>
+<tr>
+<td>Резерв керівництва</td>
+<td>10 % від BAC</td>
+<td>за ризиками з <a href="../risk-change.html#risks">реєстру</a></td>
+</tr>
+<tr>
+<td>Тривалість проєкту</td>
+<td>12 тижнів (09.09–02.12)</td>
+<td>за статутом</td>
+</tr>
+</tbody>
+</table>
+<h2>План і факт</h2>
+<p>Фактичні години — <a href="../assets/files/tabel-faktychnykh-hodyn.csv">табель (CSV)</a>, приблизні години команди (ті самі внесено в Jira як worklog-и).</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th style="text-align: right;">План (BAC), год</th>
+<th style="text-align: right;">Факт, год</th>
+<th style="text-align: right;">План, грн</th>
+<th style="text-align: right;">Факт (AC), грн</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Історії US-01…US-15</td>
+<td style="text-align: right;">148.7</td>
+<td style="text-align: right;">162.5</td>
+<td style="text-align: right;">55 751</td>
+<td style="text-align: right;">60 938</td>
+</tr>
+<tr>
+<td>Допоміжні роботи (DOC, S5, BUG)</td>
+<td style="text-align: right;">275</td>
+<td style="text-align: right;">235.0</td>
+<td style="text-align: right;">93 750</td>
+<td style="text-align: right;">79 075</td>
+</tr>
+<tr>
+<td><strong>Разом</strong></td>
+<td style="text-align: right;"><strong>423.7</strong></td>
+<td style="text-align: right;"><strong>397.5</strong></td>
+<td style="text-align: right;"><strong>149 501</strong></td>
+<td style="text-align: right;"><strong>140 013</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Факт менший за BAC на 6,3 % (9 488 грн), резерв 14 950 грн не використано. Ставки для AC і показники CPI, SPI, EAC — в <a href="s5-05.html">s5-05</a>.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-03.html" rel="prev" title="Вирішити кейс 2"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Вирішити кейс 2</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-04" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-05.html" rel="next" title="Контроль вартості: аналіз освоєного обсягу"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Контроль вартості: аналіз освоєного обсягу</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

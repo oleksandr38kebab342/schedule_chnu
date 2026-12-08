@@ -1,54 +1,87 @@
 name: rozklad
 
+# Локальна розробка працює з дефолтами. Для production обовʼязково задати в .env
+# (або в оточенні): ENVIRONMENT=production, JWT_SECRET (>= 32 байти),
+# SEED_ADMIN_PASSWORD, POSTGRES_PASSWORD, SEED_DEMO=0. Див. README, розділ «Розгортання».
+
 services:
   db:
     image: postgres:17-alpine
+    restart: unless-stopped
+    # Порти не публікуємо: до БД ходить лише API по внутрішній мережі compose.
     environment:
       POSTGRES_DB: rozklad
       POSTGRES_USER: rozklad
-      POSTGRES_PASSWORD: rozklad
-    ports:
-      - "5432:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rozklad}
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U rozklad -d rozklad"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 20
 
   cache:
     image: redis:7-alpine
-    ports:
-      - "6379:6379"
+    restart: unless-stopped
+    # Redis тут лише кеш: без збереження на диск, із лімітом пам'яті й витісненням найдавніших ключів.
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru --save ""
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
       interval: 5s
-      timeout: 5s
-      retries: 10
+      timeout: 3s
+      retries: 20
 
   api:
     build: ./backend
+    restart: unless-stopped
+    init: true
     environment:
-      DATABASE_URL: postgresql+psycopg://rozklad:rozklad@db:5432/rozklad
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql+psycopg://rozklad:${POSTGRES_PASSWORD:-rozklad}@db:5432/rozklad
       REDIS_URL: redis://cache:6379/0
       JWT_SECRET: ${JWT_SECRET:-dev-only-secret-replace-me-before-deploy}
+      SEED_ADMIN_EMAIL: ${SEED_ADMIN_EMAIL:-admin@chnu.edu.ua}
+      SEED_ADMIN_PASSWORD: ${SEED_ADMIN_PASSWORD:-admin12345}
+      SEED_DEMO: ${SEED_DEMO:-1}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo12345}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5180,http://localhost:8080}
+      TZ: Europe/Kiev
+    # Прив'язка лише до localhost: трафік ззовні йде через nginx (сервіс web).
     ports:
-      - "8000:8000"
+      - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:
       db:
         condition: service_healthy
       cache:
         condition: service_healthy
-    volumes:
-      - ./backend:/app
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3).read()",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 60s
 
   web:
     build: ./frontend
+    restart: unless-stopped
     ports:
-      - "8080:80"
+      - "${WEB_PORT:-5180}:80"
     depends_on:
-      - api
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
 
 volumes:
   pgdata:

@@ -7,14 +7,22 @@ from sqlalchemy.orm import Session, sessionmaker
 from sqlalchemy.pool import StaticPool
 
 from app.core import permissions as perm
+from app.core.config import settings
 from app.core.database import get_db
 from app.core.security import hash_password
 from app.main import app
+from app.services.audit import AUDIT_USER_KEY
 from app.models import Base, Permission, Role, User, UserRole
 
 TEST_PASSWORD = "test-password-123"
 # bcrypt навмисно повільний, тому хеш рахуємо один раз на весь прогін.
 TEST_PASSWORD_HASH = hash_password(TEST_PASSWORD)
+
+
+@pytest.fixture(autouse=True)
+def _no_redis_cache(monkeypatch: pytest.MonkeyPatch) -> None:
+    """У тестах Redis не використовується: кеш вимкнено, тож жодних підключень і затримок."""
+    monkeypatch.setattr(settings, "cache_enabled", False)
 
 
 @pytest.fixture
@@ -50,7 +58,15 @@ def db() -> Iterator[Session]:
 
 @pytest.fixture
 def client(db: Session) -> Iterator[TestClient]:
-    app.dependency_overrides[get_db] = lambda: db
+    def _request_db() -> Iterator[Session]:
+        # У продакшні кожен запит має власну сесію; тут сесія спільна, тому
+        # прибираємо автора автоаудиту після запиту, щоб він не «прилипав» до фікстур.
+        try:
+            yield db
+        finally:
+            db.info.pop(AUDIT_USER_KEY, None)
+
+    app.dependency_overrides[get_db] = _request_db
     try:
         yield TestClient(app)
     finally:

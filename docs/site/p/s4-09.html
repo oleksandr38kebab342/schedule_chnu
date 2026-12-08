@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Робота з дефектами: формування Bug report і занесення помилок в Bug-трекер (в Jira або… · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-09" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 9 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Шаблон / таблиця</p>
+    <h1>Робота з дефектами: формування Bug report і занесення помилок в Bug-трекер (в Jira або…</h1>
+    <p class="ip-task">Завдання Лаби 5: Робота з дефектами: формування Bug report  і занесення помилок в Bug-трекер (в Jira або іншому трекері ) та в таблицю (приклад таблиці для заповнення Bug reports) - QA</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>QA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Дефекти та їх виправлення</h2>
+<p>Три джерела: дефекти з <code>quality.md</code>, розділ 6 (BUG-01…BUG-06), шість помилок, знайдених під час рев'ю 25.11, і дефект аудиту AU-01, виправлений 08.12. Для рев'ю ID присвоєно тут (RV-01…RV-06), бо в джерелах їх не було. «Доказ» — назви тестів, які існують у репозиторії.</p>
+<h3>Помилки рев'ю 25.11</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Назва</th>
+<th>Кроки відтворення</th>
+<th>Очікуване</th>
+<th>Фактичне</th>
+<th>Серйозність (оцінка)</th>
+<th>Статус</th>
+<th>Доказ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RV-01</td>
+<td>Експорт пропускав заняття, прив'язані через потік або підгрупу</td>
+<td>заняття прив'язане до потоку або підгрупи, а не до групи напряму; експорт групи</td>
+<td>заняття є в Excel групи</td>
+<td>заняття не виводилося</td>
+<td>висока</td>
+<td>Виправлено</td>
+<td><code>test_export_api.py</code>: <code>test_faculty_layout_includes_subgroup_and_stream_bound_entries</code>, <code>test_stream_bound_entry_reaches_group_in_both_layouts</code>; <code>test_excel_service.py</code>: <code>test_stream_block_merges_full_columns_as_2xk</code></td>
+</tr>
+<tr>
+<td>RV-02</td>
+<td>Кеш адмінки не скидався після змін</td>
+<td>змінити заняття, відкрити адмінський перегляд групи</td>
+<td>видно нові дані</td>
+<td>показано дані з кешу</td>
+<td>середня</td>
+<td>Виправлено</td>
+<td><code>test_schedule_cache.py</code>: <code>test_create_…</code>, <code>test_update_…</code>, <code>test_delete_invalidates_cached_group_schedule</code>; <code>test_public_cache.py</code>: <code>test_successful_mutation_invalidates_public_views</code></td>
+</tr>
+<tr>
+<td>RV-03</td>
+<td>Разова заміна викладача діяла на всіх датах</td>
+<td>заміна викладача на одну дату для регулярного заняття</td>
+<td>заміна лише на вказану дату</td>
+<td>заміна поширювалася на всі дати</td>
+<td>висока</td>
+<td>Виправлено</td>
+<td><code>test_schedule_changes_api.py</code>: <code>test_regular_lesson_takes_only_one_change_per_date</code>, <code>test_database_rejects_second_regular_change_on_same_date</code>; міграція 0006</td>
+</tr>
+<tr>
+<td>RV-04</td>
+<td>Можна підвищити роль до super_admin</td>
+<td>адмін з обмеженим рівнем змінює собі або іншому користувачу роль на super_admin</td>
+<td>відмова 403</td>
+<td>роль змінюється</td>
+<td>висока</td>
+<td>Виправлено</td>
+<td><code>test_users_api.py</code>: <code>test_chief_admin_cannot_create_super_admin</code>, <code>test_chief_admin_cannot_patch_self_to_super_admin</code>, <code>test_chief_admin_cannot_touch_super_admin_account</code></td>
+</tr>
+<tr>
+<td>RV-05</td>
+<td>HTTP 500 на кириличних паролях</td>
+<td>створити користувача з паролем із кирилицею</td>
+<td>пароль ≤ 72 байтів приймається; довший — 4xx з поясненням</td>
+<td>500. За кодом: кирилиця — 2 байти на символ, bcrypt не приймає більше 72 байтів</td>
+<td>висока</td>
+<td>Виправлено</td>
+<td><code>test_users_api.py</code>: <code>test_create_accepts_cyrillic_password_of_72_bytes</code>, <code>test_create_rejects_cyrillic_password_over_72_bytes</code>; <code>core/security.py</code> (<code>MAX_PASSWORD_BYTES</code>)</td>
+</tr>
+<tr>
+<td>RV-06</td>
+<td>Формульна ін'єкція в Excel</td>
+<td>текст користувача починається з <code>=</code>, <code>+</code>, <code>-</code> або <code>@</code></td>
+<td>текст виводиться як текст</td>
+<td>текст стає формулою</td>
+<td>висока</td>
+<td>Виправлено</td>
+<td><code>test_export_api.py</code>: <code>test_export_never_stores_user_text_as_formula</code>; <code>test_excel_service.py</code>: <code>test_group_layout_text_is_never_a_formula</code>, <code>test_faculty_layout_text_is_never_a_formula</code>; <code>services/excel_export.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Серйозність у таблиці — оцінка авторів сторінки за впливом. Джерела її не фіксують; QA має підтвердити.</p>
+<h3>Дефект аудиту (08.12.2026)</h3>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ID</td>
+<td>AU-01</td>
+</tr>
+<tr>
+<td>Назва</td>
+<td>Зміни довідників і користувачів не потрапляли в журнал дій</td>
+</tr>
+<tr>
+<td>Де виявлено</td>
+<td>звірка UC-06 і FR-13 з кодом під час підготовки документації (див. <a href="s3-03.html">UC-06</a>)</td>
+</tr>
+<tr>
+<td>Кроки відтворення</td>
+<td>1) увійти суперадміністратором; 2) створити, змінити і видалити факультет (або змінити роль користувача); 3) відкрити «Журнал дій»</td>
+</tr>
+<tr>
+<td>Очікуване</td>
+<td>кожна зміна є в журналі з автором, дією, старим і новим значенням</td>
+</tr>
+<tr>
+<td>Фактичне</td>
+<td>у журналі лише зміни розкладу, override і експорт; виклику аудиту в маршрутах довідників і <code>routes/users.py</code> не було</td>
+</tr>
+<tr>
+<td>Серйозність (оцінка)</td>
+<td>середня: порушує FR-13 і BO-5, але не ламає розклад</td>
+</tr>
+<tr>
+<td>Рішення</td>
+<td>автоматичний аудит у <code>backend/app/services/audit.py</code>: обробник сесії SQLAlchemy збирає зміни факультетів, кафедр, викладачів, груп, підгруп, потоків, дисциплін, типів занять, корпусів, аудиторій, пар, навчальних років, семестрів, календарних винятків, користувачів і призначень ролей і пише їх з автором запиту; хеш пароля не зберігається, лише позначка «пароль змінено»; зміна без автора запиту (сід, міграції) не пишеться</td>
+</tr>
+<tr>
+<td>Статус</td>
+<td>Виправлено 08.12.2026</td>
+</tr>
+<tr>
+<td>Доказ</td>
+<td><code>backend/tests/test_auto_audit.py</code>: <code>test_faculty_create_update_delete_are_logged_with_author</code>, <code>test_unchanged_patch_writes_nothing</code>, <code>test_user_changes_never_store_password_hash</code>, <code>test_changes_without_request_user_are_not_logged</code>; повний прогін — 535 тестів backend</td>
+</tr>
+</tbody>
+</table>
+<h3>Дефекти з <code>quality.md</code></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Опис</th>
+<th>Тип</th>
+<th>Очікуване</th>
+<th>Фактичне</th>
+<th>Рішення</th>
+<th>Статус</th>
+<th>Доказ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUG-01</td>
+<td>Нативний календар перекривав діалог семестру</td>
+<td>UX</td>
+<td>дата обирається в діалозі семестру</td>
+<td>календар перекриває діалог</td>
+<td>компонент <code>DateSelect</code>: день, місяць, рік і стандартні дати</td>
+<td>Виправлено</td>
+<td><code>DateSelect.tsx</code>; автотесту немає</td>
+</tr>
+<tr>
+<td>BUG-02</td>
+<td>Ролі в адмінці стояли окремою колонкою «криво»</td>
+<td>UI</td>
+<td>ролі поруч з email</td>
+<td>окрема колонка</td>
+<td>ролі під email</td>
+<td>Виправлено</td>
+<td><code>UsersPage.test.tsx</code> (4 тести, без перевірки розкладки ролей)</td>
+</tr>
+<tr>
+<td>BUG-03</td>
+<td>Студентська роль у списку персоналу</td>
+<td>логіка</td>
+<td>список персоналу без студентів</td>
+<td>студенти в списку</td>
+<td>фільтр ролей; студентські акаунти приховано (CH-06)</td>
+<td>Виправлено</td>
+<td>автотесту немає</td>
+</tr>
+<tr>
+<td>BUG-04</td>
+<td>Поле «Курс» дублювало назву групи</td>
+<td>UX</td>
+<td>курс береться з назви групи</td>
+<td>поле дублює назву</td>
+<td>курс береться з назви (CH-04)</td>
+<td>Виправлено</td>
+<td><code>test_reference_api.py</code>: <code>test_course_six_is_accepted</code> (частково)</td>
+</tr>
+<tr>
+<td>BUG-05</td>
+<td>Кнопка видалення викладача відсутня</td>
+<td>CRUD</td>
+<td>видалення з перевіркою наслідків</td>
+<td>кнопки немає</td>
+<td>delete і 409</td>
+<td>Виправлено</td>
+<td><code>test_scope_routes.py</code>: <code>test_teacher_delete_needs_all_departments_in_scope</code></td>
+</tr>
+<tr>
+<td>BUG-06</td>
+<td>Кафедри не редагувалися</td>
+<td>CRUD</td>
+<td>редагування кафедри</td>
+<td>немає редагування</td>
+<td><code>/departments</code>, редагування</td>
+<td>Виправлено</td>
+<td><code>DepartmentsPage.test.tsx</code>: «редагування не надсилає код, бо він незмінний»</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Bug-трекер.</strong> Усі 13 дефектів заведено в Jira (проєкт ROZ) як тип Bug: BUG-01…BUG-06, RV-01…RV-06 і AU-01. У Trello є 3 картки дефектів у колонці «Готово» з посиланнями на задачі Jira (<a href="s3-25.html">s3-25</a>). Повний життєвий цикл дефекту (New → Open → In Progress → Fixed → Verified → Closed, з переходом Reopened) у Jira ще не налаштовано.</p>
+<p>Кроки відтворення для BUG-01…BUG-06 у <code>quality.md</code> не записано; для RV-01…RV-06 їх відтворено з опису помилки, а не з журналу рев'ю. Дати виявлення й виправлення в джерелах не зафіксовано.</p>
+<p><a class="tpl-download" href="../templates/bug-report.csv">Завантажити шаблон (CSV)</a></p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-08.html" rel="prev" title="Написання і виконання тестів командою QA (різні рівні і види тестування; модульні,…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Написання і виконання тестів командою QA (різні рівні і види тестування; модульні,…</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-09" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-10.html" rel="next" title="Визначити вплив категорій ризику і ймовірність їх впливу"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Визначити вплив категорій ризику і ймовірність їх впливу</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

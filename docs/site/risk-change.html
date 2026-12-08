@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ризики, зміни, календар, RACI · Документація проєкту</title>
+<meta name="description" content="Ризики, зміни, календар, RACI — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group" open><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html" class="is-active">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Ризики, зміни, календар, RACI</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 3 · Управління</p>
+<h1>Ризики, зміни, календар, RACI</h1>
+<p class="page-head__lead">Реєстр ризиків, журнал змін, ресурси, RACI.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Спринт 4 · PM · версія 1.1 · 11.11.2026</strong></p>
+<h2 id="risks">1. Реєстр ризиків</h2>
+<p>Оцінка: ймовірність (1–5) × вплив (1–5); 15+ — високий ризик.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ризик</th>
+<th>Ймов.</th>
+<th>Вплив</th>
+<th>Бал</th>
+<th>Відповідь</th>
+<th>Власник</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>R-01</td>
+<td>Немає окремого PM/QA; ролі перетинаються</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>RACI, перехресне тестування, рев'ю ментора</td>
+<td>Team Lead</td>
+<td>активний</td>
+</tr>
+<tr>
+<td>R-02</td>
+<td>Нечіткі відповіді замовника</td>
+<td>4</td>
+<td>4</td>
+<td>16</td>
+<td>припущення в документах, ітеративні демо</td>
+<td>БА</td>
+<td>активний</td>
+</tr>
+<tr>
+<td>R-03</td>
+<td>Складність парності/конфліктів</td>
+<td>4</td>
+<td>5</td>
+<td>20</td>
+<td>окремий сервіс, тести на всі комбінації</td>
+<td>техлід</td>
+<td>знижено</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>Переробка через зміну вимог</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>журнал змін, MVP-межі</td>
+<td>PM</td>
+<td>контроль</td>
+</tr>
+<tr>
+<td>R-05</td>
+<td>Docker-середовище не стартує</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>healthchecks, README, повторний прогін</td>
+<td>DevOps</td>
+<td>знижено</td>
+</tr>
+<tr>
+<td>R-06</td>
+<td>Втрата даних при рестарті</td>
+<td>2</td>
+<td>5</td>
+<td>10</td>
+<td>том <code>rozklad_pgdata</code>, міграції, seed only empty</td>
+<td>DevOps</td>
+<td>знижено</td>
+</tr>
+<tr>
+<td>R-07</td>
+<td>Неповне тестування</td>
+<td>3</td>
+<td>4</td>
+<td>12</td>
+<td>RTM, чек-листи, 535 + 85 тестів (на 08.12.2026; на 11.11 — 109 + 24)</td>
+<td>QA</td>
+<td>контроль</td>
+</tr>
+<tr>
+<td>R-08</td>
+<td>Нереалістичний обсяг Excel</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>обмеження MVP, тести на 1–15 груп</td>
+<td>PM</td>
+<td>знижено</td>
+</tr>
+<tr>
+<td>R-09</td>
+<td>Відсутність Jira-історії</td>
+<td>4</td>
+<td>2</td>
+<td>8</td>
+<td>мапінг у документації</td>
+<td>PM</td>
+<td>прийнято</td>
+</tr>
+<tr>
+<td>R-10</td>
+<td>Сумісність mobile</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>mobile-first, ручний прогін 360–430 px</td>
+<td>UI/UX</td>
+<td>знижено</td>
+</tr>
+</tbody>
+</table>
+<h2 id="changes">2. Журнал змін</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Дата</th>
+<th>Зміна</th>
+<th>Причина</th>
+<th>Вплив</th>
+<th>Артефакт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH-01</td>
+<td>23.09</td>
+<td>Публічний розклад без входу</td>
+<td>сценарій «5 секунд»</td>
+<td>новий public API</td>
+<td><a href="public-api.html">public API</a></td>
+</tr>
+<tr>
+<td>CH-02</td>
+<td>14.10</td>
+<td>Модульний моноліт замість мікросервісів</td>
+<td>швидкість MVP</td>
+<td>одна БД, один деплой</td>
+<td><a href="modeling.html">моделювання</a></td>
+</tr>
+<tr>
+<td>CH-03</td>
+<td>04.11</td>
+<td>Адмін-редактор — список, не календар</td>
+<td>швидший пошук і фільтри</td>
+<td>нова сторінка</td>
+<td><a href="sprint-5.html">Sprint 5</a></td>
+</tr>
+<tr>
+<td>CH-04</td>
+<td>11.11</td>
+<td>Курс групи — з назви</td>
+<td>124 → 1, 224 → 2</td>
+<td>поле «Курс» прибрано</td>
+<td><a href="sprint-5.html">групи</a></td>
+</tr>
+<tr>
+<td>CH-05</td>
+<td>11.11</td>
+<td>Дати семестру — день/місяць/рік</td>
+<td>нативний календар незручний</td>
+<td>новий <code>DateSelect</code></td>
+<td><a href="design.html">дизайн</a></td>
+</tr>
+<tr>
+<td>CH-06</td>
+<td>18.11</td>
+<td>Студентські акаунти приховані з адмінки</td>
+<td>розділ для персоналу</td>
+<td>фільтр ролей</td>
+<td><a href="dispatcher-cabinet.html">користувачі</a></td>
+</tr>
+</tbody>
+</table>
+<h2 id="calendar">3. Календарний план</h2>
+<table>
+<thead>
+<tr>
+<th>Спринт</th>
+<th>Дати</th>
+<th>Основні роботи</th>
+<th>Віха</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>09.09–23.09</td>
+<td>концепція, стейкголдери, команда</td>
+<td>концепція затверджена</td>
+</tr>
+<tr>
+<td>1</td>
+<td>23.09–07.10</td>
+<td>вимоги, персони, vision, вайрфрейми, техбаза</td>
+<td>вимоги й дизайн v1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>08.10–21.10</td>
+<td>статут, діаграми, UI kit, Jira-мапінг</td>
+<td>архитектура й дизайн</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22.10–04.11</td>
+<td>беклог, DoR/DoD, оцінки, тест-план</td>
+<td>перший інкремент</td>
+</tr>
+<tr>
+<td>4</td>
+<td>05.11–18.11</td>
+<td>конфлікти, зміни, Excel, тести, ризики</td>
+<td>MVP готовий</td>
+</tr>
+<tr>
+<td>5</td>
+<td>19.11–02.12</td>
+<td>регресія, демо, документація, захист</td>
+<td>захист</td>
+</tr>
+</tbody>
+</table>
+<h2 id="resources">4. План ресурсів</h2>
+<table>
+<thead>
+<tr>
+<th>Ресурс</th>
+<th>Роль</th>
+<th>Оцінка</th>
+<th>Примітка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Загул Іван</td>
+<td>Team Lead, Backend, PM, DevOps</td>
+<td>12–16 год/тиждень</td>
+<td>координація + backend</td>
+</tr>
+<tr>
+<td>Катриніна Наталія</td>
+<td>UI/UX Designer</td>
+<td>8–12 год/тиждень</td>
+<td>дослідження, дизайн, прототип</td>
+</tr>
+<tr>
+<td>Кісель Наталія</td>
+<td>Business Analyst, QA-план</td>
+<td>8–12 год/тиждень</td>
+<td>вимоги, беклог, тест-план</td>
+</tr>
+<tr>
+<td>Новицький Олександр</td>
+<td>Full-Stack, RPA, QA-автоматизація</td>
+<td>12–16 год/тиждень</td>
+<td>frontend + інтеграція</td>
+</tr>
+<tr>
+<td>Зацерковний Іван</td>
+<td>Ментор / куратор</td>
+<td>1–2 год/тиждень</td>
+<td>рев'ю за графіком</td>
+</tr>
+<tr>
+<td>Docker Desktop</td>
+<td>локальне середовище</td>
+<td>—</td>
+<td>4 контейнери</td>
+</tr>
+<tr>
+<td>GitHub / репозиторій</td>
+<td>код і документація</td>
+<td>—</td>
+<td>основне джерело</td>
+</tr>
+<tr>
+<td>Google Doc / Moodle</td>
+<td>вимоги курсу</td>
+<td>—</td>
+<td>лише читання</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Обладнання:</strong> ноутбук, 8+ ГБ RAM, Docker. <strong>Бюджет:</strong> 0 грн.</p>
+<h2 id="raci">5. RACI</h2>
+<p>R — виконує, A — відповідає, C — консультує, I — інформується.</p>
+<table>
+<thead>
+<tr>
+<th>Активність</th>
+<th>PM</th>
+<th>БА</th>
+<th>UI/UX</th>
+<th>Tech Lead</th>
+<th>QA</th>
+<th>Ментор</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Концепція / межі</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+</tr>
+<tr>
+<td>Вимоги / use cases</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Дизайн / UI kit</td>
+<td>A</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Архітектура / БД</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Беклог / оцінки</td>
+<td>A</td>
+<td>R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Реалізація</td>
+<td>A</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Тестування</td>
+<td>A</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>R</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Ризики / зміни</td>
+<td>A/R</td>
+<td>C</td>
+<td>I</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+<tr>
+<td>Демо / захист</td>
+<td>A/R</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>C</td>
+<td>I</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Матриця показує <strong>функції</strong>, а не окремих людей. Фактичний розподіл:
+Загул Іван — PM/Tech Lead/Backend; Кісель Наталія — BA/QA-план;
+Катриніна Наталія — UI/UX; Новицький Олександр — Full-Stack/QA-автоматизація.
+QA — перехресна відповідальність усієї команди.</p>
+</blockquote>
+<h2>6. Політика змін</h2>
+<ol>
+<li>Будь-яка зміна вимог фіксується в журналі змін.</li>
+<li>Оцінюється вплив на MVP, тести й документацію.</li>
+<li>Якщо зміна ламає Must-вимогу — рішення ухвалює PM/ментор.</li>
+<li>Після зміни оновлюються RTM, тести й сторінка артефакту.</li>
+<li>Задачі в Jira створюються з поточними датами.</li>
+</ol>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

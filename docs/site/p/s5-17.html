@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Посилання на репозиторій з кодом та README · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-17" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 17 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Документ</p>
+    <h1>Посилання на репозиторій з кодом та README</h1>
+    <p class="ip-task">Завдання Лаби 8-Посилання на репозиторій з кодом та README</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Репозиторій</h2>
+<ul>
+<li>Адреса: <a href="https://github.com/oleksandr38kebab342/schedule_chnu">github.com/oleksandr38kebab342/schedule_chnu</a>, гілка <code>main</code>.</li>
+<li>Вміст: <code>backend/</code> (FastAPI, SQLAlchemy, Alembic, тести), <code>frontend/</code> (React, TypeScript, Vite, тести), <code>docs/</code> (артефакти спринтів), <code>docs/site/</code> (цей сайт), <code>docker-compose.yml</code>; <code>.github/workflows/ci.yml</code> ще не закомічено.</li>
+<li>Історія: від 21.09.2026 (сайт-презентація) до 19.10.2026 (PR #1 з backend і frontend). Зміни 25–26.11 у робочій копії, див. <a href="s5-13.html">s5-13</a>.</li>
+</ul>
+<h2>README</h2>
+<p><a href="https://github.com/oleksandr38kebab342/schedule_chnu/blob/main/README.md">README.md</a> у корені репозиторію описує:</p>
+<ul>
+<li>призначення системи і стек (FastAPI, PostgreSQL 17, Redis 7, React 19, Nginx, Docker Compose);</li>
+<li>швидкий старт;</li>
+<li>production-налаштування (змінні <code>ENVIRONMENT</code>, <code>JWT_SECRET</code>, <code>SEED_ADMIN_PASSWORD</code>, <code>POSTGRES_PASSWORD</code>, <code>SEED_DEMO=0</code>);</li>
+<li>розробку без Docker;</li>
+<li>команду й посилання на документацію.</li>
+</ul>
+<h2>Запуск</h2>
+<p>Docker (рекомендовано):</p>
+<pre><code class="language-bash">docker compose up -d --build
+</code></pre>
+<p>Після старту: розклад на <code>http://localhost:5180</code>, документація API на <code>http://localhost:8000/docs</code>. Демо-дані створюються, якщо <code>SEED_DEMO=1</code> і база порожня.</p>
+<p>Без Docker:</p>
+<pre><code class="language-bash">cd backend &amp;&amp; python -m venv .venv &amp;&amp; .venv/bin/pip install -r requirements.txt
+.venv/bin/python -m pytest
+cd frontend &amp;&amp; npm install &amp;&amp; npm test
+</code></pre>
+<h2>Перевірка</h2>
+<p>Перевірено 08.12.2026: backend <code>pytest</code> — 535 passed; frontend <code>npm test</code> (vitest) — 85 passed; <code>npx tsc -b</code> без помилок. CI-файл <code>.github/workflows/ci.yml</code> (ще не закомічено) запускає ті самі перевірки (див. <a href="s5-07.html">s5-07</a>).</p>
+<p>README оновлено 08.12: лічильники 535 і 85 у командах запуску тестів відповідають прогону.</p>
+<p>Видимість репозиторію: раніше зафіксований запит до GitHub без автентифікації повернув 404, тобто репозиторій, ймовірно, приватний. З цього середовища доступу до GitHub немає, тож перевірити повторно не вдалося.</p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-16.html" rel="prev" title="Успішний публічний захист проєкту перед аудиторією"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Успішний публічний захист проєкту перед аудиторією</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-17" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-18.html" rel="next" title="Лаба 7"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Лаба 7</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>
