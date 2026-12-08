@@ -36,9 +36,14 @@
 </ul>
 <p><img alt="Запуски GitHub Actions: CI на PR #2 пройшов" src="../assets/screens/github-actions.jpg" /></p>
 <ul>
+<li><strong>Захист гілки <code>main</code>:</strong> злиття лише через pull request (1 схвалення), обов'язкові перевірки <code>backend (pytest, SQLite)</code> і <code>frontend (tsc, vitest, oxlint)</code>.</li>
+<li><strong>Зв'язок Jira ↔ GitHub:</strong> встановлено застосунок GitHub for Atlassian, під'єднано репозиторій <code>schedule_chnu</code>; PR #2 містить ключі ROZ-42, ROZ-44, ROZ-49, ROZ-50 і показується в панелі Development цих задач.</li>
+</ul>
+<p><img alt="GitHub for Atlassian: репозиторій під'єднано до Jira" src="../assets/screens/github-for-jira.jpg" /></p>
+<ul>
 <li><strong>Trello:</strong> дошка команди з колонками Code Review і Ready for QA (<a href="s3-25.html">s3-25</a>).</li>
-<li><strong>Репозиторій:</strong> <a href="https://github.com/oleksandr38kebab342/schedule_chnu">github.com/oleksandr38kebab342/schedule_chnu</a>. Гілка <code>main</code> і гілка <code>sprint-5-final</code> (запушена, 5 комітів).</li>
-<li><strong>CI на GitHub Actions:</strong> файл <code>.github/workflows/ci.yml</code> з двома job-ами: <code>backend</code> і <code>frontend</code>. Запускається на push і pull request до <code>main</code>. Файл є в гілці <code>sprint-5-final</code>. Прогін на GitHub у цьому пункті не зафіксовано.</li>
+<li><strong>Репозиторій:</strong> <a href="https://github.com/oleksandr38kebab342/schedule_chnu">github.com/oleksandr38kebab342/schedule_chnu</a>. Гілка <code>main</code> (захищена) і гілка <code>sprint-5-final</code> з PR #2.</li>
+<li><strong>CI на GitHub Actions:</strong> файл <code>.github/workflows/ci.yml</code> з двома job-ами: <code>backend</code> і <code>frontend</code>. Запускається на push і pull request до <code>main</code>. Прогін на PR #2 пройшов (3 / 3 перевірки, див. нижче).</li>
 <li><strong>Перевірка команд локально (08.12.2026):</strong> кожна команда з CI пройшла без помилок на поточному коді: <code>pytest</code> (backend, Python 3.12 у чистому venv без <code>.env</code>), <code>npx tsc -b</code>, <code>npx vitest run</code> (85 тестів), <code>npx oxlint src</code> (0 помилок, 17 попереджень).</li>
 <li><strong>Staging:</strong> стек <code>docker compose up -d --build</code> (web, api, db, cache) на локальній машині.</li>
 </ul>
@@ -116,8 +121,6 @@ jobs:
 <p>CI не розгортає нічого сам: збірка й запуск контейнерів на staging виконуються вручну командою <code>docker compose</code>. Образи <code>api</code> і <code>web</code> збираються з <code>./backend</code> і <code>./frontend</code> локально.</p>
 <h2>Що лишилось</h2>
 <ul>
-<li><strong>Зв'язок Jira ↔ GitHub</strong> (застосунок GitHub for Jira) не підключено.</li>
-<li><strong>Захист гілки <code>main</code></strong> (Settings → Branches → rule для <code>main</code>): вимога pull request, обов'язкові status checks <code>backend</code> і <code>frontend</code> — не увімкнено.</li>
 <li><strong>Повний життєвий цикл дефектів</strong> у Jira (New → Open → In Progress → Fixed → Verified → Closed, з переходом Reopened) не налаштовано.</li>
 <li><strong>Розгортання на staging у хмарі</strong> не зроблено: staging — локальний <code>docker compose</code>, зовнішній хостинг не входить у MVP (<a href="../project-charter.html">статут, розд. 7</a>).</li>
 </ul>
