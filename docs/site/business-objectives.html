@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бізнес-цілі SMART · Документація проєкту</title>
+<meta name="description" content="Бізнес-цілі SMART — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group" open><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html" class="is-active">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Бізнес-цілі SMART</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 1 · Вимоги</p>
+<h1>Бізнес-цілі SMART</h1>
+<p class="page-head__lead">Вимірювані цілі та критерії успіху продукту.</p>
+</div>
+<div class="prose">
+<p class="source-note">Артефакт: <code>docs/sprint-1/03_business_objectives_smart.md</code>. Конвертовано у HTML 18.11.2026; зміст спринту збережено, актуальні уточнення — у пізніших сторінках.</p><p><strong>Спринт 1</strong> · БА. Числові порогові значення, яких немає в ТЗ, позначено <strong>(пропозиція)</strong> і мають бути підтверджені замовником.</p>
+<h2>Бізнес-цілі</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ціль</th>
+<th>S — конкретно</th>
+<th>M — вимірювано</th>
+<th>A — досяжно</th>
+<th>R — доречно</th>
+<th>T — строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BO-1</td>
+<td>Прибрати приховані конфлікти</td>
+<td>Система виявляє конфлікти групи, викладача, аудиторії, підгрупи з урахуванням парності</td>
+<td>5/5 комбінацій ODD/EVEN/BOTH з розділу 104 дають очікуваний результат в автотестах</td>
+<td>Логіка детермінована, покривається юніт-тестами</td>
+<td>Головна проблема Excel-процесу</td>
+<td>Готово до кінця спринту 10</td>
+</tr>
+<tr>
+<td>BO-2</td>
+<td>Коректний календар</td>
+<td>Тиждень рахується від початку семестру, ІІ семестр з тижня 1</td>
+<td>Сценарії розділу 103 (01.09, 07.09, ІІ семестр) проходять</td>
+<td>Проста обчислювана логіка</td>
+<td>Основа парності й конфліктів</td>
+<td>Кінець спринту 5</td>
+</tr>
+<tr>
+<td>BO-3</td>
+<td>Друкований Excel без втрат</td>
+<td>Експорт групи/груп у .xlsx за структурою розділу 50–63</td>
+<td>15/15 сценаріїв розділу 101 і всі пункти acceptance розділу 102 виконані</td>
+<td>Є чіткий опис і бібліотека openpyxl</td>
+<td>Замінює ручне оформлення</td>
+<td>Кінець спринту 13</td>
+</tr>
+<tr>
+<td>BO-4</td>
+<td>Швидкий перегляд</td>
+<td>Розклад групи/викладача/аудиторії віддається з Redis-кешу</td>
+<td>Відповідь з кешу ≤ 300 мс на p95 <strong>(пропозиція)</strong></td>
+<td>Стандартна схема кешування</td>
+<td>Щоденний масовий перегляд</td>
+<td>Кінець спринту 11</td>
+</tr>
+<tr>
+<td>BO-5</td>
+<td>Прозорість змін</td>
+<td>Кожен override і критична зміна пишуться в audit log</td>
+<td>100% override мають причину й автора</td>
+<td>Проста таблиця audit_logs</td>
+<td>Звітність, довіра</td>
+<td>Кінець спринту 10</td>
+</tr>
+<tr>
+<td>BO-6</td>
+<td>Успішний захист</td>
+<td>Працюючий MVP розгорнуто й показано</td>
+<td>Усі MVP-1…MVP-6 демонструються на живих даних</td>
+<td>Розбито на 16 спринтів</td>
+<td>Вимога курсу</td>
+<td>Спринт 15</td>
+</tr>
+</tbody>
+</table>
+<h2>Критерії успіху продукту</h2>
+<ul>
+<li>Реальний друкований розклад завантажується без втрати нестандартних випадків (розділ 113).</li>
+<li>Диспетчер створює заняття і бачить конфлікт до збереження; override можливий лише з правом <code>schedule.override_conflict</code>.</li>
+<li>Excel відкривається, друкується Landscape, шапка повторюється на сторінках.</li>
+<li>Права перевіряються на backend, критичні дії записуються в журнал.</li>
+</ul>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

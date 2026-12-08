@@ -32,6 +32,9 @@ export interface TeacherView {
 
 export interface LessonView {
   entry_id: number
+  /** Виняток, що породив це проведення (ADD, перенесення тощо); null — звичайна пара за шаблоном.
+   *  Пара (entry_id, exception_id) унікальна в межах дня. */
+  exception_id: number | null
   pair_number: number
   pair_label: string | null
   starts_at: string
@@ -142,6 +145,18 @@ export interface CalendarInfo {
   closed_reason: string | null
 }
 
+/** Призначення ролі: scope_type/scope_id — null для загального (всього університету). */
+export interface RoleAssignment {
+  role: string
+  scope_type: 'faculty' | 'department' | null
+  scope_id: number | null
+}
+
+export interface AssignmentRead extends RoleAssignment {
+  role_name: string
+  scope_name: string | null
+}
+
 export interface CurrentUser {
   id: number
   email: string
@@ -149,6 +164,20 @@ export interface CurrentUser {
   is_active: boolean
   roles: string[]
   permissions: string[]
+  assignments: AssignmentRead[]
+  /** Рівень найвищої ролі користувача: 100 — суперадмін, 80 — головний адмін, нижче — локальні. */
+  level: number
+}
+
+/** Кількість записів, які буде видалено разом із факультетом або кафедрою. */
+export interface DeleteImpact {
+  departments: number
+  groups: number
+  subgroups: number
+  teachers: number
+  lessons: number
+  /** Призначення ролей (адміністраторів), що будуть зняті разом із підрозділом. */
+  role_assignments: number
 }
 
 export interface ScheduleEntry {
@@ -249,4 +278,151 @@ export interface AuditRecord {
   old_value: unknown
   new_value: unknown
   reason: string | null
+}
+
+/** Повний запис викладача для редагування в довідниках. */
+export interface TeacherRecord {
+  id: number
+  first_name: string
+  last_name: string
+  middle_name: string | null
+  short_name: string | null
+  full_name: string
+  degree: string | null
+  position: string | null
+  is_active: boolean
+  department_ids: number[]
+  primary_department_id: number | null
+}
+
+export interface TeacherPayload {
+  first_name: string
+  last_name: string
+  middle_name?: string | null
+  short_name?: string | null
+  degree?: string | null
+  position?: string | null
+  department_ids?: number[]
+  primary_department_id?: number | null
+  is_active?: boolean
+}
+
+export interface DepartmentOption {
+  id: number
+  faculty_id: number
+  name: string
+  code: string
+  short_name: string | null
+  parent_id: number | null
+  is_active: boolean
+}
+
+export interface FacultyRecord {
+  id: number
+  name: string
+  code: string
+  short_name: string | null
+  is_active: boolean
+}
+
+/** Створення факультету: код задається лише тут, пізніше не змінюється. */
+export interface FacultyCreatePayload {
+  name: string
+  code: string
+  short_name?: string | null
+}
+
+export interface FacultyUpdatePayload {
+  name?: string
+  short_name?: string | null
+  is_active?: boolean
+}
+
+export interface DepartmentPayload {
+  faculty_id: number
+  name: string
+  code: string
+  short_name?: string | null
+  is_active?: boolean
+}
+
+export interface PairTimePayload {
+  number: number
+  starts_at: string
+  ends_at: string
+  label?: string | null
+}
+
+export interface RoleOption {
+  code: string
+  name: string
+  level: number
+  allowed_scopes: ('faculty' | 'department' | null)[]
+  /** Чи може поточний користувач видати цю роль (з урахуванням рівня й області). */
+  grantable: boolean
+}
+
+export interface UserRecord {
+  id: number
+  email: string
+  full_name: string
+  is_active: boolean
+  roles: string[]
+  role_names: string[]
+  assignments: AssignmentRead[]
+  /** Чи може поточний користувач редагувати/видаляти цей запис. */
+  can_manage: boolean
+}
+
+export interface UserPayload {
+  email?: string
+  full_name: string
+  password?: string
+  is_active: boolean
+  /** Повний набір призначень: на сервері замінює попередній. */
+  assignments: RoleAssignment[]
+}
+
+export interface GroupRecord {
+  id: number
+  department_id: number
+  name: string
+  course: number | null
+  students_count: number | null
+  is_active: boolean
+}
+
+export interface GroupPayload {
+  department_id: number
+  name: string
+  course?: number | null
+  students_count?: number | null
+  is_active?: boolean
+}
+
+export interface AcademicYearRecord {
+  id: number
+  name: string
+  starts_on: string
+  ends_on: string
+}
+
+export type WeekParity = 'ODD' | 'EVEN'
+
+export type SemesterRecord = SemesterOption
+
+export interface SemesterPayload {
+  name?: string
+  start_date?: string
+  end_date?: string
+  first_week_parity?: WeekParity
+}
+
+export interface SemesterCreatePayload {
+  academic_year_id: number
+  ordinal: 1 | 2
+  name: string
+  start_date: string
+  end_date: string
+  first_week_parity: WeekParity
 }

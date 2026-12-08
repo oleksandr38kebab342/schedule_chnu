@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Описати вимоги використовуючи Use case specification (декілька use case для перших,… · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-03" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 3 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Документ</p>
+    <h1>Описати вимоги використовуючи Use case specification (декілька use case для перших,…</h1>
+    <p class="ip-task">Завдання лаби 4: описати вимоги використовуючи Use case specification (декілька use case для перших, поточних і планового спринтів розробки for Product Backlog items for MVP) - BA, QA, Team Lead with developers</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>BA, QA, Team Lead with developers</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Перелік use case-ів за спринтами</h2>
+<p>Use case-и взято з <code>requirements.md</code>, розділ 5, і доповнено до повних специфікацій. Відповідність історіям беклогу — з <code>backlog.md</code>, розділ 2. «Поточний» — Спринт 3 (22.10–04.11), «плановий» — Спринт 4 (05.11–18.11).</p>
+<table>
+<thead>
+<tr>
+<th>UC</th>
+<th>Use case</th>
+<th>Актор</th>
+<th>Історія беклогу</th>
+<th>Спринт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UC-01</td>
+<td>Створити заняття</td>
+<td>Диспетчер</td>
+<td>US-05</td>
+<td>поточний (3)</td>
+</tr>
+<tr>
+<td>UC-02</td>
+<td>Дозволити конфлікт (override)</td>
+<td>Диспетчер з правом</td>
+<td>US-07</td>
+<td>плановий (4)</td>
+</tr>
+<tr>
+<td>UC-03</td>
+<td>Перенести пару на дату</td>
+<td>Диспетчер</td>
+<td>US-08</td>
+<td>плановий (4)</td>
+</tr>
+<tr>
+<td>UC-04</td>
+<td>Переглянути розклад групи</td>
+<td>Студент</td>
+<td>US-09</td>
+<td>3 за розділом 7 беклогу, 4 за таблицею</td>
+</tr>
+<tr>
+<td>UC-05</td>
+<td>Експортувати Excel</td>
+<td>Диспетчер</td>
+<td>US-12</td>
+<td>плановий (4)</td>
+</tr>
+<tr>
+<td>UC-06</td>
+<td>Керувати користувачем</td>
+<td>Суперадміністратор, головний адміністратор у межах своєї ролі</td>
+<td>US-13</td>
+<td>плановий (4)</td>
+</tr>
+</tbody>
+</table>
+<p>Для перших спринтів (2) use case-ів немає: довідники й календар (US-01…US-04) описані як історії, без окремих use case-ів.</p>
+<h2>UC-01. Створити заняття</h2>
+<p><strong>Актор:</strong> диспетчер.
+<strong>Передумова:</strong> вхід виконано, семестр і довідники завантажені.</p>
+<p><strong>Основний потік:</strong></p>
+<ol>
+<li>Диспетчер відкриває «Заняття» і натискає «+ Заняття».</li>
+<li>Обирає дисципліну, тип, пару, день, парність, аудиторію.</li>
+<li>Додає групи, підгрупи, потоки, викладачів і аудиторії.</li>
+<li>Система перевіряє конфлікти.</li>
+<li>Конфліктів немає — заняття зберігається.</li>
+</ol>
+<p><strong>Альтернативні потоки:</strong></p>
+<ul>
+<li>Конфлікт <code>WARNING</code> (група або підгрупа, BR-02) — заняття зберігається з попередженням (<code>test_group_overlap_is_warning_not_error</code>).</li>
+<li>Конфлікт <code>ERROR</code> (викладач або аудиторія, BR-01) — збереження блокується з поясненням (<code>test_room_conflict_blocks_without_override</code>); перехід до UC-02.</li>
+</ul>
+<p><strong>Післяумова:</strong> заняття є в розкладі; кеш публічних запитів інвалідовано; запис в журналі дій.</p>
+<p><strong>Пов'язано:</strong> FR-04, FR-05; <code>test_schedule_api.py</code>, <code>test_conflicts_service.py</code>; TC-03, TC-04.</p>
+<h2>UC-02. Дозволити конфлікт (override)</h2>
+<p><strong>Актор:</strong> диспетчер з правом <code>schedule.override_conflict</code>.
+<strong>Передумова:</strong> UC-01 показав конфлікт <code>ERROR</code> (BR-01).</p>
+<p><strong>Основний потік:</strong></p>
+<ol>
+<li>Диспетчер бачить блокуючий конфлікт і його пояснення.</li>
+<li>Вводить причину (поле <code>override_reason</code>, до 500 символів).</li>
+<li>Система перевіряє право <code>schedule.override_conflict</code> і область дії.</li>
+<li>Система зберігає заняття, записує конфлікти й причину в журнал дій.</li>
+</ol>
+<p><strong>Винятки:</strong></p>
+<ul>
+<li>Причину не введено — заняття не зберігається, відповідь містить перелік конфліктів (<code>saved = false</code>). Тест: <code>test_room_conflict_blocks_without_override</code>.</li>
+<li>Права немає — відповідь 403 «Немає права зберігати попри конфлікт». Тест: <code>test_override_without_permission_is_forbidden</code>.</li>
+<li>Конфлікт <code>WARNING</code> (BR-02) не потребує override: заняття зберігається з попередженням (див. UC-01).</li>
+</ul>
+<p>Правило діє і для створення (<code>POST</code>), і для редагування (<code>PUT</code>) заняття.</p>
+<p><strong>Післяумова:</strong> заняття збережено з конфліктом; у журналі дій — автор, причина й конфлікт. Тест: <code>test_dispatcher_can_override_with_reason</code>.</p>
+<p><strong>Пов'язано:</strong> FR-06, BR-01, US-07; TC-05; <code>test_schedule_api.py</code>.</p>
+<h2>UC-03. Перенести пару на дату</h2>
+<p><strong>Актор:</strong> диспетчер з правом <code>schedule.move</code>.
+<strong>Передумова:</strong> заняття є в базовому розкладі семестру (регулярна пара, не виняток).</p>
+<p><strong>Основний потік:</strong></p>
+<ol>
+<li>Диспетчер відкриває «Керування» → «Зміни на дату», обирає групу й день, у картці пари натискає «Дії» → «Заміна / перенесення» → «Перенести» і вказує нову дату й нову пару. Нова пара обов'язкова (<code>test_move_requires_new_slot</code>).</li>
+<li>Система перевіряє: нова дата в межах семестру; дата не є святом чи канікулами; на новій даті немає звичайного заняття на ту саму пару; одна й та сама звичайна пара не змінюється двічі на одну дату.</li>
+<li>Система створює виняток: на старій даті статус <code>MOVED_OUT</code>, на новій — <code>MOVED_IN</code>.</li>
+<li>Конфлікти на новій даті перевіряються так само, як для заняття (UC-01).</li>
+</ol>
+<p><strong>Винятки (з тестами):</strong></p>
+<ul>
+<li>нова дата поза семестром — <code>test_move_target_date_must_be_inside_semester</code>;</li>
+<li>нова дата вже має звичайне заняття на ту саму пару — <code>test_move_to_date_already_in_regular_schedule_is_rejected</code>;</li>
+<li>повторна зміна тієї самої звичайної пари на ту саму дату — <code>test_regular_lesson_takes_only_one_change_per_date</code>; та сама перевірка на рівні БД — <code>test_database_rejects_second_regular_change_on_same_date</code>;</li>
+<li>перенесення на канікули або свято — <code>test_move_onto_vacation_is_rejected</code>, <code>test_add_on_holiday_is_rejected</code>.</li>
+</ul>
+<p>Перенесення на інший день тижня дозволене: <code>test_move_to_other_weekday_is_accepted</code>.</p>
+<p><strong>Варіанти того самого потоку:</strong></p>
+<ul>
+<li>скасування (CANCEL): статус <code>CANCELLED</code> з причиною, пара видна закресленою — <code>test_cancel_shows_in_public_view</code>;</li>
+<li>заміна (REPLACE): викладач-замісник обов'язковий і видно лише на своїй даті — <code>test_replacement_requires_target_and_shows_substitute</code>;</li>
+<li>перенесення із заміною: замісник бачить пару на новій даті — <code>test_move_with_substitute_shows_in_substitute_public_view</code>.</li>
+</ul>
+<p><strong>Післяумова:</strong> базовий розклад (звичайні заняття) не змінено; зміна видна в публічному розкладі на обох датах (<code>test_move_to_another_date_shows_on_both_days</code>).</p>
+<p><strong>Пов'язано:</strong> FR-07, US-08; TC-06, TC-07; <code>test_schedule_changes_api.py</code>, <code>test_schedule_view.py</code>.</p>
+<h2>UC-04. Переглянути розклад групи</h2>
+<p><strong>Актор:</strong> студент (без входу).</p>
+<p><strong>Основний потік:</strong></p>
+<ol>
+<li>Студент відкриває публічну сторінку розкладу.</li>
+<li>Знаходить групу пошуком за назвою (<code>GET /public/groups</code>); групи впорядковано природно (<code>test_groups_are_sorted_naturally</code>).</li>
+<li>За потреби обирає підгрупу (<code>GET /public/groups/{id}/subgroups</code>).</li>
+<li>Обирає день або тиждень (<code>GET /public/schedule/group/{id}/day</code> або <code>/week</code>).</li>
+<li>Бачить назви дисциплін, викладачів і аудиторій, а не ідентифікатори (<code>test_lesson_is_denormalized_for_display</code>).</li>
+</ol>
+<p><strong>Альтернативні потоки і винятки:</strong></p>
+<ul>
+<li>група не знайдена — 404 (<code>test_unknown_group_gives_404</code>);</li>
+<li>свято закриває день (<code>test_holiday_closes_the_day</code>);</li>
+<li>скасована пара показана з причиною (<code>test_cancelled_lesson_is_shown_with_reason</code>);</li>
+<li>публічний перегляд можна вимкнути конфігурацією (<code>test_public_access_can_be_switched_off</code>).</li>
+</ul>
+<p><strong>Правило доступу (BR-08):</strong> студент бачить пари без підгрупи і своєї підгрупи; пари чужої підгрупи приховані (<code>test_subgroup_filter_hides_other_subgroup</code>).</p>
+<p><strong>Післяумова:</strong> інформація показана без входу в систему; публічний роутер приймає лише <code>GET</code> (TP-08, <code>test_public_router_is_read_only</code>). Ті самі маршрути є для викладача й аудиторії (FR-08).</p>
+<p><strong>Пов'язано:</strong> FR-08, US-09; <code>test_public_api.py</code>, <code>test_schedule_view.py</code>; TC-08, TC-11.</p>
+<h2>UC-05. Експортувати Excel</h2>
+<p><strong>Актор:</strong> диспетчер з правом <code>schedule.export</code>.
+<strong>Передумова:</strong> семестр існує, у системі є групи.</p>
+<p><strong>Основний потік:</strong></p>
+<ol>
+<li>Диспетчер на сторінці «Експорт» обирає семестр, макет (факультетський — за замовчуванням, або груповий) і одну чи кілька груп.</li>
+<li>Система бере існуючі групи з переліку. Якщо жодна з указаних не існує — відмова.</li>
+<li>Система формує <code>.xlsx</code>: альбомна орієнтація (<code>test_workbook_is_valid_xlsx_with_header</code>), дворядкова сітка тиждень ODD/EVEN (<code>test_both_parity_fills_odd_and_even</code>, <code>test_vertical_merge_when_odd_equals_even</code>), кілька груп — кілька аркушів (<code>test_multiple_group_sheets</code>).</li>
+<li>Файл завантажується в браузері; експорт записується в журнал дій (<code>schedule.export</code>).</li>
+</ol>
+<p><strong>Винятки:</strong></p>
+<ul>
+<li>жодна з указаних груп не існує — 422 «Жодної з указаних груп не існує» (<code>test_export_rejects_unknown_groups</code>);</li>
+<li>семестр не знайдено — 404 «Семестр не знайдено» (<code>test_unknown_semester_returns_404</code>);</li>
+<li>невідомий макет — відмова (<code>test_invalid_layout_rejected</code>).</li>
+</ul>
+<p><strong>Безпека:</strong> текст користувача не записується у файл як формула (<code>test_export_never_stores_user_text_as_formula</code>).</p>
+<p><strong>Післяумова:</strong> <code>.xlsx</code> відкривається і друкується; ручна перевірка — TC-09.</p>
+<p><strong>Пов'язано:</strong> FR-10, US-12; <code>test_export_api.py</code>, <code>test_excel_service.py</code>, <code>test_schedule_api.py</code>.</p>
+<h2>UC-06. Керувати користувачем</h2>
+<p><strong>Актор:</strong> суперадміністратор; головний адміністратор — лише для користувачів нижчих ролей (<code>test_chief_admin_cannot_create_super_admin</code>, <code>test_chief_admin_can_grant_dispatcher</code>).
+<strong>Передумова:</strong> актор увійшов і має право керувати користувачами. Диспетчер список користувачів не бачить (<code>test_dispatcher_cannot_list_users</code>).</p>
+<p><strong>Основний потік:</strong></p>
+<ol>
+<li>Відкриває «Користувачі».</li>
+<li>Бачить тих, ким може керувати, і себе (<code>GET /users</code>).</li>
+<li>Створює користувача, змінює роль, область дії (факультет або кафедра), пароль або активність.</li>
+<li>Система зберігає зміну і пише її в журнал дій з автором, старим і новим значенням (для пароля — лише позначка «пароль змінено»).</li>
+</ol>
+<p><strong>Правила (з тестами):</strong></p>
+<ul>
+<li>не можна видалити себе чи деактивувати себе — <code>test_admin_cannot_delete_self</code>, <code>test_user_cannot_deactivate_self</code>;</li>
+<li>не можна видалити або понизити останнього активного суперадміністратора — <code>test_last_active_super_admin_cannot_be_demoted_or_deactivated</code>, <code>test_delete_last_active_super_admin_is_blocked</code>;</li>
+<li>головний адміністратор не чіпає акаунт суперадміністратора — <code>test_chief_admin_cannot_touch_super_admin_account</code>;</li>
+<li>пароль перевіряється політикою — <code>test_create_rejects_short_password</code>, <code>test_create_rejects_cyrillic_password_over_72_bytes</code>;</li>
+<li>невідома роль відхиляється — <code>test_unknown_role_rejected</code>.</li>
+</ul>
+<p><strong>Студентські акаунти</strong> в адмінці не керуються, список персоналу їх не показує (BUG-03 у <code>quality.md</code>, розділ 6; CH-06 у <code>risk-change.md</code>). Окремого автотесту на це немає.</p>
+<p><strong>Журнал дій.</strong> До 08.12.2026 зміни користувачів і довідників у журнал не потрапляли (дефект AU-01, див. <a href="s4-09.html">s4-09</a>). Виправлено автоматичним аудитом у <code>services/audit.py</code>; тести — <code>test_auto_audit.py</code> (<code>test_user_changes_never_store_password_hash</code>, <code>test_faculty_create_update_delete_are_logged_with_author</code>). FR-13 тепер виконано повністю.</p>
+<p><strong>Пов'язано:</strong> FR-12, FR-13, US-13, US-14; <code>test_users_api.py</code>, <code>test_scope_routes.py</code>, <code>test_scope_hierarchy.py</code>, <code>test_auth.py</code>, <code>test_auto_audit.py</code>.</p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-02.html" rel="prev" title="Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-03" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-04.html" rel="next" title="Workshop: User story format and Acceptance criteria (кілька історій)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Workshop: User story format and Acceptance criteria (кілька історій)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Успішний публічний захист проєкту перед аудиторією · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-16" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 16 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Зустріч / протокол</p>
+    <h1>Успішний публічний захист проєкту перед аудиторією</h1>
+    <p class="ip-task">Завдання Лаби 8- Успішний публічний захист проєкту перед аудиторією</p>
+    <div class="ip-meta"><span class="ip-status ip-status--todo">Не виконано</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Статус</h2>
+<p>За графіком захист припадав на 02.12.2026 (кінець Спринту 5). Станом на 08.12 у документах немає ні факту проведення, ні дати, часу, складу комісії чи оцінки. Статус лишається «не виконано», доки захист не відбувся і його не зафіксовано.</p>
+<h2>Сценарій демо</h2>
+<p>Повний сценарій з підготовкою стека, демо-акаунтами і планом Б — <a href="../../presentation/demo.md"><code>demo.md</code></a> в архіві презентації (<a href="s5-14.html">s5-14</a>). Коротко:</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Що показуємо</th>
+<th style="text-align: right;">Хв</th>
+<th>Що має бути видно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Публічний розклад без входу: день, тиждень, телефон</td>
+<td style="text-align: right;">≈1</td>
+<td>картка пари, підсвітка поточної пари, без входу</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Вхід в адмінку, список занять і фільтри</td>
+<td style="text-align: right;">≈1</td>
+<td>семестр, пошук у фільтрі, факультет</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Конфлікт і override з причиною</td>
+<td style="text-align: right;">≈1,5</td>
+<td>ERROR до збереження; запис у журналі дій з причиною й автором</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Зміна на дату: «Керування» → «Зміни на дату» → «Дії» → «Заміна / перенесення» → «Скасувати» з причиною</td>
+<td style="text-align: right;">≈1</td>
+<td>у публічному розкладі пара закреслена з причиною лише цього дня</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Excel-експорт і журнал дій</td>
+<td style="text-align: right;">≈1</td>
+<td><code>.xlsx</code> у дворядковій сітці (непарний і парний тиждень), альбомна орієнтація</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Області дії адміністраторів</td>
+<td style="text-align: right;">≈1</td>
+<td>адмін факультету бачить і змінює лише свій факультет</td>
+</tr>
+</tbody>
+</table>
+<p>Разом 6,5 хв демо. Доповідь за слайдами — ≈10 хв окремо (<a href="../../presentation/dopovid.md"><code>dopovid.md</code></a>). У <a href="../reporting.html">робочій програмі</a> — 5–7 хвилин презентації; узгодити загальний регламент до захисту.</p>
+<p><img alt="Зміни на дату: форма скасування, заміни чи перенесення (крок 4)" src="../assets/screens/admin-change-form.png" /></p>
+<h2>Питання на захист</h2>
+<p>За планом Sprint 5. Відповіді — у <a href="../../presentation/qa.md"><code>qa.md</code></a> в архіві презентації (<a href="s5-14.html">s5-14</a>); тут — перелік питань і посилання на розділи, де є факти:</p>
+<ol>
+<li>Архітектура і ключові рішення (модульний моноліт, сервіс представлення, парність).</li>
+<li>Як перевірялися вимоги: RTM, 535 backend і 85 frontend тестів, ручні сценарії TC-01…TC-12.</li>
+<li>Ризики та що з ними зробили (R-03, R-02, відсутність Jira-історії).</li>
+<li>Обмеження MVP і наступні кроки (імпорт з Excel, E2E, Telegram-бот поза MVP).</li>
+</ol>
+<h2>Протокол захисту</h2>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-15.html" rel="prev" title="Оновити посилання в зведеному файлі з документацією (Органайзері) та оновити всю…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Оновити посилання в зведеному файлі з документацією (Органайзері) та оновити всю…</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-16" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-17.html" rel="next" title="Посилання на репозиторій з кодом та README"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Посилання на репозиторій з кодом та README</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

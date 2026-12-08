@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контроль вартості: аналіз освоєного обсягу · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-05" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 5 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Шаблон / таблиця</p>
+    <h1>Контроль вартості: аналіз освоєного обсягу</h1>
+    <p class="ip-task">Завдання Лаби 7- Контроль вартості: аналіз освоєного обсягу</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Метод і вихідні дані</h2>
+<p>BAC, WP і години плану — з <a href="s5-04.html">s5-04</a>, без резерву: <strong>BAC = 149 501 грн</strong> (423.7 год). Фактичні години — <a href="../assets/files/tabel-faktychnykh-hodyn.csv">табель (CSV)</a>: 48 записів, <strong>397,5 год</strong>; ті самі години внесено в Jira (ROZ) як worklog-и. Контрольні дати — кінець спринтів 2 (21.10), 3 (04.11), 4 (18.11) і 5 (02.12).</p>
+<pre><code class="language-text">PV  = Σ BAC_i × частка WP_i, запланована до контрольної дати
+EV  = Σ BAC_i × фактична готовність WP_i
+AC  = Σ фактичні години × ставка                      (за табелем)
+CV  = EV − AC     SV  = EV − PV     CPI = EV / AC     SPI = EV / PV
+EAC1 = BAC / CPI                    (відхилення типові для решти робіт)
+EAC2 = AC + (BAC − EV)              (відхилення разові)
+EAC3 = AC + (BAC − EV) / (CPI × SPI)
+ETC = EAC − AC (за EAC1)   VAC = BAC − EAC   TCPI = (BAC − EV) / (BAC − AC)
+</code></pre>
+<p><strong>Ставки для AC</strong> — ті самі, що в <a href="s5-04.html">s5-04</a> (облікові припущення), виконавець → роль за <a href="s4-16.html">s4-16</a>:</p>
+<table>
+<thead>
+<tr>
+<th>Виконавець</th>
+<th>Роль</th>
+<th style="text-align: right;">Ставка, грн/год</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Загул Іван</td>
+<td>PM / Team Lead (записи DOC і S5)</td>
+<td style="text-align: right;">400</td>
+</tr>
+<tr>
+<td>Новицький Олександр</td>
+<td>Full-Stack (записи DOC і S5)</td>
+<td style="text-align: right;">375</td>
+</tr>
+<tr>
+<td>Кісель Наталія</td>
+<td>BA</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td>Катриніна Наталія</td>
+<td>UI/UX</td>
+<td style="text-align: right;">300</td>
+</tr>
+<tr>
+<td>будь-хто</td>
+<td>історії US-01…US-15 і дефекти BUG (розробка й тестування)</td>
+<td style="text-align: right;">375</td>
+</tr>
+</tbody>
+</table>
+<p>Історії й дефекти рахуються по 375, бо так оцінено історії в бюджеті (WP-01…WP-07 і WP-11).</p>
+<h2>AC за спринтами</h2>
+<p>Години — «Факт» з табеля за спринтом запису. Спринт 0 у табелі записів не має.</p>
+<table>
+<thead>
+<tr>
+<th>Спринт</th>
+<th style="text-align: right;">Факт, год</th>
+<th style="text-align: right;">AC за спринт, грн</th>
+<th style="text-align: right;">AC накопичено, грн</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align: right;">60.0</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">18 000</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">81.5</td>
+<td style="text-align: right;">28 013</td>
+<td style="text-align: right;">46 013</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">44.5</td>
+<td style="text-align: right;">15 838</td>
+<td style="text-align: right;">61 850</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">142.0</td>
+<td style="text-align: right;">53 600</td>
+<td style="text-align: right;">115 450</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align: right;">69.5</td>
+<td style="text-align: right;">24 563</td>
+<td style="text-align: right;">140 013</td>
+</tr>
+<tr>
+<td><strong>Разом</strong></td>
+<td style="text-align: right;"><strong>397.5</strong></td>
+<td style="text-align: right;"><strong>140 013</strong></td>
+<td style="text-align: right;"></td>
+</tr>
+</tbody>
+</table>
+<p>Із них історії US-01…US-15: 162.5 год, 60 938 грн (план 148.7 год, 55 751 грн); допоміжні роботи (DOC, S5, BUG): 235 год, 79 075 грн (BAC допоміжних WP — 93 750 грн).</p>
+<h2>PV і EV по Work Packages</h2>
+<p><a class="tpl-download" href="../templates/evm-control.csv">Завантажити шаблон (CSV)</a></p>
+<p>Години — за табелем команди, приблизні.</p>
+<table>
+<thead>
+<tr>
+<th>WP</th>
+<th style="text-align: right;">BAC, грн</th>
+<th style="text-align: right;">План до 18.11, %</th>
+<th style="text-align: right;">PV, грн</th>
+<th style="text-align: right;">Готовність на 18.11, %</th>
+<th style="text-align: right;">EV, грн</th>
+<th style="text-align: right;">Готовність на 02.12, %</th>
+<th style="text-align: right;">EV, грн</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WP-01…WP-07 (історії E-01…E-07)</td>
+<td style="text-align: right;">55 751</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">55 751</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">55 751</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">55 751</td>
+</tr>
+<tr>
+<td>WP-08 Управління проєктом</td>
+<td style="text-align: right;">24 000</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">20 000</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">24 000</td>
+</tr>
+<tr>
+<td>WP-09 Аналіз, вимоги, тест-план</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">16 200</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">16 200</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18 000</td>
+</tr>
+<tr>
+<td>WP-10 Дизайн і прототип</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18 000</td>
+</tr>
+<tr>
+<td>WP-11 Тестування</td>
+<td style="text-align: right;">15 000</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">10 500</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">12 000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">15 000</td>
+</tr>
+<tr>
+<td>WP-12 Інфраструктура</td>
+<td style="text-align: right;">11 250</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">5 625</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">11 250</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">11 250</td>
+</tr>
+<tr>
+<td>WP-13 Документація</td>
+<td style="text-align: right;">7 500</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">5 250</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">5 250</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">7 500</td>
+</tr>
+<tr>
+<td><strong>Разом</strong></td>
+<td style="text-align: right;"><strong>149 501</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>131 326</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>136 451</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>149 501</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Історії.</strong> Усі 15 історій мають статус «Готово»; їхній BAC — 55 751 грн (148.7 год PERT × 375 грн/год). Velocity з Jira: 18 SP у спринті 2, 8 у спринті 3, 65 у спринті 4 (<a href="s5-10.html">s5-10</a>). Факт за спринтами збігається з планом, тож EV історій = PV.</p>
+<p><strong>Допоміжні WP — ПРИПУЩЕННЯ.</strong> Готовність на 18.11 виведено з документів (WP-08 75 %, WP-09 90 %, WP-11 80 % тощо). На 02.12 прийнято 100 %: спринт 5 закрито, усі його задачі S5-1…S5-9 і дефекти мають години в табелі. На кінець спринтів 2 і 3 звітів про відставання допоміжних WP немає, тому EV прийнято рівним PV.</p>
+<p><strong>Графік освоєння (план по спринтах, ПРИПУЩЕННЯ), % від вартості WP:</strong></p>
+<table>
+<thead>
+<tr>
+<th>WP</th>
+<th style="text-align: right;">Sp 0</th>
+<th style="text-align: right;">Sp 1</th>
+<th style="text-align: right;">Sp 2</th>
+<th style="text-align: right;">Sp 3</th>
+<th style="text-align: right;">Sp 4</th>
+<th style="text-align: right;">Sp 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Історії WP-01…WP-07</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">WP-01, WP-02 (US-01…US-04)</td>
+<td style="text-align: right;">WP-03 (US-05)</td>
+<td style="text-align: right;">WP-04…WP-07 (US-06…US-15)</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>WP-08</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+</tr>
+<tr>
+<td>WP-09</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>WP-10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>WP-11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>WP-12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>WP-13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+<h2>Показники EVM (накопичено)</h2>
+<p>BAC = 149 501 грн. Резерв керівництва 10 % від BAC = 14 950 грн.</p>
+<table>
+<thead>
+<tr>
+<th>Показник</th>
+<th style="text-align: right;">Кінець Sp 2 (21.10)</th>
+<th style="text-align: right;">Кінець Sp 3 (04.11)</th>
+<th style="text-align: right;">Кінець Sp 4 (18.11)</th>
+<th style="text-align: right;">Кінець Sp 5 (02.12)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PV, грн</td>
+<td style="text-align: right;">46 013</td>
+<td style="text-align: right;">66 088</td>
+<td style="text-align: right;">131 326</td>
+<td style="text-align: right;">149 501</td>
+</tr>
+<tr>
+<td>EV, грн</td>
+<td style="text-align: right;">46 013</td>
+<td style="text-align: right;">66 088</td>
+<td style="text-align: right;">136 451</td>
+<td style="text-align: right;">149 501</td>
+</tr>
+<tr>
+<td>AC, грн</td>
+<td style="text-align: right;">46 013</td>
+<td style="text-align: right;">61 850</td>
+<td style="text-align: right;">115 450</td>
+<td style="text-align: right;">140 013</td>
+</tr>
+<tr>
+<td>CV = EV − AC, грн</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+4 238</td>
+<td style="text-align: right;">+21 001</td>
+<td style="text-align: right;">+9 488</td>
+</tr>
+<tr>
+<td>SV = EV − PV, грн</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+5 125</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CPI = EV / AC</td>
+<td style="text-align: right;">1,00</td>
+<td style="text-align: right;">1,07</td>
+<td style="text-align: right;">1,18</td>
+<td style="text-align: right;">1,07</td>
+</tr>
+<tr>
+<td>SPI = EV / PV</td>
+<td style="text-align: right;">1,00</td>
+<td style="text-align: right;">1,00</td>
+<td style="text-align: right;">1,04</td>
+<td style="text-align: right;">1,00</td>
+</tr>
+<tr>
+<td>EAC1 = BAC / CPI, грн</td>
+<td style="text-align: right;">149 501</td>
+<td style="text-align: right;">139 914</td>
+<td style="text-align: right;">126 491</td>
+<td style="text-align: right;">140 013</td>
+</tr>
+<tr>
+<td>EAC2 = AC + (BAC − EV), грн</td>
+<td style="text-align: right;">149 501</td>
+<td style="text-align: right;">145 263</td>
+<td style="text-align: right;">128 500</td>
+<td style="text-align: right;">140 013</td>
+</tr>
+<tr>
+<td>EAC3 = AC + (BAC − EV) / (CPI × SPI), грн</td>
+<td style="text-align: right;">149 501</td>
+<td style="text-align: right;">139 914</td>
+<td style="text-align: right;">126 077</td>
+<td style="text-align: right;">140 013</td>
+</tr>
+<tr>
+<td>ETC = EAC1 − AC, грн</td>
+<td style="text-align: right;">103 488</td>
+<td style="text-align: right;">78 064</td>
+<td style="text-align: right;">11 041</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>VAC = BAC − EAC1, грн</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+9 587</td>
+<td style="text-align: right;">+23 010</td>
+<td style="text-align: right;">+9 488</td>
+</tr>
+<tr>
+<td>TCPI = (BAC − EV) / (BAC − AC)</td>
+<td style="text-align: right;">1,00</td>
+<td style="text-align: right;">0,95</td>
+<td style="text-align: right;">0,38</td>
+<td style="text-align: right;">обсяг виконано</td>
+</tr>
+</tbody>
+</table>
+<p>На кінець проєкту обсяг освоєно повністю (EV = BAC), тому всі три способи EAC дорівнюють фактичним витратам: <strong>EAC = AC = 140 013 грн</strong>, економія 9 488 грн (6,3 % BAC), <strong>CPI = 1,07</strong>.</p>
+<h2>S-крива</h2>
+<p>Лінії: PV (план), EV (освоєно), AC (факт), тис. грн, накопичено. Для спринтів 0 і 1 EV прийнято рівним PV (див. припущення вище).</p>
+<pre class="mermaid">xychart-beta
+    title &quot;S-крива: PV, EV, AC (тис. грн)&quot;
+    x-axis [&quot;Sp0&quot;, &quot;Sp1&quot;, &quot;Sp2&quot;, &quot;Sp3&quot;, &quot;Sp4&quot;, &quot;Sp5&quot;]
+    y-axis &quot;тис. грн&quot; 0 --&gt; 160
+    line [5.8, 19.9, 46.0, 66.1, 131.3, 149.5]
+    line [5.8, 19.9, 46.0, 66.1, 136.5, 149.5]
+    line [0, 18.0, 46.0, 61.9, 115.5, 140.0]
+</pre>
+<p>PV: 5.8 / 19.9 / 46.0 / 66.1 / 131.3 / 149.5; EV: 5.8 / 19.9 / 46.0 / 66.1 / 136.5 / 149.5; AC: 0 / 18.0 / 46.0 / 61.9 / 115.5 / 140.0. Крива AC лежить нижче EV від спринту 3, тобто за вартістю проєкт випереджає план.</p>
+<h2>Agile-метрики</h2>
+<table>
+<thead>
+<tr>
+<th>Метрика</th>
+<th style="text-align: right;">Sp 1</th>
+<th style="text-align: right;">Sp 2</th>
+<th style="text-align: right;">Sp 3</th>
+<th style="text-align: right;">Sp 4</th>
+<th style="text-align: right;">Sp 5</th>
+<th style="text-align: right;">Разом / середнє</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Burn rate, год</td>
+<td style="text-align: right;">60.0</td>
+<td style="text-align: right;">81.5</td>
+<td style="text-align: right;">44.5</td>
+<td style="text-align: right;">142.0</td>
+<td style="text-align: right;">69.5</td>
+<td style="text-align: right;">79.5 на спринт</td>
+</tr>
+<tr>
+<td>Burn rate, грн</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">28 013</td>
+<td style="text-align: right;">15 838</td>
+<td style="text-align: right;">53 600</td>
+<td style="text-align: right;">24 563</td>
+<td style="text-align: right;">28 003 на спринт</td>
+</tr>
+<tr>
+<td>Velocity, SP</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">91</td>
+</tr>
+<tr>
+<td>Вартість SP, план, грн</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">615</td>
+<td style="text-align: right;">594</td>
+<td style="text-align: right;">614</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">613</td>
+</tr>
+<tr>
+<td>Вартість SP, факт, грн</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">656</td>
+<td style="text-align: right;">680</td>
+<td style="text-align: right;">672</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">670</td>
+</tr>
+</tbody>
+</table>
+<p>Вартість SP = вартість історій (години × 375 грн) / SP історій спринту. План — E з <a href="s5-04.html">s5-04</a>, факт — години історій US з табеля; дефекти й документація не входять. Фактична вартість SP вища за планову на 9,3 % (670 проти 613 грн).</p>
+<h2>Висновки</h2>
+<p>Поріг — резерв керівництва 10 % від BAC (14 950 грн, <a href="s5-04.html">s5-04</a>): відхилення CPI в межах 0,90–1,10 вважається допустимим, нижче 0,90 перевитрата виходить за резерв.</p>
+<ul>
+<li><strong>Вартість.</strong> CPI на 18.11 — 1,18, на 02.12 — 1,07: перевитрати немає, прогноз EAC (126–128 тис. грн на 18.11) не перевищує BAC. Підсумкова економія 9 488 грн менша за резерв, тож резерв не знадобився.</li>
+<li><strong>Структура.</strong> Історії коштували дорожче за план: CPI історій = 55 751 / 60 938 = 0,91 (+9,3 %, межа допуску). Економію дали допоміжні WP: 93 750 план проти 79 075 факт (CPI 1,19). Отже загальний CPI &gt; 1 тримається на тому, що години WP-08…WP-13 були оцінками-заглушками.</li>
+<li><strong>Графік.</strong> SPI 1,04 на 18.11 — значною мірою WP-12 (Docker готовий раніше); на 02.12 SPI = 1,00.</li>
+<li><strong>Години.</strong> Факт 397,5 год проти 423.7 год у BAC (94 %); історії — 162.5 проти 148.69 год (+9,3 %).</li>
+<li><strong>TCPI</strong> на 18.11 = 0,38: щоб вкластися в BAC, решту робіт можна було виконувати з ефективністю нижчою за планову, тож ризику перевитрати на цей момент немає.</li>
+</ul>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-04.html" rel="prev" title="Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-05" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-06.html" rel="next" title="Модель оплати, грошовий потік, окупність"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Модель оплати, грошовий потік, окупність</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development part: deliver increment (result) of 1st development sprint · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-34" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 34 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Розробка</p>
+    <h1>Development part: deliver increment (result) of 1st development sprint</h1>
+    <p class="ip-task">Development part: deliver increment (result) of 1st development sprint - Developers and QA</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>Developers and QA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Інкремент першого спринту розробки</h2>
+<p>Інкремент — робочий код у репозиторії, який можна запустити і перевірити. Його склад: публічний розклад без входу, ядро розкладу з перевіркою конфліктів, зміни на дату, журнал дій, React-інтерфейс і тести.</p>
+<h2>Що перевірено</h2>
+<table>
+<thead>
+<tr>
+<th>Перевірка</th>
+<th>Результат</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td>535 тестів пройдено</td>
+<td>прогін <code>pytest</code>, 08.12.2026</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>85 тестів пройдено</td>
+<td>прогін <code>vitest</code>, 08.12.2026</td>
+</tr>
+<tr>
+<td><code>tsc</code> і <code>oxlint</code></td>
+<td>без помилок</td>
+<td>прогін 08.12.2026</td>
+</tr>
+<tr>
+<td>Публічний API лише GET</td>
+<td>тест <code>test_public_api.py</code></td>
+<td><code>quality.md</code>, TP-08</td>
+</tr>
+<tr>
+<td>Конфлікти: ERROR блокує, override з причиною</td>
+<td><code>test_schedule_api.py</code>, TC-04, TC-05</td>
+<td><code>quality.md</code>, розділ 4</td>
+</tr>
+<tr>
+<td>Перенесення і скасування</td>
+<td><code>test_schedule_changes_api.py</code>, TC-06, TC-07</td>
+<td><code>quality.md</code>, розділ 4</td>
+</tr>
+<tr>
+<td>Мобільний 390×844</td>
+<td>TC-12</td>
+<td><code>quality.md</code>, розділ 4</td>
+</tr>
+<tr>
+<td>Журнал дій</td>
+<td><code>test_schedule_changes_api.py</code>, <code>test_auto_audit.py</code></td>
+<td><code>routes/audit.py</code>, <code>services/audit.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>У <code>quality.md</code> (18.11.2026) було 109 backend і 24 frontend тести. Зростання до 535 і 85 відбулося після 18.11.2026: 4 тести автоаудиту додано 08.12, для решти дату в джерелах не зафіксовано.</p>
+<h2>Що є в інкременті</h2>
+<ul>
+<li>Публічний розклад групи, викладача й аудиторії: день і тиждень, без входу (<code>s3-33</code>).</li>
+<li>Заняття з кількома групами, викладачами і аудиторіями з перевіркою конфліктів.</li>
+<li>Точкові зміни: скасування, перенесення, заміна на дату.</li>
+<li>Журнал дій з автором, старими і новими значеннями (розклад, довідники, користувачі).</li>
+<li>Excel-експорт (базова версія з 13.10; покращення 25–26.11 ще не закомічені).</li>
+<li>React-інтерфейс: публічний розклад і кабінет диспетчера.</li>
+</ul>
+<h2>Відомі обмеження</h2>
+<ul>
+<li>Немає автоматизованого E2E-тесту; сценарії TC-01…TC-12 — ручні.</li>
+<li>Навантажувального тестування немає; ціль NFR-01 не виміряна (<code>s3-31</code>).</li>
+<li>US-09 за таблицею — Спринт 4; за розділом 7 беклогу — Спринт 3 (<code>s3-08</code>).</li>
+</ul>
+<p>Перегляд інкременту: <a href="../public-api.html">Публічний API</a>, <a href="../schedule-view.html">Сервіс представлення розкладу</a>.</p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-33.html" rel="prev" title="Development part: plan and start the next development sprint (user stories or Product…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Development part: plan and start the next development sprint (user stories or Product…</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-34" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-35.html" rel="next" title="Лаба 3 (весь дизайн)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Лаба 3 (весь дизайн)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

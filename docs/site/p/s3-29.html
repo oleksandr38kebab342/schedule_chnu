@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тестування: тест-кейси для тих вимог які вже розроблені, або плануються в наступний… · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-29" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 29 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Документ</p>
+    <h1>Тестування: тест-кейси для тих вимог які вже розроблені, або плануються в наступний…</h1>
+    <p class="ip-task">Завдання Лаби 5: тестування:  тест-кейси для тих вимог які вже розроблені, або плануються в наступний спринт  - QA</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>QA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Тест-кейси</h2>
+<p>Джерело — <code>quality.md</code>, розділ 4 (версія 1.2, 18.11.2026). Результати — як у джерелі.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Сценарій</th>
+<th>Кроки</th>
+<th>Очікування</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-01</td>
+<td>Вхід</td>
+<td>email і пароль → submit</td>
+<td>JWT, перехід на розклад</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-02</td>
+<td>Невірний пароль</td>
+<td>submit</td>
+<td>401, повідомлення</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-03</td>
+<td>Створити заняття</td>
+<td>форма → зберегти</td>
+<td>заняття в списку</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-04</td>
+<td>Конфлікт аудиторії</td>
+<td>зайняти аудиторію → створити</td>
+<td>ERROR, не збережено</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-05</td>
+<td>Override</td>
+<td>конфлікт + причина + право</td>
+<td>збережено, audit</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-06</td>
+<td>Перенесення</td>
+<td>MOVE на дату</td>
+<td>MOVED_OUT / MOVED_IN</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-07</td>
+<td>Скасування</td>
+<td>CANCEL</td>
+<td>закреслена картка + причина</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-08</td>
+<td>Публічний перегляд</td>
+<td>відкрити без входу</td>
+<td>розклад групи</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-09</td>
+<td>Excel</td>
+<td>експорт групи</td>
+<td>.xlsx відкривається</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-10</td>
+<td>RBAC</td>
+<td>студент → редагування</td>
+<td>403 або приховано</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-11</td>
+<td>Підгрупа</td>
+<td>фільтр 1-ї підгрупи</td>
+<td>чужі пари приховані</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-12</td>
+<td>Мобільний</td>
+<td>390×844</td>
+<td>картки, без горизонтального скролу</td>
+<td>passed</td>
+</tr>
+</tbody>
+</table>
+<h2>Покриття вимог</h2>
+<p>Кейси TC-01…TC-12 перекривають Must-вимоги: вхід і RBAC (FR-12), конфлікти і override (FR-05, FR-06), точкові зміни (FR-07), публічний перегляд (FR-08), Excel (FR-10), мобільний (FR-09). Підгрупи (BR-08) — TC-11.</p>
+<h2>Автотести, що відтворюють ту саму логіку</h2>
+<p>Кейси проходили вручну в браузері. Для кожного є автотест на рівні API або компонента, який перевіряє ту саму логіку. Це не замінює ручного проходження: автотест не клікає інтерфейс.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Автотест-аналог</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-01</td>
+<td><code>test_auth.py::test_login_returns_token</code></td>
+</tr>
+<tr>
+<td>TC-02</td>
+<td><code>test_auth.py::test_login_rejects_wrong_password</code></td>
+</tr>
+<tr>
+<td>TC-03</td>
+<td><code>test_schedule_api.py::test_create_entry_without_conflict</code></td>
+</tr>
+<tr>
+<td>TC-04</td>
+<td><code>test_schedule_api.py::test_room_conflict_blocks_without_override</code></td>
+</tr>
+<tr>
+<td>TC-05</td>
+<td><code>test_schedule_api.py::test_dispatcher_can_override_with_reason</code></td>
+</tr>
+<tr>
+<td>TC-06</td>
+<td><code>test_schedule_changes_api.py::test_move_to_other_weekday_is_accepted</code></td>
+</tr>
+<tr>
+<td>TC-07</td>
+<td><code>test_schedule_changes_api.py::test_cancel_shows_in_public_view</code></td>
+</tr>
+<tr>
+<td>TC-08</td>
+<td><code>test_public_api.py::test_schedule_is_readable_without_login</code></td>
+</tr>
+<tr>
+<td>TC-09</td>
+<td><code>test_schedule_api.py::test_export_returns_valid_xlsx</code></td>
+</tr>
+<tr>
+<td>TC-10</td>
+<td><code>test_schedule_api.py::test_student_cannot_create_entry</code></td>
+</tr>
+<tr>
+<td>TC-11</td>
+<td><code>test_schedule_view.py::test_subgroup_filter_hides_other_subgroup</code></td>
+</tr>
+<tr>
+<td>TC-12</td>
+<td>немає; лише ручна перевірка</td>
+</tr>
+</tbody>
+</table>
+<h2>Примітки</h2>
+<ul>
+<li>У тест-плані (<code>s3-27</code>, розділ 1) вказано 8 ручних E2E-сценаріїв, а в цій таблиці — 12 кейсів. Різниця в джерелі не пояснена.</li>
+<li>Тест-кейси зведено в один список. Окремого набору тестів у коді саме для них немає; таблиця вище показує лише найближчі автотести.</li>
+</ul>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-28.html" rel="prev" title="Перша версія матриці відповідності вимог (RTM)"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Перша версія матриці відповідності вимог (RTM)</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-29" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-30.html" rel="next" title="Чек-листи тестування"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Чек-листи тестування</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Спринт 0. Ініціація та бізнес-аналіз · Документація проєкту</title>
+<meta name="description" content="Спринт 0. Ініціація та бізнес-аналіз — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip is-active" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Спринт 0</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content content--wide" id="main">
+
+<div class="prose">
+
+<div class="sprint-hero">
+  <div>
+    <p class="eyebrow">Спринт 0 · 09.09–23.09.2026</p>
+    <h1>Ініціація та бізнес-аналіз</h1>
+    <p>Домовитися, що будуємо, для кого і в яких межах; зафіксувати стейкголдерів і команду.</p>
+    <div class="meta-row"><span class="badge badge--done">Готово</span><span class="badge badge--done">6 / 6 задач</span></div>
+  </div>
+  <div class="sprint-hero__side">
+    <div><b>0</b><span>спринт</span></div>
+    <div><b>6/6</b><span>виконано</span></div>
+    <div><b>23.09.2026</b><span>фініш</span></div>
+  </div>
+</div>
+<div class="callout callout--info"><strong>Звіт за етапом:</strong> <a href="report-0.html">окрема сторінка звіту за Sprint 0 →</a>. Там критерії оцінювання, burndown, ретроспектива, внесок ролей і докази.</div><h2>Пункти оцінювання</h2><p class="ev-heading">Спринт 0. Ініціація проєкту. Бізнес-аналіз. Список завдань проекту, який повинен бути зроблений (зробіть собі копію чек-листа) - оцінюється в першому спринті - 9.09 - 23.09</p><p class="ev-hint">Список дослівно з документа курсу. Кожен пункт відкривається окремою сторінкою з результатом.</p><ul class="ev-list"><li id="s0-01" class="ev-item ev-item--meeting"><a href="p/s0-01.html"><span class="ev-item__text">Налагодження комунікацій з клієнтом та всередині команди + Trello для команди- PM</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-02" class="ev-item ev-item--template"><a href="p/s0-02.html"><span class="ev-item__text">Органайзер проєкту - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-03" class="ev-item ev-item--template"><a href="p/s0-03.html"><span class="ev-item__text">Список команд та їх учасників, ролі. - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-04" class="ev-item ev-item--doc"><a href="p/s0-04.html"><span class="ev-item__text">Опис ідеї проєкту (концепція продукту)-БА+ PM + UI/UX дизайнер + техліди + ментор</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-05" class="ev-item ev-item--template"><a href="p/s0-05.html"><span class="ev-item__text">Stakeholder List- PM + БА</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-06" class="ev-item ev-item--diagram"><a href="p/s0-06.html"><span class="ev-item__text">Stakeholder Onion Diagram- PM + БА</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li></ul><h2>Що зроблено</h2><ul><li>Зафіксовано MVP-фокус: розклад, конфлікти, календар, Excel.</li><li>Сформовано Team 5 і розподілено ролі; QA — перехресна відповідальність.</li><li>Створено репозиторій і структуру документації.</li></ul><h2 id="retro">Ретроспектива</h2><ul><li>Добре: швидко зафіксували межі й не почали з коду.</li><li>Покращити: більше уваги реальним даним замовника.</li></ul><h2>Робоча сесія</h2><p>09.09.2026 · kickoff-сесія: межі MVP, ролі, інструменти, формат звітів.</p><h2>Артефакти спринту</h2><div class="grid grid--2"><a class="card card--link" href="team.html"><span class="card__kicker">Спринт 0</span><h3>Команда та ролі</h3><p>Склад Team 5, розподіл ролей, робоча угода та ризики перетину.</p><span class="arrow">Відкрити →</span></a><a class="card card--link" href="koncepciya-produktu.html"><span class="card__kicker">Спринт 0</span><h3>Концепція продукту</h3><p>Проблема, цінність, межі MVP і критерії успіху.</p><span class="arrow">Відкрити →</span></a><a class="card card--link" href="stakeholder-list.html"><span class="card__kicker">Спринт 0</span><h3>Stakeholder List та Onion</h3><p>Хто впливає на проєкт і як з ними працювати.</p><span class="arrow">Відкрити →</span></a></div><div class="pager"><a href="../../index.html">← Огляд</a><a href="sprint-1.html">Спринт 1 →</a></div>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

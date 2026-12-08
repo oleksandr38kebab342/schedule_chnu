@@ -1,947 +1,169 @@
 <!doctype html>
-<html lang="uk">
+<html lang="uk" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Інформаційна система управління та відображення навчального розкладу</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap">
-<style>
-  :root{
-    --bg:#F7F5F0;
-    --surface:#FFFFFF;
-    --surface-2:#FBF9F4;
-    --border:#E4DFD2;
-    --text:#1C2033;
-    --text-soft:#5C6072;
-    --accent:#234573;
-    --accent-strong:#16324F;
-    --accent-soft:#E4ECF4;
-    --accent-2:#C08A3E;
-    --accent-2-soft:#F4E7D2;
-    --danger:#B5502F;
-    --danger-soft:#F6E2D6;
-    --success:#3E7C6B;
-    --success-soft:#DEEEE8;
-    --phase-init:#8A8F9C; --phase-init-soft:#EAEBEC;
-    --phase-found:#2F6FB0; --phase-found-soft:#E1EBF6;
-    --phase-cal:#2F9E8F; --phase-cal-soft:#DFF2EF;
-    --phase-sched:#5B4B9E; --phase-sched-soft:#E7E3F5;
-    --phase-conf:#C4622D; --phase-conf-soft:#F6E3D6;
-    --phase-perf:#3E8E5A; --phase-perf-soft:#E1F1E6;
-    --phase-excel:#A67C2E; --phase-excel-soft:#F1E6CD;
-    --phase-final:#B5302F; --phase-final-soft:#F6DEDC;
-    --font-display:'Playfair Display', Georgia, serif;
-    --font-body:'Manrope','Segoe UI',sans-serif;
-    --font-mono:'JetBrains Mono','Consolas',monospace;
-  }
-  html{scroll-behavior:smooth;}
-  *{box-sizing:border-box;}
-  body{margin:0;font-family:var(--font-body);background:var(--bg);color:var(--text);}
-  h1,h2,h3,h4{font-family:var(--font-display);margin:0;}
-  p{margin:0;}
-  ul{margin:0;padding:0;list-style:none;}
-  a{color:var(--accent);text-decoration:none;}
-  a:hover{color:var(--accent-2);}
-  img{max-width:100%;}
-  .sprint-row{transition:opacity .2s ease;}
-  .sprint-row.done{opacity:0.6;}
-  .sprint-row.done h3{text-decoration:line-through;}
-  .sprint-row.done .sprint-status{color:var(--success)!important;background:var(--success-soft)!important;border-color:var(--success)!important;}
-  .task.done .txt{text-decoration:line-through;opacity:0.65;}
-  .task-check{cursor:default;}
-</style>
+<title>Документація проєкту · Розклад ЧНУ</title>
+<meta name="description" content="Підсумкова документація проєкту «Розклад ЧНУ»: спринти 0–5 системи управління та відображення навчального розкладу — вимоги, дизайн, архітектура, беклог, тестування та ризики.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="docs/site/site.css?v=3c04bb9d">
 </head>
 <body>
-
-<div style="width:100%;min-height:100vh;background:var(--bg);">
-
-<header id="top" style="position:sticky;top:0;z-index:50;backdrop-filter:blur(8px);background:rgba(247,245,240,0.86);border-bottom:1px solid var(--border);">
-  <div style="max-width:1200px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;">
-    <a href="#top" style="display:flex;align-items:center;gap:10px;color:var(--text);">
-      <span style="width:34px;height:34px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-display);font-weight:700;font-size:16px;">Р</span>
-      <span style="font-family:var(--font-display);font-weight:700;font-size:17px;">Система розкладу</span>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<header class="hub-header">
+  <div class="hub-header__inner">
+    <a class="hub-brand" href="index.html">
+      <span class="hub-brand__mark">Р</span>
+      <span><span class="hub-brand__title">Розклад ЧНУ</span><span class="hub-brand__sub">Документація · Спринти 0–5</span></span>
     </a>
-    <nav style="display:flex;gap:22px;flex-wrap:wrap;">
-      <a href="#theme" style="font-size:13.5px;font-weight:600;color:var(--text-soft);">Тема</a>
-      <a href="#why" style="font-size:13.5px;font-weight:600;color:var(--text-soft);">Необхідність</a>
-      <a href="#architecture" style="font-size:13.5px;font-weight:600;color:var(--text-soft);">Архітектура</a>
-      <a href="#team" style="font-size:13.5px;font-weight:600;color:var(--text-soft);">Команда</a>
-      <a href="#roadmap" style="font-size:13.5px;font-weight:600;color:var(--text-soft);">Спринти</a>
+    <nav class="hub-nav" aria-label="Розділи документації">
+      <a href="#sprints">Спринти</a>
+      <a href="#reports">Звіти</a>
+      <a href="#artifacts">Артефакти</a>
+      <a href="#process">Процес</a>
+      <a href="#quality">Якість</a>
+      <a href="#sources">Джерела</a>
+      <a href="docs/site/deployment.html">Запуск застосунку →</a>
     </nav>
-    <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:6px 10px;border-radius:8px;">ТЗ v1.0</span>
   </div>
 </header>
-
-<section id="hero" style="max-width:1200px;margin:0 auto;padding:64px 24px 40px;">
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:48px;align-items:center;">
+<main class="hub-main" id="main">
+  <section class="hub-hero">
     <div>
-      <span style="display:inline-block;font-family:var(--font-mono);font-size:11.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:6px 12px;border-radius:999px;margin-bottom:20px;">Вебзастосунок · Технічне завдання</span>
-      <h1 style="font-size:clamp(28px,4.4vw,44px);line-height:1.14;font-weight:800;color:var(--text);margin-bottom:20px;">Інформаційна система управління та відображення навчального розкладу</h1>
-      <p style="font-size:17px;line-height:1.6;color:var(--text-soft);max-width:56ch;margin-bottom:28px;">Централізована платформа для формування, перевірки та перегляду розкладу занять університету — з урахуванням підгруп, потоків, парності тижнів, конфліктів і винятків, які завжди трапляються в реальному навчальному процесі.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="#why" style="background:var(--accent);color:#fff;padding:13px 22px;border-radius:10px;font-weight:700;font-size:14px;">Навіщо цей проєкт</a>
-        <a href="#roadmap" style="background:var(--surface);color:var(--text);padding:13px 22px;border-radius:10px;font-weight:700;font-size:14px;border:1px solid var(--border);">План з 16 спринтів</a>
+      <p class="eyebrow">Підсумкова документація · 08.12.2026</p>
+      <h1>Проєкт, який можна <em>перевірити</em>, а не лише показати</h1>
+      <p>Спринти 0–5, вимоги, дизайн, архітектура, беклог, тестування й ризики —
+      в одному місці. Кожен пункт оцінювання курсу відкривається окремою
+      сторінкою з результатом.</p>
+      <div class="hub-actions">
+        <a class="btn btn--primary" href="#sprints">Дивитися спринти</a>
+        <a class="btn" href="docs/site/sprint-5.html">Sprint 5 · демо</a>
+        <a class="btn btn--ghost" href="docs/site/deployment.html">Як запустити застосунок</a>
       </div>
-      <div style="display:flex;gap:28px;flex-wrap:wrap;margin-top:40px;padding-top:26px;border-top:1px solid var(--border);">
-        <div><div style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--accent);">113</div><div style="font-size:12px;color:var(--text-soft);">розділів ТЗ</div></div>
-        <div><div style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--accent);">35</div><div style="font-size:12px;color:var(--text-soft);">таблиць БД</div></div>
-        <div><div style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--accent);">7</div><div style="font-size:12px;color:var(--text-soft);">ролей доступу</div></div>
-        <div><div style="font-family:var(--font-display);font-size:26px;font-weight:800;color:var(--accent);">16</div><div style="font-size:12px;color:var(--text-soft);">спринтів до захисту</div></div>
-      </div>
+      <p class="hub-hero__hint">Після <code>docker compose up</code> застосунок доступний
+      локально за адресою <code>http://localhost:5180</code>.</p>
     </div>
-
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:20px;box-shadow:0 24px 50px -30px rgba(27,30,42,0.35);position:relative;">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-        <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--text-soft);">Тиждень 3 · непарний</span>
-        <span style="font-size:11.5px;font-weight:700;color:var(--success);background:var(--success-soft);padding:4px 9px;border-radius:999px;">121 група</span>
-      </div>
-      <div style="display:grid;grid-template-columns:38px repeat(5,1fr);gap:5px;">
-        <div></div>
-        <div style="text-align:center;font-size:11px;font-weight:700;color:var(--text-soft);padding:4px 0;">ПН</div>
-        <div style="text-align:center;font-size:11px;font-weight:700;color:var(--text-soft);padding:4px 0;">ВТ</div>
-        <div style="text-align:center;font-size:11px;font-weight:700;color:var(--text-soft);padding:4px 0;">СР</div>
-        <div style="text-align:center;font-size:11px;font-weight:700;color:var(--text-soft);padding:4px 0;">ЧТ</div>
-        <div style="text-align:center;font-size:11px;font-weight:700;color:var(--text-soft);padding:4px 0;">ПТ</div>
-
-        <div style="font-size:10.5px;color:var(--text-soft);display:flex;align-items:center;">1</div>
-        <div style="background:var(--accent-soft);color:var(--accent-strong);border-radius:7px;padding:6px 4px;font-size:9.5px;font-weight:700;text-align:center;line-height:1.25;">Мат.аналіз<br>А.203</div>
-        <div style="border-radius:7px;"></div>
-        <div style="background:var(--success-soft);color:var(--success);border-radius:7px;padding:6px 4px;font-size:9.5px;font-weight:700;text-align:center;line-height:1.25;">Фізика<br>Б.101</div>
-        <div style="border-radius:7px;"></div>
-        <div style="border-radius:7px;"></div>
-
-        <div style="font-size:10.5px;color:var(--text-soft);display:flex;align-items:center;">2</div>
-        <div style="border-radius:7px;"></div>
-        <div style="background:var(--accent-2-soft);color:var(--accent-2);border-radius:7px;padding:6px 4px;font-size:9.5px;font-weight:700;text-align:center;line-height:1.25;">Програм.<br>А.305</div>
-        <div style="border-radius:7px;"></div>
-        <div style="border-radius:7px;"></div>
-        <div style="background:var(--accent-soft);color:var(--accent-strong);border-radius:7px;padding:6px 4px;font-size:9.5px;font-weight:700;text-align:center;line-height:1.25;">Хімія<br>Б.204</div>
-
-        <div style="font-size:10.5px;color:var(--text-soft);display:flex;align-items:center;position:relative;">3</div>
-        <div style="background:var(--danger-soft);border:1.5px dashed var(--danger);color:var(--danger);border-radius:7px;padding:5px 4px;font-size:9px;font-weight:700;text-align:center;line-height:1.2;position:relative;">Матем.<br>А.203<div style="position:absolute;top:-9px;right:-9px;width:16px;height:16px;border-radius:50%;background:var(--danger);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;">!</div></div>
-        <div style="border-radius:7px;"></div>
-        <div style="background:var(--success-soft);color:var(--success);border-radius:7px;padding:6px 4px;font-size:9.5px;font-weight:700;text-align:center;line-height:1.25;">Історія<br>А.110</div>
-        <div style="border-radius:7px;"></div>
-        <div style="border-radius:7px;"></div>
-
-        <div style="font-size:10.5px;color:var(--text-soft);display:flex;align-items:center;">4</div>
-        <div style="border-radius:7px;"></div>
-        <div style="border-radius:7px;"></div>
-        <div style="background:var(--accent-2-soft);color:var(--accent-2);border-radius:7px;padding:6px 4px;font-size:9.5px;font-weight:700;text-align:center;line-height:1.25;">Англ.мова<br>А.407</div>
-        <div style="border-radius:7px;"></div>
-        <div style="border-radius:7px;"></div>
-      </div>
-      <div style="margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);font-size:11px;color:var(--danger);font-weight:600;">⚠ Конфлікт: аудиторія А.203 вже зайнята (Вишмат, гр. 124)</div>
+    <div class="hub-stats" role="group" aria-label="Статистика">
+      <div class="hub-stat"><b>6/6</b><span>спринтів завершено</span></div>
+      <div class="hub-stat"><b>116/123</b><span>пунктів оцінювання виконано</span></div>
+      <div class="hub-stat"><b>535</b><span>backend тестів</span></div>
+      <div class="hub-stat"><b>85</b><span>frontend тестів</span></div>
+      <div class="hub-stat"><b>6</b><span>звітів за етапами</span></div>
+      <div class="hub-stat"><b>26</b><span>артефактів</span></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="theme" style="max-width:1200px;margin:0 auto;padding:64px 24px;">
-  <div style="max-width:70ch;margin-bottom:36px;">
-    <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Тема проєкту</span>
-    <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 16px;">Розклад — це не просто таблиця</h2>
-    <p style="font-size:16px;line-height:1.65;color:var(--text-soft);">Табличне представлення — лише спосіб відображення. Насправді кожна пара є набором пов'язаних сутностей: дисципліна й тип заняття, конкретні групи, підгрупи та потоки, один або кілька викладачів, одна або кілька аудиторій, день, номер пари, семестр, модель тижнів і винятки. Система моделює навчальний процес таким, яким він є насправді — із сумісництвом викладачів, поділом груп на підгрупи з різними аудиторіями та спільними парами кількох потоків, що об'єднуються лише для конкретного заняття, без обов'язкового створення формального потоку.</p>
-  </div>
+  <section class="hub-section" id="sprints">
+    <div class="hub-section__head">
+      <div><p class="eyebrow">Оцінювання проєктної частини</p><h2>Спринти 0–5</h2></div>
+      <p>Пункти дослівно з документа курсу. Натисніть на будь-який, щоб відкрити
+      окрему сторінку з тим, що зроблено, прийнято і які були проблеми.</p>
+    </div>
+    <div class="ev-all">
+      <details class="ev-sprint" id="ev-sprint-0">
+<summary><span class="ev-sprint__n">0</span><span class="ev-sprint__title">Спринт 0. Ініціація проєкту. Бізнес-аналіз. Список завдань проекту, який повинен бути зроблений (зробіть собі копію чек-листа) - оцінюється в першому спринті - 9.09 - 23.09</span>
+<span class="ev-sprint__count">6 виконано · 0 частково · 6 пунктів</span></summary>
+<div class="ev-sprint__body"><ul class="ev-list"><li id="s0-01" class="ev-item ev-item--meeting"><a href="docs/site/p/s0-01.html"><span class="ev-item__text">Налагодження комунікацій з клієнтом та всередині команди + Trello для команди- PM</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-02" class="ev-item ev-item--template"><a href="docs/site/p/s0-02.html"><span class="ev-item__text">Органайзер проєкту - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-03" class="ev-item ev-item--template"><a href="docs/site/p/s0-03.html"><span class="ev-item__text">Список команд та їх учасників, ролі. - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-04" class="ev-item ev-item--doc"><a href="docs/site/p/s0-04.html"><span class="ev-item__text">Опис ідеї проєкту (концепція продукту)-БА+ PM + UI/UX дизайнер + техліди + ментор</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-05" class="ev-item ev-item--template"><a href="docs/site/p/s0-05.html"><span class="ev-item__text">Stakeholder List- PM + БА</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s0-06" class="ev-item ev-item--diagram"><a href="docs/site/p/s0-06.html"><span class="ev-item__text">Stakeholder Onion Diagram- PM + БА</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li></ul>
+<p class="ev-sprint__more"><a href="docs/site/sprint-0.html">Сторінка спринту 0 →</a> · <a href="docs/site/report-0.html">Звіт за спринт 0 →</a></p></div>
+</details><details class="ev-sprint" id="ev-sprint-1">
+<summary><span class="ev-sprint__n">1</span><span class="ev-sprint__title">Спринт 1. - 23.09 -  7.10</span>
+<span class="ev-sprint__count">19 виконано · 0 частково · 19 пунктів</span></summary>
+<div class="ev-sprint__body"><p>Список завдань проєкту, який повинен бути зроблений (зробіть собі копію чек-листа) - максимум 4 бали</p><ul class="ev-list"><li id="s1-01" class="ev-item ev-item--meeting"><a href="docs/site/p/s1-01.html"><span class="ev-item__text">Завдання лаби 1: Налагодження комунікацій з клієнтом та всередині команди + Trello для команди</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-02" class="ev-item ev-item--meeting"><a href="docs/site/p/s1-02.html"><span class="ev-item__text">Завдання лаби 1: Інтерв&#x27;ю з замовником для виявлення первинних вимог - вся команда</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-03" class="ev-item ev-item--template"><a href="docs/site/p/s1-03.html"><span class="ev-item__text">Завдання лаби 1: Органайзер проєкту - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-04" class="ev-item ev-item--template"><a href="docs/site/p/s1-04.html"><span class="ev-item__text">Завдання лаби 1: Список команд та їх учасників, ролі. - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-05" class="ev-item ev-item--doc"><a href="docs/site/p/s1-05.html"><span class="ev-item__text">Завдання лаби 1: Опис ідеї проєкту (концепція продукту)-БА+ PM + UI/UX-дизайнер + тімліди</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-06" class="ev-item ev-item--template"><a href="docs/site/p/s1-06.html"><span class="ev-item__text">Завдання лаби 1: Stakeholder List- PM + БА</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-07" class="ev-item ev-item--diagram"><a href="docs/site/p/s1-07.html"><span class="ev-item__text">Завдання лаби 1: Stakeholder Onion Diagram- PM + БА</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-08" class="ev-item ev-item--template"><a href="docs/site/p/s1-08.html"><span class="ev-item__text">Завдання лаби 1: Stakeholder Register- PM + БА</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-09" class="ev-item ev-item--template"><a href="docs/site/p/s1-09.html"><span class="ev-item__text">Завдання лаби 1: Support Level Matrix - PM + БА</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-10" class="ev-item ev-item--template"><a href="docs/site/p/s1-10.html"><span class="ev-item__text">Завдання лаби 1: Stakeholders Engegement_Communication_Plan - PM + БА</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-11" class="ev-item ev-item--template"><a href="docs/site/p/s1-11.html"><span class="ev-item__text">Завдання лаби 2:Agenda інтерв’ю  - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-12" class="ev-item ev-item--template"><a href="docs/site/p/s1-12.html"><span class="ev-item__text">Завдання лаби 2:Follow-up інтерв’ю - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-13" class="ev-item ev-item--doc"><a href="docs/site/p/s1-13.html"><span class="ev-item__text">Завдання лаби 2:Business Objectives and Success Criteria (SMART) -БА</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-14" class="ev-item ev-item--doc"><a href="docs/site/p/s1-14.html"><span class="ev-item__text">Завдання лаби 2:Аналіз User Personas - БА + UI/UX дизайнер</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-15" class="ev-item ev-item--doc"><a href="docs/site/p/s1-15.html"><span class="ev-item__text">Завдання лаби 2:виявлення і опис User roles -БА+ PM + UI/UX дизайнер + тімліди</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-16" class="ev-item ev-item--doc"><a href="docs/site/p/s1-16.html"><span class="ev-item__text">Завдання лаби 2: Розробка  Product vision- БА+ PM + UI/UX дизайнер + тімліди</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-17" class="ev-item ev-item--doc"><a href="docs/site/p/s1-17.html"><span class="ev-item__text">Завдання лаби 2: Розробка user story map -БА+ PM + UI/UX дизайнер + тімліди</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-18" class="ev-item ev-item--mockup"><a href="docs/site/p/s1-18.html"><span class="ev-item__text">Завдання лаби 2: варфрейми застосунку (максимально схематичні, можна на папері або Figma чи інше пз) -  UI/UX + БА</span><span class="ev-item__meta"><span class="ev-kind">Дизайн / макет</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-19" class="ev-item ev-item--lab"><a href="docs/site/p/s1-19.html"><span class="ev-item__text">Лаба 1</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s1-20" class="ev-item ev-item--dev"><a href="docs/site/p/s1-20.html"><span class="ev-item__text">Частина роботи з розробки ПЗ: набори даних, перелік стеку технологій, міркування з дизайну архітектури, проєктування баз даних тощо (залежить від продукту) — тімлід, команда розробки.</span><span class="ev-item__meta"><span class="ev-kind">Розробка</span><span class="ip-status ip-status--done">Виконано</span></span></a></li></ul>
+<p class="ev-sprint__more"><a href="docs/site/sprint-1.html">Сторінка спринту 1 →</a> · <a href="docs/site/report-1.html">Звіт за спринт 1 →</a></p></div>
+</details><details class="ev-sprint" id="ev-sprint-2">
+<summary><span class="ev-sprint__n">2</span><span class="ev-sprint__title">Спринт 2.  Ініціація проєкту: інтеграційний менеджмент. Scope management, розробка вимог, дизайн: візуалізація вимог та дизайн системи, специфікація вимог. Agile, Scrum - максимум 4 бали - 8.10 -  21.10</span>
+<span class="ev-sprint__count">27 виконано · 0 частково · 27 пунктів</span></summary>
+<div class="ev-sprint__body"><ul class="ev-list"><li id="s2-01" class="ev-item ev-item--doc"><a href="docs/site/p/s2-01.html"><span class="ev-item__text">Завдання лаби 2: Описати бізнес-правила як окремий вид нефункціональних вимог роблять тестувальники, бізнес-аналітик та тім лід (дивись лекцію Види вимог)</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-02" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-02.html"><span class="ev-item__text">Завдання лаби 2: діаграма BPMN або activity - роблять тестувальники і бізнес-аналітик</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-03" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-03.html"><span class="ev-item__text">Завдання лаби 2: діаграми state-chart -  роблять тестувальники і бізнес-аналітик</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-04" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-04.html"><span class="ev-item__text">Завдання лаби 2: діаграми use case -   роблять тестувальники і бізнес-аналітик</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-05" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-05.html"><span class="ev-item__text">Завдання лаби 2: розробити діаграму, яка потрібна окремій команді  - роблять тестувальники і бізнес-аналітик</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-06" class="ev-item ev-item--meeting"><a href="docs/site/p/s2-06.html"><span class="ev-item__text">Завдання лаби 2: Презентація продукту -БА+ PM + UI/UX дизайнер + тімліди+вся команда</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-07" class="ev-item ev-item--doc"><a href="docs/site/p/s2-07.html"><span class="ev-item__text">Завдання лаби 2: Vision and Scope document (БА+UI/UX дизайнер )</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-08" class="ev-item ev-item--mockup"><a href="docs/site/p/s2-08.html"><span class="ev-item__text">уточнити варфрейми застосунку -  UI/UX + БА</span><span class="ev-item__meta"><span class="ev-kind">Дизайн / макет</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-09" class="ev-item ev-item--doc"><a href="docs/site/p/s2-09.html"><span class="ev-item__text">Завдання лаби 3: Project Charter - PM + вся команда</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-10" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-10.html"><span class="ev-item__text">Завдання лаби 3: діаграма Ганта для Project Charter- PM</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-11" class="ev-item ev-item--doc"><a href="docs/site/p/s2-11.html"><span class="ev-item__text">Завдання лаби 3: Технічні вимоги в документі Requirements - тімлід, команда розробки</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-12" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-12.html"><span class="ev-item__text">Завдання лаби 3: Діаграма архітектурних компонентів - тімлід, команда розробки</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-13" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-13.html"><span class="ev-item__text">Завдання лаби 3: Sequence Diagram взаємодії з API-тімлід, команда розробки</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-14" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-14.html"><span class="ev-item__text">Завдання лаби 3: Діаграма розгортання -тімлід, команда розробки</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-15" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-15.html"><span class="ev-item__text">Завдання лаби 3: ER-діаграми, діаграми баз даних для всіх мікросервісів  -тімлід, команда розробки</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-16" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-16.html"><span class="ev-item__text">Завдання лаби 3: sitemap - UX-дизайнер, BA, Frontend developer, тестувальник</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-17" class="ev-item ev-item--diagram"><a href="docs/site/p/s2-17.html"><span class="ev-item__text">Завдання лаби 3: user journey map -  UX-дизайнер, BA, Frontend developer, тестувальник</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-18" class="ev-item ev-item--mockup"><a href="docs/site/p/s2-18.html"><span class="ev-item__text">Завдання лаби 3: Деталізовані вайрфрейми сторінок програмного забезпечення MVP-версії продукту — UX-дизайнер, BA, тестувальник</span><span class="ev-item__meta"><span class="ev-kind">Дизайн / макет</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-19" class="ev-item ev-item--mockup"><a href="docs/site/p/s2-19.html"><span class="ev-item__text">Завдання лаби 3: Дизайн однієї зі сторінок застосунку на основі об’єктно-орієнтованого підходу (OPA — фреймворк)-   UX-дизайнер, BA, команда розробки</span><span class="ev-item__meta"><span class="ev-kind">Дизайн / макет</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-20" class="ev-item ev-item--mockup"><a href="docs/site/p/s2-20.html"><span class="ev-item__text">Завдання лаби 3: Перша UIkit, який включає style guide і використати його як бібліотеку UI компонентів, стилів, шрифтів, кольорів всіх сторінок застосунку - UI-дизайнер, Frontend developer</span><span class="ev-item__meta"><span class="ev-kind">Дизайн / макет</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-21" class="ev-item ev-item--mockup"><a href="docs/site/p/s2-21.html"><span class="ev-item__text">Завдання лаби 3: мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту, які необхідні для перших спринтів  UI-дизайнер</span><span class="ev-item__meta"><span class="ev-kind">Дизайн / макет</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-22" class="ev-item ev-item--mockup"><a href="docs/site/p/s2-22.html"><span class="ev-item__text">Завдання лаби 3: Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність, яка необхідна для перших спринтів  UI-дизайнер, BA, тестувальник</span><span class="ev-item__meta"><span class="ev-kind">Дизайн / макет</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-23" class="ev-item ev-item--jira"><a href="docs/site/p/s2-23.html"><span class="ev-item__text">Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного продукту та зробити налаштування, які вказані в описі завдання лаби (Обов’язково зробити тип проєкту Scrum Company, а не Team, інакше доведеться переробляти!!! в Moodle є відео!!!) - PM</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-24" class="ev-item ev-item--jira"><a href="docs/site/p/s2-24.html"><span class="ev-item__text">Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити декомпозицію вимог: епіки, історії користувача, додати інші елементи беклогу (дослідницькі, нефункціональні), запустити перший спринт розробки - PM, BA, тестувальник</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-25" class="ev-item ev-item--jira"><a href="docs/site/p/s2-25.html"><span class="ev-item__text">Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма: презентація, есе, доповідь, звіт). В Moodle є відео!!! - PM</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-26" class="ev-item ev-item--meeting"><a href="docs/site/p/s2-26.html"><span class="ev-item__text">Workshop: User story format and Acceptance criteria (only for 2-5 user stories or Product Backlog items,  for example, Registration and Login that you took to the 1st Development Sprint. Обов’язково використовуйте  Index Card Generator Template (Google Sheets) — BA, QA, PM, Team Lead with developers. В Workshop бере участь вся команда</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-27" class="ev-item ev-item--lab"><a href="docs/site/p/s2-27.html"><span class="ev-item__text">Лаба 2</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-28" class="ev-item ev-item--lab"><a href="docs/site/p/s2-28.html"><span class="ev-item__text">Лаба 3 частина</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s2-29" class="ev-item ev-item--dev"><a href="docs/site/p/s2-29.html"><span class="ev-item__text">Частина роботи з розробки ПЗ, Development part: plan and start the 1st development sprint (1-2 user stories or Product Backlog items,  for example, Registration and Login  for the Main page of the application) - Developers and QA</span><span class="ev-item__meta"><span class="ev-kind">Розробка</span><span class="ip-status ip-status--done">Виконано</span></span></a></li></ul>
+<p class="ev-sprint__more"><a href="docs/site/sprint-2.html">Сторінка спринту 2 →</a> · <a href="docs/site/report-2.html">Звіт за спринт 2 →</a></p></div>
+</details><details class="ev-sprint" id="ev-sprint-3">
+<summary><span class="ev-sprint__n">3</span><span class="ev-sprint__title">Спринт 3.  Планування, виконання, моніторинг, контроль проєкту. Scope management. Беклог продукту, дорожні карти продукту. Планування спринту та естімація. Планування тестування. Трекінг проєкту в Jira.  Agile, Scrum - максимум 4 бали - 22.10 -  4.11</span>
+<span class="ev-sprint__count">33 виконано · 1 частково · 34 пунктів</span></summary>
+<div class="ev-sprint__body"><ul class="ev-list"><li id="s3-01" class="ev-item ev-item--mockup"><a href="docs/site/p/s3-01.html"><span class="ev-item__text">Завдання лаби 3: всі мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту, UI-дизайнер</span><span class="ev-item__meta"><span class="ev-kind">Дизайн / макет</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-02" class="ev-item ev-item--mockup"><a href="docs/site/p/s3-02.html"><span class="ev-item__text">Завдання лаби 3: Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність - UI-дизайнер, BA, тестувальник</span><span class="ev-item__meta"><span class="ev-kind">Дизайн / макет</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-03" class="ev-item ev-item--doc"><a href="docs/site/p/s3-03.html"><span class="ev-item__text">Завдання лаби 4: описати вимоги використовуючи Use case specification (декілька use case для перших, поточних і планового спринтів розробки for Product Backlog items for MVP) - BA, QA, Team Lead with developers</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-04" class="ev-item ev-item--meeting"><a href="docs/site/p/s3-04.html"><span class="ev-item__text">Завдання лаби 4: Workshop: User story format and Acceptance criteria (декілька історій користувача для перших, поточних і планового спринтів розробки). Обов’язково використовуйте  Index Card Generator Template (Google Sheets) — BA, QA, PM, Team Lead with developers. В Workshop бере участь вся команда</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-05" class="ev-item ev-item--template"><a href="docs/site/p/s3-05.html"><span class="ev-item__text">Завдання лаби 4: Definition of Ready list (чек-лист критеріїв готовності до початку спринту) для всіх елементів беклогу — один список — PM, Scrum Master.</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-06" class="ev-item ev-item--doc"><a href="docs/site/p/s3-06.html"><span class="ev-item__text">Завдання лаби 4: уточнити беклог і оновити user story map на основі результатів візуалізації вимог і нових вимог стейкхолдерів - БА, PO, PM</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-07" class="ev-item ev-item--meeting"><a href="docs/site/p/s3-07.html"><span class="ev-item__text">Завдання лаби 4: Грумінг беклогу — уточнення User Story Map в беклозі (епіки, історії користувача, критерії, екрани додатка, підготовка до естимації). Рекомендовано використовувати наступний шаблон:  BA,  PM, Scrum Master.</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-08" class="ev-item ev-item--template"><a href="docs/site/p/s3-08.html"><span class="ev-item__text">Завдання лаби 4: Створення беклогу фізично. Рекомендовано використовувати наступний шаблон або Jira (проєкт для організації, тип проєкту Scrum):  BA,  PM, Scrum Master.</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-09" class="ev-item ev-item--meeting"><a href="docs/site/p/s3-09.html"><span class="ev-item__text">Завдання лаби 4: Провести воркшоп із збору та аналізу нефункціональних вимог (NFR) — BA, QA, PM, Team Lead with developers. В Workshop  бере участь вся команда.</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-10" class="ev-item ev-item--doc"><a href="docs/site/p/s3-10.html"><span class="ev-item__text">Завдання лаби 4: Задокументувати та додати частину нефункціональних елементів в беклог, які необхідні для перших спринтів розробки - BA, команда розробки</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-11" class="ev-item ev-item--meeting"><a href="docs/site/p/s3-11.html"><span class="ev-item__text">Завдання лаби 4: Sprint Pre-planning meeting (провести) - PM, Scrum Master, вся команда</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-12" class="ev-item ev-item--template"><a href="docs/site/p/s3-12.html"><span class="ev-item__text">Завдання лаби 4: оновити беклог в шаблоні Index Card Generator Template (Google Sheets) після проведення  Sprint Pre-planning meeting - PM, BA</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-13" class="ev-item ev-item--template"><a href="docs/site/p/s3-13.html"><span class="ev-item__text">Завдання лаби 4: створити таблицю на основі шаблону - Template_story_map_estimation після проведення  Sprint Pre-planning meeting - PM, BA</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-14" class="ev-item ev-item--template"><a href="docs/site/p/s3-14.html"><span class="ev-item__text">Завдання лаби 4: Definition of Done у вигляді списку в Google Таблицях для всіх елементів беклогу один список  -   PM, Scrum Master, тімлід.</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-15" class="ev-item ev-item--template"><a href="docs/site/p/s3-15.html"><span class="ev-item__text">Завдання лаби 4: підготовка таблиці - для естімації на основі шаблону Template_3_points_estimate_var2</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-16" class="ev-item ev-item--meeting"><a href="docs/site/p/s3-16.html"><span class="ev-item__text">Завдання лаби 4: Початкова естимація методом відносного ранжування  (silent estimation). Необхідно провести сесію естимації елементів беклогу командою в межах Sprint Pre-planning meeting. Для початкового беклогу  ми повинні оцінити всі історії користувача в беклозі для MVP-версії. Необхідно пояснити команді, що буде оцінюватися песимістичний термін виконання завдань. Після естімації задач методом відносного ранжування необхідно всі отримані оцінки записати в картки та заповнити стовпець  Р - песимістична оцінка в таблиці естімації.</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-17" class="ev-item ev-item--template"><a href="docs/site/p/s3-17.html"><span class="ev-item__text">Завдання лаби 4: Оцінка всіх елементів беклогу поодинці, N- номінальна оцінка- PM, Scrum Master, вся команда.</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-18" class="ev-item ev-item--meeting"><a href="docs/site/p/s3-18.html"><span class="ev-item__text">Завдання лаби 4: Підготуватися і на парі взяти участь в Workshop: покер-планування -  PM, Scrum master, вся команда</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-19" class="ev-item ev-item--meeting"><a href="docs/site/p/s3-19.html"><span class="ev-item__text">Завдання лаби 4: Оцінювання беклогу за допомогою покер-планування, заповнення оптимістичної оцінки - О- PM, Scrum Master, вся команда</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-20" class="ev-item ev-item--template"><a href="docs/site/p/s3-20.html"><span class="ev-item__text">Завдання лаби 4: Дорожня карта продукту та план релізів у вигляді таблиці  - PM, Scrum Master, BA</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-21" class="ev-item ev-item--jira"><a href="docs/site/p/s3-21.html"><span class="ev-item__text">Завдання Лаби 5: Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та зробити налаштування, які вказані в описі завдання лаби - PM</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-22" class="ev-item ev-item--jira"><a href="docs/site/p/s3-22.html"><span class="ev-item__text">Завдання Лаби 5: Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії користувача, задачі, інші елементи беклогу. Заповнити поля в різних типах задач (назву, специфікацію історії користувача, критерії прийнятності, оцінки і інші поля) - PM, BA</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-23" class="ev-item ev-item--jira"><a href="docs/site/p/s3-23.html"><span class="ev-item__text">Завдання Лаби 5: Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні вимоги (User Stories with Acceptance Criteria) до потрібних історій користувача (“тікетів”) в Jira - PM, BA</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-24" class="ev-item ev-item--jira"><a href="docs/site/p/s3-24.html"><span class="ev-item__text">Завдання Лаби 5: Зпроектувати, запланувати та запустити 1–2 спринти в JIRA - PM, вся команда</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-25" class="ev-item ev-item--jira"><a href="docs/site/p/s3-25.html"><span class="ev-item__text">Завдання Лаби 5: Дошка команди розробників (проєкту) в трекері Trello - PM</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-26" class="ev-item ev-item--jira"><a href="docs/site/p/s3-26.html"><span class="ev-item__text">Завдання Лаби 5: Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма: презентація, есе, доповідь, звіт) - PM</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-27" class="ev-item ev-item--doc"><a href="docs/site/p/s3-27.html"><span class="ev-item__text">Завдання Лаби 5: перша версія тест-плану  - QA, PM</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-28" class="ev-item ev-item--template"><a href="docs/site/p/s3-28.html"><span class="ev-item__text">Завдання Лаби 5: перша версія матриці відповідності вимог (Requirement Traceability Matrix) QA, PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-29" class="ev-item ev-item--doc"><a href="docs/site/p/s3-29.html"><span class="ev-item__text">Завдання Лаби 5: тестування:  тест-кейси для тих вимог які вже розроблені, або плануються в наступний спринт  - QA</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-30" class="ev-item ev-item--template"><a href="docs/site/p/s3-30.html"><span class="ev-item__text">Завдання Лаби 5: чек-листи тестування ( для функціональних тестів, які не було покрито тест-кейсами в Requirements Traceability Matrix; для тестів інтерфейсу/ui тестів; для інших видів тестів, наприклад, тестів локалізації чи безпеки)</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-31" class="ev-item ev-item--doc"><a href="docs/site/p/s3-31.html"><span class="ev-item__text">Завдання Лаби 5: use case для тестування нефункціональних вимог ( наприклад, вимог продуктивності).</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-32" class="ev-item ev-item--doc"><a href="docs/site/p/s3-32.html"><span class="ev-item__text">Уточнення і підтримка всіх артефактів продукту: документів (project charter, vision &amp; scope), діаграм (всі діаграми), архітектурних схем, user story map, варфреймів, мокапів, прототипу, UIkit, беклогу продукту в Jira, тощо.</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--partial">Частково</span></span></a></li><li id="s3-33" class="ev-item ev-item--dev"><a href="docs/site/p/s3-33.html"><span class="ev-item__text">Development part: plan and start the next development sprint (user stories or Product Backlog items) - Developers and QA</span><span class="ev-item__meta"><span class="ev-kind">Розробка</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-34" class="ev-item ev-item--dev"><a href="docs/site/p/s3-34.html"><span class="ev-item__text">Development part: deliver increment (result) of 1st development sprint - Developers and QA</span><span class="ev-item__meta"><span class="ev-kind">Розробка</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-35" class="ev-item ev-item--lab"><a href="docs/site/p/s3-35.html"><span class="ev-item__text">Лаба 3 (весь дизайн)</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-36" class="ev-item ev-item--lab"><a href="docs/site/p/s3-36.html"><span class="ev-item__text">Лаба 4 частина</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s3-37" class="ev-item ev-item--lab"><a href="docs/site/p/s3-37.html"><span class="ev-item__text">Лаба 5 частина</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--done">Виконано</span></span></a></li></ul>
+<p class="ev-sprint__more"><a href="docs/site/sprint-3.html">Сторінка спринту 3 →</a> · <a href="docs/site/report-3.html">Звіт за спринт 3 →</a></p></div>
+</details><details class="ev-sprint" id="ev-sprint-4">
+<summary><span class="ev-sprint__n">4</span><span class="ev-sprint__title">Спринт 4.  - Робота з беклогом. Тестування. Управління ризиками, змінами. Управління ресурсами, календарний план проєкту. Розробка програмного продукту. максимум 4 бали - 5.11 -  18.11</span>
+<span class="ev-sprint__count">19 виконано · 1 частково · 20 пунктів</span></summary>
+<div class="ev-sprint__body"><ul class="ev-list"><li id="s4-01" class="ev-item ev-item--doc"><a href="docs/site/p/s4-01.html"><span class="ev-item__text">Завдання лаби 4: описати вимоги використовуючи Use case specification (декілька use case для всіх Product Backlog items for MVP) - BA, QA, Team Lead with developers</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-02" class="ev-item ev-item--meeting"><a href="docs/site/p/s4-02.html"><span class="ev-item__text">Завдання лаби 4: Workshop: User story format and Acceptance criteria (описати специфікації історій користувача і Acceptance criteria для всіх Product Backlog items for MVP). Обов’язково використовуйте  Index Card Generator Template (Google Sheets) — BA, QA, PM, Team Lead with developers. В Workshop бере участь вся команда</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-03" class="ev-item ev-item--template"><a href="docs/site/p/s4-03.html"><span class="ev-item__text">Завдання лаби 5: Розрахувати відповідні значення часу виконання елементів беклогу та відхилення за формулами на основі оцінок O, P, N, наданих в лабораторній роботі та лекції та внести результати в таблицю естімації</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-04" class="ev-item ev-item--template"><a href="docs/site/p/s4-04.html"><span class="ev-item__text">Завдання лаби 5: Доповнення User Story map розрахованими оцінками та розрахунки часу виконання окремих елементів беклогу та сумарних оцінок, відхилень - PM, Scrum Master</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-05" class="ev-item ev-item--doc"><a href="docs/site/p/s4-05.html"><span class="ev-item__text">Завдання Лаби 5:готовий тест-план  - QA, PM</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-06" class="ev-item ev-item--template"><a href="docs/site/p/s4-06.html"><span class="ev-item__text">Завдання Лаби 5: готова матриця відповідності вимог (Requirement Traceability Matrix) QA, PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-07" class="ev-item ev-item--doc"><a href="docs/site/p/s4-07.html"><span class="ev-item__text">Завдання Лаби 5:  всі тест-кейси для MVP - QA</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-08" class="ev-item ev-item--doc"><a href="docs/site/p/s4-08.html"><span class="ev-item__text">Завдання Лаби 5: Написання і виконання тестів командою QA (різні рівні і види тестування; модульні, інтеграційні) - QA + developers</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-09" class="ev-item ev-item--template"><a href="docs/site/p/s4-09.html"><span class="ev-item__text">Завдання Лаби 5: Робота з дефектами: формування Bug report  і занесення помилок в Bug-трекер (в Jira або іншому трекері ) та в таблицю (приклад таблиці для заповнення Bug reports) - QA</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-10" class="ev-item ev-item--doc"><a href="docs/site/p/s4-10.html"><span class="ev-item__text">Завдання Лаби 6: визначити вплив категорій ризику і ймовірність їх впливу - PM</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-11" class="ev-item ev-item--template"><a href="docs/site/p/s4-11.html"><span class="ev-item__text">Завдання Лаби 6: створити реєстр ризиків (Risk register) - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-12" class="ev-item ev-item--template"><a href="docs/site/p/s4-12.html"><span class="ev-item__text">Завдання Лаби 6: створити журнал змін (Change log) - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-13" class="ev-item ev-item--template"><a href="docs/site/p/s4-13.html"><span class="ev-item__text">Завдання Лаб 6: таблиця естімацій – Google-таблиця в форматі user story map з термінами виконання кожної задачі в годинах, з урахуванням ризиків, з сумарними термінами виконання етапів проєкту (або епіків) та сумарним часом виконання MVP-версії проєкту - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-14" class="ev-item ev-item--diagram"><a href="docs/site/p/s4-14.html"><span class="ev-item__text">Завдання Лаб 6: Створення календарного плану проєкту- PM</span><span class="ev-item__meta"><span class="ev-kind">Діаграма</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-15" class="ev-item ev-item--jira"><a href="docs/site/p/s4-15.html"><span class="ev-item__text">Завдання Лаб 6: Додавання оцінок і термінів в Jira - PM</span><span class="ev-item__meta"><span class="ev-kind">Jira / трекер</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-16" class="ev-item ev-item--doc"><a href="docs/site/p/s4-16.html"><span class="ev-item__text">Завдання Лаби 6: План управління ресурсами -PM</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-17" class="ev-item ev-item--template"><a href="docs/site/p/s4-17.html"><span class="ev-item__text">Завдання Лаби 6: Розробка RACI-матриці - PM</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-18" class="ev-item ev-item--doc"><a href="docs/site/p/s4-18.html"><span class="ev-item__text">Уточнення і підтримка всіх артефактів продукту: документів (project charter, vision &amp; scope), діаграм (всі діаграми), архітектурних схем, user story map, варфреймів, мокапів, прототипу, UIkit, беклогу продукту в Jira тощо.</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--partial">Частково</span></span></a></li><li id="s4-19" class="ev-item ev-item--dev"><a href="docs/site/p/s4-19.html"><span class="ev-item__text">Development part: plan and start the next development sprint (user stories or Product Backlog items) - Developers and QA</span><span class="ev-item__meta"><span class="ev-kind">Розробка</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-20" class="ev-item ev-item--dev"><a href="docs/site/p/s4-20.html"><span class="ev-item__text">Development part: deliver increment (result) of current development sprint - Developers and QA</span><span class="ev-item__meta"><span class="ev-kind">Розробка</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-21" class="ev-item ev-item--lab"><a href="docs/site/p/s4-21.html"><span class="ev-item__text">Лаба 4 вся</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-22" class="ev-item ev-item--lab"><a href="docs/site/p/s4-22.html"><span class="ev-item__text">Лаба 5 вся</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s4-23" class="ev-item ev-item--lab"><a href="docs/site/p/s4-23.html"><span class="ev-item__text">Лаба 6</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--done">Виконано</span></span></a></li></ul>
+<p class="ev-sprint__more"><a href="docs/site/sprint-4.html">Сторінка спринту 4 →</a> · <a href="docs/site/report-4.html">Звіт за спринт 4 →</a></p></div>
+</details><details class="ev-sprint" id="ev-sprint-5">
+<summary><span class="ev-sprint__n">5</span><span class="ev-sprint__title">Спринт 5 (останній)  — виконання, моніторинг і контроль робіт проєкту: управління вартістю, реалізація інкременту продукту з безперервною інтеграцією та постачанням (CI/CD), контроль відхилень і комунікації зі стейкхолдерами . максимум 4 бали - 19.11 -  останнє практичне заняття</span>
+<span class="ev-sprint__count">12 виконано · 4 частково · 17 пунктів</span></summary>
+<div class="ev-sprint__body"><ul class="ev-list"><li id="s5-01" class="ev-item ev-item--doc"><a href="docs/site/p/s5-01.html"><span class="ev-item__text">Завдання Лаби 7 - Список джерел фінансування</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-02" class="ev-item ev-item--doc"><a href="docs/site/p/s5-02.html"><span class="ev-item__text">Завдання Лаби 7  - Вирішити кейс 1</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-03" class="ev-item ev-item--doc"><a href="docs/site/p/s5-03.html"><span class="ev-item__text">Завдання Лаби 7-Вирішити кейс 2</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-04" class="ev-item ev-item--template"><a href="docs/site/p/s5-04.html"><span class="ev-item__text">Завдання Лаби 7 - Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-05" class="ev-item ev-item--template"><a href="docs/site/p/s5-05.html"><span class="ev-item__text">Завдання Лаби 7- Контроль вартості: аналіз освоєного обсягу</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-06" class="ev-item ev-item--template"><a href="docs/site/p/s5-06.html"><span class="ev-item__text">Завдання Лаби 7- Модель оплати, грошовий потік, окупність</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-07" class="ev-item ev-item--doc"><a href="docs/site/p/s5-07.html"><span class="ev-item__text">Завдання Лаби 7 - Середовище виконання: робочі процеси й автоматизація Jira, репозиторій і захист main, зв’язок Jira ↔ GitHub, CI на GitHub Actions, розгортання на staging, оновлена діаграма розгортання</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--partial">Частково</span></span></a></li><li id="s5-08" class="ev-item ev-item--template"><a href="docs/site/p/s5-08.html"><span class="ev-item__text">Завдання Лаби 7 - Sprint Planning: ціль, беклог спринту, ємність, DoD</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-09" class="ev-item ev-item--meeting"><a href="docs/site/p/s5-09.html"><span class="ev-item__text">Завдання Лаби 7 - Виконання спринту: записи Daily, журнал перешкод, PR з code review, виконані тест-кейси, дефекти в Jira</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--partial">Частково</span></span></a></li><li id="s5-10" class="ev-item ev-item--doc"><a href="docs/site/p/s5-10.html"><span class="ev-item__text">Завдання Лаби 7 - Моніторинг і контроль: звіти Jira, аналіз відхилень за розкладом, вартістю, якістю, ризиками; журнал проблем; запити на зміни</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-11" class="ev-item ev-item--meeting"><a href="docs/site/p/s5-11.html"><span class="ev-item__text">Завдання Лаби 7 - Sprint Review і ретроспектива: протокол Review, дошка ретро, 2–3 дії, реєстр засвоєних уроків</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-12" class="ev-item ev-item--template"><a href="docs/site/p/s5-12.html"><span class="ev-item__text">Завдання Лаби 7 - Комунікації: матриця комунікацій, робочі домовленості, статус-звіт спринту</span><span class="ev-item__meta"><span class="ev-kind">Шаблон / таблиця</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-13" class="ev-item ev-item--dev"><a href="docs/site/p/s5-13.html"><span class="ev-item__text">Development part: deliver increment (result) of current or last development sprint - Developers and QA</span><span class="ev-item__meta"><span class="ev-kind">Розробка</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-14" class="ev-item ev-item--doc"><a href="docs/site/p/s5-14.html"><span class="ev-item__text">Завдання Лаби 8 -Завантажений архів з презентацією</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--partial">Частково</span></span></a></li><li id="s5-15" class="ev-item ev-item--doc"><a href="docs/site/p/s5-15.html"><span class="ev-item__text">Завдання Лаби 8 - Оновити посилання в зведеному файлі з документацією (Органайзері) та оновити всю документацію в теках проєкту на Google Диску проєкту</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--partial">Частково</span></span></a></li><li id="s5-16" class="ev-item ev-item--meeting"><a href="docs/site/p/s5-16.html"><span class="ev-item__text">Завдання Лаби 8- Успішний публічний захист проєкту перед аудиторією</span><span class="ev-item__meta"><span class="ev-kind">Зустріч / протокол</span><span class="ip-status ip-status--todo">Не виконано</span></span></a></li><li id="s5-17" class="ev-item ev-item--doc"><a href="docs/site/p/s5-17.html"><span class="ev-item__text">Завдання Лаби 8-Посилання на репозиторій з кодом та README</span><span class="ev-item__meta"><span class="ev-kind">Документ</span><span class="ip-status ip-status--done">Виконано</span></span></a></li><li id="s5-18" class="ev-item ev-item--lab"><a href="docs/site/p/s5-18.html"><span class="ev-item__text">Лаба 7</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--partial">Частково</span></span></a></li><li id="s5-19" class="ev-item ev-item--lab"><a href="docs/site/p/s5-19.html"><span class="ev-item__text">Лаба 8</span><span class="ev-item__meta"><span class="ev-kind">Лабораторна</span><span class="ip-status ip-status--partial">Частково</span></span></a></li></ul>
+<p class="ev-sprint__more"><a href="docs/site/sprint-5.html">Сторінка спринту 5 →</a> · <a href="docs/site/report-5.html">Звіт за спринт 5 →</a></p></div>
+</details>
+    </div>
+  </section>
 
-  <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:32px;">
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap;">
-      <div style="background:var(--accent);color:#fff;font-family:var(--font-display);font-weight:700;font-size:15px;padding:10px 20px;border-radius:10px;">Заняття</div>
-      <span style="color:var(--text-soft);font-size:14px;">складається з набору сутностей →</span>
+  <section class="hub-section" id="reports">
+    <div class="hub-section__head">
+      <div><p class="eyebrow">Звітність</p><h2>Кожен етап — окремий звіт</h2></div>
+      <p>Звіт за Sprint Review: беклог, інкремент, якість, burndown, ретроспектива
+      й внесок ролей. Sprint 0 оцінюється в межах Sprint 1; Sprint 1–5 — по 4 бали.</p>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Дисципліна</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Тип заняття</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Групи</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Підгрупи</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Потоки</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Викладачі</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Аудиторії</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">День</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Пара</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Семестр</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Модель тижнів</div>
-      <div style="border:1px solid var(--border);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;text-align:center;background:var(--surface-2);">Винятки</div>
-    </div>
-  </div>
-</section>
+    <div class="hub-artifacts"><a class="hub-artifact" href="docs/site/report-0.html"><b>Звіт Sprint 0</b><span>у складі Sprint 1 · Підготовлено</span></a><a class="hub-artifact" href="docs/site/report-1.html"><b>Звіт Sprint 1</b><span>4 бали · Підготовлено</span></a><a class="hub-artifact" href="docs/site/report-2.html"><b>Звіт Sprint 2</b><span>4 бали · Підготовлено</span></a><a class="hub-artifact" href="docs/site/report-3.html"><b>Звіт Sprint 3</b><span>4 бали · Підготовлено</span></a><a class="hub-artifact" href="docs/site/report-4.html"><b>Звіт Sprint 4</b><span>4 бали · Підготовлено</span></a><a class="hub-artifact" href="docs/site/report-5.html"><b>Звіт Sprint 5</b><span>4 бали · Підготовлено</span></a></div>
+    <p style="margin-top:14px"><a class="btn btn--ghost btn--sm" href="docs/site/reporting.html">Як звітувати за курсом →</a></p>
+  </section>
 
-<section id="why" style="background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div style="max-width:1200px;margin:0 auto;padding:64px 24px;">
-    <div style="max-width:70ch;margin-bottom:36px;">
-      <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Необхідність проєкту</span>
-      <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 16px;">Навіщо централізована система</h2>
-      <p style="font-size:16px;line-height:1.65;color:var(--text-soft);">У більшості університетів розклад досі живе в розрізнених Excel- та Word-файлах: конфлікти виявляються постфактум, заміни губляться між версіями, а нестандартні аудиторії й нетипові формати часу «зникають» під час копіювання. Система повинна коректно працювати не лише з «ідеальним» розкладом, а й з реальними даними, де одночасно зустрічаються помилки в кафедрах, різні прив'язки викладачів, накладки та свідомо дозволені конфлікти — і не ламатися, а відображати, попереджати й фіксувати виняток відповідно до прав.</p>
+  <section class="hub-section" id="artifacts">
+    <div class="hub-section__head">
+      <div><p class="eyebrow">Артефакти</p><h2>Усе, що можна перевірити</h2></div>
+      <p>Концепція, вимоги, дизайн, архітектура, беклог, тести, ризики, Jira-мапінг.
+      Відкривайте з будь-якого пункту спринту або звідси.</p>
     </div>
+    <div class="hub-artifacts">
+      <a class="hub-artifact" href="docs/site/team.html"><b>Команда та ролі</b><span>Спринт 0 · Discovery</span></a><a class="hub-artifact" href="docs/site/communication.html"><b>Комунікації та робочі сесії</b><span>Спринт 1 · Discovery</span></a><a class="hub-artifact" href="docs/site/koncepciya-produktu.html"><b>Концепція продукту</b><span>Спринт 0 · Discovery</span></a><a class="hub-artifact" href="docs/site/stakeholder-list.html"><b>Stakeholder List та Onion</b><span>Спринт 0 · Discovery</span></a><a class="hub-artifact" href="docs/site/interviews.html"><b>Інтерв&#x27;ю: agenda та follow-up</b><span>Спринт 1 · Discovery</span></a><a class="hub-artifact" href="docs/site/stakeholder-register.html"><b>Stakeholder Register і план залучення</b><span>Спринт 1 · Discovery</span></a><a class="hub-artifact" href="docs/site/project-charter.html"><b>Статут проєкту</b><span>Спринт 2 · Вимоги</span></a><a class="hub-artifact" href="docs/site/requirements.html"><b>Вимоги та Vision &amp; Scope</b><span>Спринт 2 · Вимоги</span></a><a class="hub-artifact" href="docs/site/business-objectives.html"><b>Бізнес-цілі SMART</b><span>Спринт 1 · Вимоги</span></a><a class="hub-artifact" href="docs/site/personas.html"><b>Персони та ролі</b><span>Спринт 1 · Вимоги</span></a><a class="hub-artifact" href="docs/site/product-vision.html"><b>Product Vision і story map</b><span>Спринт 1 · Вимоги</span></a><a class="hub-artifact" href="docs/site/backlog.html"><b>Беклог, DoR/DoD, оцінки</b><span>Спринт 3 · Вимоги</span></a><a class="hub-artifact" href="docs/site/design.html"><b>Дизайн і прототип</b><span>Спринт 2 · Дизайн</span></a><a class="hub-artifact" href="docs/site/design-system.html"><b>Дизайн-система та екран розкладу</b><span>Спринт 4 · Дизайн</span></a><a class="hub-artifact" href="docs/sprint-1/06_wireframes.html"><b>Вайрфрейми (інтерактивні)</b><span>Спринт 1 · Дизайн</span></a><a class="hub-artifact" href="docs/site/technical-base.html"><b>Технічна база</b><span>Спринт 1 · Архітектура</span></a><a class="hub-artifact" href="docs/site/modeling.html"><b>Моделювання: процеси, архітектура, дані</b><span>Спринт 2 · Архітектура</span></a><a class="hub-artifact" href="docs/site/schedule-view.html"><b>Сервіс представлення розкладу</b><span>Спринт 4 · Архітектура</span></a><a class="hub-artifact" href="docs/site/public-api.html"><b>Публічний API</b><span>Спринт 4 · Архітектура</span></a><a class="hub-artifact" href="docs/site/deployment.html"><b>Розгортання та демо-дані</b><span>Спринт 5 · Постачання</span></a><a class="hub-artifact" href="docs/site/quality.html"><b>Тест-план, RTM і тест-кейси</b><span>Спринт 3 · Якість</span></a><a class="hub-artifact" href="docs/site/testing.html"><b>Тестування і DoD</b><span>Спринт 5 · Якість</span></a><a class="hub-artifact" href="docs/site/risk-change.html"><b>Ризики, зміни, календар, RACI</b><span>Спринт 3 · Управління</span></a><a class="hub-artifact" href="docs/site/jira.html"><b>Jira та Scrum: мапінг</b><span>Спринт 2 · Управління</span></a><a class="hub-artifact" href="docs/site/reporting.html"><b>Звітність за етапами</b><span>Спринт 5 · Управління</span></a><a class="hub-artifact" href="docs/site/dispatcher-cabinet.html"><b>Керування розкладом</b><span>Спринт 5 · Постачання</span></a>
+    </div>
+  </section>
 
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:24px;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;">
-        <div style="font-size:13px;font-weight:700;color:var(--text-soft);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:16px;">Без системи</div>
-        <ul style="display:flex;flex-direction:column;gap:14px;">
-          <li style="display:flex;gap:10px;align-items:flex-start;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px;"><circle cx="8" cy="8" r="7" fill="var(--danger-soft)"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="var(--danger)" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <span style="font-size:14.5px;line-height:1.5;color:var(--text-soft);">Розклад розкидано по Excel- та Word-файлах без єдиного джерела правди</span>
-          </li>
-          <li style="display:flex;gap:10px;align-items:flex-start;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px;"><circle cx="8" cy="8" r="7" fill="var(--danger-soft)"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="var(--danger)" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <span style="font-size:14.5px;line-height:1.5;color:var(--text-soft);">Конфлікти аудиторій і викладачів виявляються вручну й постфактум</span>
-          </li>
-          <li style="display:flex;gap:10px;align-items:flex-start;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px;"><circle cx="8" cy="8" r="7" fill="var(--danger-soft)"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="var(--danger)" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <span style="font-size:14.5px;line-height:1.5;color:var(--text-soft);">Нестандартні назви аудиторій і формати часу губляться при копіюванні</span>
-          </li>
-          <li style="display:flex;gap:10px;align-items:flex-start;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px;"><circle cx="8" cy="8" r="7" fill="var(--danger-soft)"/><path d="M5.5 5.5l5 5M10.5 5.5l-5 5" stroke="var(--danger)" stroke-width="1.6" stroke-linecap="round"/></svg>
-            <span style="font-size:14.5px;line-height:1.5;color:var(--text-soft);">Немає журналу, хто і коли вносив зміни до розкладу</span>
-          </li>
-        </ul>
-      </div>
+  <section class="hub-section" id="process">
+    <div class="hub-section__head">
+      <div><p class="eyebrow">Процес</p><h2>Scrum, комунікації, Jira</h2></div>
+      <p>Team 5: Team Lead/Backend, UI/UX, BA, Full-Stack. Комунікація — async-first.
+      Робочі сесії, письмові рішення й журнал змін.</p>
+    </div>
+    <div class="grid grid--3">
+      <a class="card card--link" href="docs/site/team.html"><span class="card__kicker">Люди</span><h3>Команда та ролі</h3><p>Склад Team 5: хто відповідає за PM, БА, дизайн, код, QA і DevOps.</p><span class="arrow">Відкрити →</span></a>
+      <a class="card card--link" href="docs/site/communication.html"><span class="card__kicker">Комунікації</span><h3>Робочі сесії та рішення</h3><p>Канали, сесії, інтерв'ю, журнал рішень.</p><span class="arrow">Відкрити →</span></a>
+      <a class="card card--link" href="docs/site/jira.html"><span class="card__kicker">Jira</span><h3>Jira та Scrum</h3><p>Company-managed Scrum, епіки, історії, Confluence.</p><span class="arrow">Відкрити →</span></a>
+    </div>
+  </section>
 
-      <div style="background:var(--surface);border:1px solid var(--accent);border-radius:16px;padding:26px;">
-        <div style="font-size:13px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:16px;">З системою</div>
-        <ul style="display:flex;flex-direction:column;gap:14px;">
-          <li style="display:flex;gap:10px;align-items:flex-start;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px;"><circle cx="8" cy="8" r="7" fill="var(--success-soft)"/><path d="M5 8.2l1.8 1.8L11 6" stroke="var(--success)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span style="font-size:14.5px;line-height:1.5;color:var(--text);">Єдине джерело правди для всіх факультетів і кафедр</span>
-          </li>
-          <li style="display:flex;gap:10px;align-items:flex-start;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px;"><circle cx="8" cy="8" r="7" fill="var(--success-soft)"/><path d="M5 8.2l1.8 1.8L11 6" stroke="var(--success)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span style="font-size:14.5px;line-height:1.5;color:var(--text);">Автоматична перевірка конфліктів із поясненням причини і рівнем важливості</span>
-          </li>
-          <li style="display:flex;gap:10px;align-items:flex-start;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px;"><circle cx="8" cy="8" r="7" fill="var(--success-soft)"/><path d="M5 8.2l1.8 1.8L11 6" stroke="var(--success)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span style="font-size:14.5px;line-height:1.5;color:var(--text);">Нормалізація назв аудиторій і часу без втрати нестандартних значень</span>
-          </li>
-          <li style="display:flex;gap:10px;align-items:flex-start;">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="flex-shrink:0;margin-top:2px;"><circle cx="8" cy="8" r="7" fill="var(--success-soft)"/><path d="M5 8.2l1.8 1.8L11 6" stroke="var(--success)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span style="font-size:14.5px;line-height:1.5;color:var(--text);">Повний Audit Log з можливістю обґрунтованого override</span>
-          </li>
-        </ul>
-      </div>
+  <section class="hub-section" id="quality">
+    <div class="hub-section__head">
+      <div><p class="eyebrow">Якість</p><h2>Докази, а не обіцянки</h2></div>
+      <p>Тести, RTM, DoD, Docker, ручні сценарії.</p>
     </div>
-  </div>
-</section>
+    <div class="grid grid--3">
+      <a class="card card--link" href="docs/site/quality.html"><span class="card__kicker">QA</span><h3>Тест-план і RTM</h3><p>15 вимог, 12 кейсів, чек-листи, 6 закритих дефектів.</p><span class="arrow">Відкрити →</span></a>
+      <a class="card card--link" href="docs/site/testing.html"><span class="card__kicker">Результати</span><h3>535 + 85 тестів</h3><p>Backend/frontend, ручний прогін, DoD і відомі обмеження.</p><span class="arrow">Відкрити →</span></a>
+      <a class="card card--link" href="docs/site/deployment.html"><span class="card__kicker">DevOps</span><h3>Docker і демо</h3><p>Web, API, Postgres, Redis; міграції, healthchecks, том даних.</p><span class="arrow">Відкрити →</span></a>
+    </div>
+  </section>
 
-<section id="principles" style="max-width:1200px;margin:0 auto;padding:64px 24px;">
-  <div style="max-width:70ch;margin-bottom:36px;">
-    <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Основні принципи</span>
-    <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 0;">На чому будується логіка системи</h2>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;">
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--accent-soft);-webkit-text-stroke:1px var(--accent);margin-bottom:10px;">01</div>
-      <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;">Конфлікт не завжди помилка</h3>
-      <p style="font-size:14px;line-height:1.55;color:var(--text-soft);">Система виявляє конфлікт, пояснює його, попереджає користувача і за наявності права дозволяє свідомий override із обов'язковим записом причини в журнал.</p>
+  <section class="hub-section" id="sources">
+    <div class="hub-section__head">
+      <div><p class="eyebrow">Джерела</p><h2>На чому це побудовано</h2></div>
+      <p>Курс, ТЗ і репозиторій. Зовнішні матеріали не копіювалися в репозиторій.</p>
     </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--accent-soft);-webkit-text-stroke:1px var(--accent);margin-bottom:10px;">02</div>
-      <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;">Тиждень рахується від семестру</h3>
-      <p style="font-size:14px;line-height:1.55;color:var(--text-soft);">Номер навчального тижня визначається від дати початку конкретного семестру, а не від календарного ISO-тижня року.</p>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--accent-soft);-webkit-text-stroke:1px var(--accent);margin-bottom:10px;">03</div>
-      <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;">Другий семестр — нова нумерація</h3>
-      <p style="font-size:14px;line-height:1.55;color:var(--text-soft);">ІІ семестр завжди починає власний відлік тижнів з 1, незалежно від того, скільки тижнів тривав І семестр.</p>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="font-family:var(--font-display);font-weight:800;font-size:22px;color:var(--accent-soft);-webkit-text-stroke:1px var(--accent);margin-bottom:10px;">04</div>
-      <h3 style="font-size:16px;font-weight:700;margin-bottom:10px;">Розширювана структура</h3>
-      <p style="font-size:14px;line-height:1.55;color:var(--text-soft);">Ієрархія «Університет → Факультет → Кафедра» та permission-модель проєктуються розширюваними для нових підрозділів і ролей.</p>
-    </div>
-  </div>
-</section>
+    <div class="card">
+      
+<ul>
+  <li><a href="https://docs.google.com/document/d/1DORZeJbJ1tQR6mxPuei0-59f8dHXNM6nmegT0kUlVgw/edit" target="_blank" rel="noopener">Оцінювання проєктної частини (спринт 0–5), ЗУД_26</a> — зовнішній Google Doc курсу.</li>
+  <li><a href="https://moodle.chnu.edu.ua/course/view.php?id=6004" target="_blank" rel="noopener">Moodle: Управління IT-проєктами</a> — лекції, шаблони, дедлайни (лише перегляд).</li>
+  <li><a href="tehnichne_zavdannya_online_rozklad.md">Технічне завдання v1.0</a> — локальний файл у корені репозиторію.</li>
+  <li><a href="README.md">README проєкту</a> — запуск, тести, демо-доступи.</li>
+</ul>
 
-<section id="roles" style="background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div style="max-width:1200px;margin:0 auto;padding:64px 24px;">
-    <div style="max-width:70ch;margin-bottom:36px;">
-      <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Ролі користувачів</span>
-      <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 0;">Хто працює із системою</h2>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;margin-bottom:12px;">СА</div>
-        <h4 style="font-size:14.5px;font-weight:700;margin-bottom:6px;">Суперадміністратор</h4>
-        <p style="font-size:13px;line-height:1.5;color:var(--text-soft);">Повний доступ: користувачі, ролі, факультети, кафедри, календар, правила конфліктів, аудит, імпорт/експорт.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;margin-bottom:12px;">ГА</div>
-        <h4 style="font-size:14.5px;font-weight:700;margin-bottom:6px;">Головний адміністратор</h4>
-        <p style="font-size:13px;line-height:1.5;color:var(--text-soft);">Доступ до всієї навчальної структури; окремі системні налаштування можуть бути недоступні.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;margin-bottom:12px;">АФ</div>
-        <h4 style="font-size:14.5px;font-weight:700;margin-bottom:6px;">Адміністратор факультету</h4>
-        <p style="font-size:13px;line-height:1.5;color:var(--text-soft);">Працює лише в межах визначеного факультету або підрозділу.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:38px;height:38px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;margin-bottom:12px;">АК</div>
-        <h4 style="font-size:14.5px;font-weight:700;margin-bottom:6px;">Адміністратор кафедри</h4>
-        <p style="font-size:13px;line-height:1.5;color:var(--text-soft);">Доступ до даних своєї кафедри та дозволених пов'язаних ресурсів.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--accent-2);border-radius:14px;padding:20px;">
-        <div style="width:38px;height:38px;border-radius:10px;background:var(--accent-2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;margin-bottom:12px;">ДР</div>
-        <h4 style="font-size:14.5px;font-weight:700;margin-bottom:6px;">Диспетчер розкладу</h4>
-        <p style="font-size:13px;line-height:1.5;color:var(--text-soft);">Основний оператор: створення, редагування, перенесення, копіювання, override, імпорт, експорт.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:38px;height:38px;border-radius:10px;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;margin-bottom:12px;">ВК</div>
-        <h4 style="font-size:14.5px;font-weight:700;margin-bottom:6px;">Викладач</h4>
-        <p style="font-size:13px;line-height:1.5;color:var(--text-soft);">Перегляд особистого розкладу, груп, аудиторій і змін без редагування.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:38px;height:38px;border-radius:10px;background:var(--success);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12.5px;margin-bottom:12px;">СТ</div>
-        <h4 style="font-size:14.5px;font-weight:700;margin-bottom:6px;">Студент</h4>
-        <p style="font-size:13px;line-height:1.5;color:var(--text-soft);">Перегляд розкладу своєї групи, потоку та підгрупи.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="architecture" style="max-width:1200px;margin:0 auto;padding:64px 24px;">
-  <div style="max-width:70ch;margin-bottom:40px;">
-    <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Архітектура</span>
-    <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 0;">Загальна схема системи</h2>
-  </div>
-
-  <div style="display:flex;flex-direction:column;align-items:center;max-width:760px;margin:0 auto;">
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 28px;font-weight:700;font-size:14px;box-shadow:0 8px 20px -14px rgba(27,30,42,0.4);">Браузер · Desktop / Mobile</div>
-    <div style="width:2px;height:22px;background:var(--border);"></div>
-    <div style="color:var(--text-soft);margin-top:-10px;margin-bottom:2px;">▾</div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px 28px;font-weight:700;font-size:14px;box-shadow:0 8px 20px -14px rgba(27,30,42,0.4);">Frontend (React / TypeScript)</div>
-    <div style="width:2px;height:22px;background:var(--border);"></div>
-    <div style="color:var(--text-soft);margin-top:-10px;margin-bottom:2px;">▾</div>
-    <div style="background:var(--accent);color:#fff;border-radius:12px;padding:14px 28px;font-weight:700;font-size:14px;box-shadow:0 8px 20px -14px rgba(27,30,42,0.4);">Backend API (FastAPI)</div>
-    <div style="width:2px;height:22px;background:var(--border);"></div>
-    <div style="color:var(--text-soft);margin-top:-10px;margin-bottom:2px;">▾</div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
-      <div style="background:var(--surface);border:1px solid var(--phase-sched);color:var(--phase-sched);border-radius:12px;padding:12px 18px;font-weight:700;font-size:13px;">Schedule Module</div>
-      <div style="background:var(--surface);border:1px solid var(--phase-conf);color:var(--phase-conf);border-radius:12px;padding:12px 18px;font-weight:700;font-size:13px;">Conflict Service</div>
-      <div style="background:var(--surface);border:1px solid var(--phase-found);color:var(--phase-found);border-radius:12px;padding:12px 18px;font-weight:700;font-size:13px;">Auth / RBAC</div>
-    </div>
-    <div style="width:2px;height:22px;background:var(--border);"></div>
-    <div style="color:var(--text-soft);margin-top:-10px;margin-bottom:2px;">▾</div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 24px;font-weight:700;font-size:13px;">PostgreSQL</div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 24px;font-weight:700;font-size:13px;">Redis</div>
-    </div>
-    <div style="width:2px;height:22px;background:var(--border);"></div>
-    <div style="color:var(--text-soft);margin-top:-10px;margin-bottom:2px;">▾</div>
-    <div style="background:var(--surface-2);border:1px dashed var(--border);border-radius:12px;padding:14px 28px;font-weight:700;font-size:14px;">Background Workers</div>
-    <div style="width:2px;height:22px;background:var(--border);"></div>
-    <div style="color:var(--text-soft);margin-top:-10px;margin-bottom:2px;">▾</div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
-      <div style="background:var(--surface);border:1px solid var(--accent-2);color:var(--accent-2);border-radius:12px;padding:10px 16px;font-weight:700;font-size:12.5px;">Excel Export</div>
-      <div style="background:var(--surface);border:1px solid var(--accent-2);color:var(--accent-2);border-radius:12px;padding:10px 16px;font-weight:700;font-size:12.5px;">Import</div>
-      <div style="background:var(--surface);border:1px solid var(--accent-2);color:var(--accent-2);border-radius:12px;padding:10px 16px;font-weight:700;font-size:12.5px;">Cache Warm-up</div>
-    </div>
-  </div>
-</section>
-
-<section id="stack" style="background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div style="max-width:1200px;margin:0 auto;padding:64px 24px;">
-    <div style="max-width:70ch;margin-bottom:36px;">
-      <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Технологічний стек</span>
-      <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 0;">Рекомендований, не обов'язковий</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;">
-        <h4 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent);margin-bottom:14px;">Backend</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">Python</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">FastAPI</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">SQLAlchemy</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">PostgreSQL</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">Redis</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">Celery / RQ</span>
-        </div>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;">
-        <h4 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent);margin-bottom:14px;">Frontend</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">React / Vue / Angular</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">TypeScript</span>
-        </div>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;">
-        <h4 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent);margin-bottom:14px;">Excel</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">openpyxl</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">BytesIO</span>
-        </div>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px;">
-        <h4 style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--accent);margin-bottom:14px;">Infrastructure</h4>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;">
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">Docker</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">Nginx</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">PostgreSQL</span>
-          <span style="background:var(--surface-2);border:1px solid var(--border);border-radius:999px;padding:5px 12px;font-family:var(--font-mono);font-size:12px;">Redis</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="features" style="max-width:1200px;margin:0 auto;padding:64px 24px;">
-  <div style="max-width:70ch;margin-bottom:36px;">
-    <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Ключові можливості</span>
-    <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 0;">Що вирізняє цю систему</h2>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;">
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="width:44px;height:44px;border-radius:12px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,3 21,8 12,13 3,8"/><polyline points="3,13 12,18 21,13"/></svg>
-      </div>
-      <h3 style="font-size:15.5px;font-weight:700;margin-bottom:8px;">Гнучка модель заняття</h3>
-      <p style="font-size:13.5px;line-height:1.55;color:var(--text-soft);">Кілька викладачів і аудиторій, поділ груп на підгрупи, потоки без обов'язкового формального створення.</p>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="width:44px;height:44px;border-radius:12px;background:var(--phase-conf-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--phase-conf)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 L21 19 L3 19 Z"/><line x1="12" y1="10" x2="12" y2="14"/><circle cx="12" cy="16.6" r="0.6" fill="var(--phase-conf)" stroke="none"/></svg>
-      </div>
-      <h3 style="font-size:15.5px;font-weight:700;margin-bottom:8px;">Розумне виявлення конфліктів</h3>
-      <p style="font-size:13.5px;line-height:1.55;color:var(--text-soft);">З урахуванням парності тижнів (ODD / EVEN / BOTH) і трьох рівнів важливості: INFO, WARNING, ERROR.</p>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="width:44px;height:44px;border-radius:12px;background:var(--phase-excel-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--phase-excel)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
-      </div>
-      <h3 style="font-size:15.5px;font-weight:700;margin-bottom:8px;">Excel-експорт «як для друку»</h3>
-      <p style="font-size:13.5px;line-height:1.55;color:var(--text-soft);">Дворядкова сітка odd/even, об'єднання клітинок, freeze panes, книжкова шапка при друку в Landscape.</p>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="width:44px;height:44px;border-radius:12px;background:var(--phase-perf-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--phase-perf)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><polygon points="13,2 4,14 11,14 10,22 20,9 13,9"/></svg>
-      </div>
-      <h3 style="font-size:15.5px;font-weight:700;margin-bottom:8px;">Redis-кешування</h3>
-      <p style="font-size:13.5px;line-height:1.55;color:var(--text-soft);">Кеш розкладу групи, викладача, аудиторії й кафедри з миттєвою інвалідацією при будь-якій зміні.</p>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="width:44px;height:44px;border-radius:12px;background:var(--phase-found-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--phase-found)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg>
-      </div>
-      <h3 style="font-size:15.5px;font-weight:700;margin-bottom:8px;">Мобільний перегляд «Сьогодні»</h3>
-      <p style="font-size:13.5px;line-height:1.55;color:var(--text-soft);">Mobile-first сценарій карток замість урізаної desktop-таблиці на маленьких екранах.</p>
-    </div>
-    <div style="background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;">
-      <div style="width:44px;height:44px;border-radius:12px;background:var(--phase-sched-soft);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--phase-sched)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><polyline points="15,2 15,6 19,6"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="16" x2="15" y2="16"/></svg>
-      </div>
-      <h3 style="font-size:15.5px;font-weight:700;margin-bottom:8px;">Повний Audit Log</h3>
-      <p style="font-size:13.5px;line-height:1.55;color:var(--text-soft);">Журнал override, змін прав, імпорту та масових операцій зі старими й новими значеннями.</p>
-    </div>
-  </div>
-</section>
-
-<section id="team" style="background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div style="max-width:1200px;margin:0 auto;padding:64px 24px;">
-    <div style="max-width:70ch;margin-bottom:32px;">
-      <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Команда проєкту</span>
-      <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 0;">Хто розробляє систему</h2>
-      <p style="font-size:13.5px;color:var(--text-soft);margin-top:10px;">Ролі нижче — плейсхолдери; замініть підписи [Ім'я Прізвище] на реальних учасників команди.</p>
-    </div>
-
-    <div style="background:var(--surface);border:1.5px solid var(--accent-2);border-radius:16px;padding:22px 26px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:24px;">
-      <div style="width:56px;height:56px;border-radius:50%;background:var(--accent-2);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex-shrink:0;">МТ</div>
-      <div style="flex-grow:1;min-width:200px;">
-        <div style="font-size:12px;font-weight:700;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:4px;">Ментор проєкту</div>
-        <div style="font-size:16px;font-weight:700;margin-bottom:4px;">[Ім'я Прізвище]</div>
-        <div style="font-size:13.5px;color:var(--text-soft);">Курує архітектурні рішення, проводить код-рев'ю та контролює якість на кожному спринті.</div>
-      </div>
-    </div>
-
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:12px;">PM</div>
-        <div style="font-size:14.5px;font-weight:700;">[Ім'я Прізвище]</div>
-        <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px;">Project Manager / Бізнес-аналітик</div>
-        <p style="font-size:12.5px;line-height:1.5;color:var(--text-soft);">Аналіз вимог, бізнес-логіка, зв'язок із замовником і командою.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:12px;">TL</div>
-        <div style="font-size:14.5px;font-weight:700;">[Ім'я Прізвище]</div>
-        <div style="font-size:12px;color:var(--accent);font-weight:600;margin-bottom:8px;">Tech Lead / Backend Architect</div>
-        <p style="font-size:12.5px;line-height:1.5;color:var(--text-soft);">Архітектура системи, ключові технічні рішення, ревʼю коду.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--phase-sched);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:12px;">BE</div>
-        <div style="font-size:14.5px;font-weight:700;">[Ім'я Прізвище]</div>
-        <div style="font-size:12px;color:var(--phase-sched);font-weight:600;margin-bottom:8px;">Backend Developer</div>
-        <p style="font-size:12.5px;line-height:1.5;color:var(--text-soft);">FastAPI, бізнес-логіка розкладу, Conflict Service.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--phase-excel);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:12px;">BE</div>
-        <div style="font-size:14.5px;font-weight:700;">[Ім'я Прізвище]</div>
-        <div style="font-size:12px;color:var(--phase-excel);font-weight:600;margin-bottom:8px;">Backend Developer</div>
-        <p style="font-size:12.5px;line-height:1.5;color:var(--text-soft);">ExcelExportService, імпорт, Redis-кешування.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--phase-found);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:12px;">FE</div>
-        <div style="font-size:14.5px;font-weight:700;">[Ім'я Прізвище]</div>
-        <div style="font-size:12px;color:var(--phase-found);font-weight:600;margin-bottom:8px;">Frontend Developer</div>
-        <p style="font-size:12.5px;line-height:1.5;color:var(--text-soft);">React / TypeScript, інтерфейс диспетчера розкладу.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--phase-cal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:12px;">FE</div>
-        <div style="font-size:14.5px;font-weight:700;">[Ім'я Прізвище]</div>
-        <div style="font-size:12px;color:var(--phase-cal);font-weight:600;margin-bottom:8px;">Frontend Developer</div>
-        <p style="font-size:12.5px;line-height:1.5;color:var(--text-soft);">Адаптивний мобільний інтерфейс, UX-деталі.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <div style="width:44px;height:44px;border-radius:50%;background:var(--phase-perf);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-bottom:12px;">QA</div>
-        <div style="font-size:14.5px;font-weight:700;">[Ім'я Прізвище]</div>
-        <div style="font-size:12px;color:var(--phase-perf);font-weight:600;margin-bottom:8px;">QA Engineer</div>
-        <p style="font-size:12.5px;line-height:1.5;color:var(--text-soft);">Тестування конфліктів, Excel-експорту, регресія.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="roadmap" style="max-width:1200px;margin:0 auto;padding:64px 24px;">
-  <div style="max-width:70ch;margin-bottom:36px;">
-    <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Дорожня карта</span>
-    <h2 style="font-size:clamp(24px,3vw,32px);font-weight:800;margin:12px 0 16px;">16 спринтів — від ініціації до захисту</h2>
-    <p style="font-size:15px;line-height:1.6;color:var(--text-soft);">Спринти 0-5 наповнені реальним планом, решта — заготовки, які буде заповнено по мірі отримання завдань. Статус пунктів оновлює команда проєкту; спринт вважається завершеним, коли виконано всі його пункти.</p>
-    <div id="sprint-progress" style="display:inline-block;margin-top:16px;font-family:var(--font-mono);font-size:13px;font-weight:700;color:var(--accent);background:var(--accent-soft);padding:6px 14px;border-radius:999px;">Завершено спринтів: 0 / 16</div>
-  </div>
-
-  <div style="display:flex;flex-direction:column;">
-
-    <div class="sprint-row" id="sprint-row-0" data-sprint="0" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-found);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">0</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-found-soft);color:var(--phase-found);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Ініціація</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 0. Ініціація проєкту. Бізнес-аналіз</h3>
-            </div>
-            <span class="sprint-status" data-sprint="0" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;"><span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text);background:var(--surface-2);border:1px solid var(--border);padding:3px 9px;border-radius:8px;">09.09 – 23.09</span><span style="font-size:12.5px;color:var(--text-soft);">Оцінюється в першому спринті. Зробити копію чек-листа завдань.</span></div>
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="0" data-task="s0-1" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Комунікації з клієнтом і в команді, Trello для команди <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— PM</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="0" data-task="s0-2" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Органайзер проєкту <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— PM</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="0" data-task="s0-3" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Список команд, учасників і ролей <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— PM</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="0" data-task="s0-4" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Опис ідеї проєкту (концепція продукту) <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— БА + PM + UI/UX + техліди + ментор</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="0" data-task="s0-5" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Stakeholder List і Stakeholder Onion Diagram <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— PM + БА</b></span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-1" data-sprint="1" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-found);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">1</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-found-soft);color:var(--phase-found);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Аналіз вимог</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 1. Вимоги, стейкголдери, вайрфрейми</h3>
-            </div>
-            <span class="sprint-status" data-sprint="1" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;"><span style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text);background:var(--surface-2);border:1px solid var(--border);padding:3px 9px;border-radius:8px;">23.09 – 07.10</span><span style="font-size:12.5px;color:var(--text-soft);">Максимум 4 бали. Зробити копію чек-листа завдань.</span></div>
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="1" data-task="s1-1" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Інтерв’ю з замовником: agenda і follow-up <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— вся команда / PM</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="1" data-task="s1-2" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Stakeholder Register, Support Level Matrix, Engagement &amp; Communication Plan <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— PM + БА</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="1" data-task="s1-3" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Business Objectives and Success Criteria (SMART) <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— БА</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="1" data-task="s1-4" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">User Personas та User roles <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— БА + UI/UX (+ PM, тімліди)</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="1" data-task="s1-5" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Product Vision і User Story Map <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— БА + PM + UI/UX + тімліди</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="1" data-task="s1-6" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Вайрфрейми застосунку (схематично, папір / Figma) <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— UI/UX + БА</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="1" data-task="s1-7" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Лаба 1</span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="1" data-task="s1-8" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Технічна база: набори даних, стек, архітектура, проєктування БД <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— тімлід + команда розробки</b></span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-2" data-sprint="2" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-sched);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">2</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-sched-soft);color:var(--phase-sched);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Реалізація · фундамент</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 2. Інфраструктура, автентифікація, RBAC</h3>
-            </div>
-            <span class="sprint-status" data-sprint="2" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-            <span style="font-size:12.5px;color:var(--text-soft);">Технічний фундамент, на який спираються всі наступні спринти. Стек і модель даних — за розділами 93-96 та 108 ТЗ.</span>
-          </div>
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-1" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Каркас FastAPI-застосунку: app/core, app/models, app/schemas, app/api <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— тімлід</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-2" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Docker Compose: PostgreSQL 17, Redis 7, контейнер API з healthcheck <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— тімлід</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-3" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">SQLAlchemy 2.0 моделі: users, roles, permissions, user_roles, role_permissions <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-4" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Довідник підрозділів: faculties, departments з вкладеністю через parent_id <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-5" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Alembic: конфігурація та початкова міграція на 7 таблиць <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-6" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Автентифікація: bcrypt-хешування, JWT, POST /auth/login, GET /auth/me <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-7" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Permission-модель: 20 прав, 7 ролей, залежність require_permission на backend <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-8" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">CRUD факультетів і кафедр із перевіркою прав faculty.manage / department.manage <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-9" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Ідемпотентний seed-скрипт: права, ролі, початковий суперадміністратор <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="2" data-task="s2-10" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">19 pytest-тестів на SQLite, запускаються без Docker <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— QA + backend</b></span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-3" data-sprint="3" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-sched);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">3</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-sched-soft);color:var(--phase-sched);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Реалізація · бекенд MVP-1…6</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 3. Повний бекенд: довідники, календар, розклад, конфлікти, Excel</h3>
-            </div>
-            <span class="sprint-status" data-sprint="3" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-            <span style="font-size:12.5px;color:var(--text-soft);">Серверна частина всіх шести MVP-модулів ТЗ. Фронтенд — наступний етап.</span>
-          </div>
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-1" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Повна модель даних: 35 таблиць SQLAlchemy 2.0, друга Alembic-міграція <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-2" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Довідники: викладачі (сумісництво), групи/підгрупи/потоки, дисципліни, типи занять, корпуси, аудиторії, пари <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-3" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Нормалізація аудиторій (А.203А = А203А = А-203А) і природне сортування груп (КН-1, КН-2, КН-10) <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-4" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Академічний календар: роки, семестри, автогенерація тижнів з парністю, винятки <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-5" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Ядро розкладу: заняття з кількома викладачами/аудиторіями/групами, спільні пари потоків <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-6" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Conflict Service: парність ODD/EVEN/BOTH, рівні INFO/WARNING/ERROR <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-7" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Override із обовʼязковою причиною та правом schedule.override_conflict + Audit Log <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-8" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Redis-кешування розкладу груп з інвалідацією; тихий fallback на БД <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-9" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">ExcelExportService: дворядкова сітка odd/even, обʼєднання клітинок, Landscape, freeze panes <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="3" data-task="s3-10" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">34 REST-ендпоінти під /api/v1; 69 pytest-тестів + наскрізний прогін на Postgres <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— QA + backend</b></span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-4" data-sprint="4" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-cal);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">4</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-cal-soft);color:var(--phase-cal);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Реалізація · перегляд розкладу</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 4. Фронтенд: публічний перегляд розкладу</h3>
-            </div>
-            <span class="sprint-status" data-sprint="4" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-            <span style="font-size:12.5px;color:var(--text-soft);">Те, що бачать студент і викладач: розклад на день і на тиждень без входу.</span>
-          </div>
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="4" data-task="s4-1" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Сервіс представлення: розгортання шаблону заняття на конкретну дату з парністю та винятками <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="4" data-task="s4-2" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Публічний API /api/v1/public: день і тиждень для групи, викладача, аудиторії <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="4" data-task="s4-3" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Перенесення на іншу дату і заміна викладача в моделі точкових змін (міграція 0003) <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="4" data-task="s4-4" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Демо-дані: факультет, 5 груп, потік, 21 заняття, заміна, перенесення, скасування <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="4" data-task="s4-5" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Каркас фронтенду React 19 + TypeScript + Vite: токени теми, адаптив, темна тема <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— frontend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="4" data-task="s4-6" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Екран розкладу: день / тиждень, вибір підгрупи, парність тижня, стрічка днів <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— frontend + UI/UX</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="4" data-task="s4-7" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Картка пари: тип заняття, «зараз іде», заміни, перенесення, скасування <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— frontend + UI/UX</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="4" data-task="s4-8" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Розклад викладача й аудиторії; стан екрана в адресі, щоб ділитися посиланням <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— frontend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="4" data-task="s4-9" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Тести: 31 pytest на view-сервіс і публічний API, 19 vitest на фронтенді <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— QA</b></span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-5" data-sprint="5" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-perf);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">5</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-perf-soft);color:var(--phase-perf);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Реалізація · кабінет і реліз</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 5. Кабінет диспетчера: правки, конфлікти, заміни, експорт</h3>
-            </div>
-            <span class="sprint-status" data-sprint="5" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px;">
-            <span style="font-size:12.5px;color:var(--text-soft);">Робоче місце диспетчера поверх готового бекенду: усе, що змінює розклад, з перевіркою прав.</span>
-          </div>
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="5" data-task="s5-1" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Вхід за JWT, контекст прав, приховування недоступних дій <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— frontend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="5" data-task="s5-2" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">PUT /schedule/{id}: повна заміна заняття з тією самою перевіркою конфліктів <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="5" data-task="s5-3" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Точкові зміни через API з правами schedule.move / schedule.cancel / schedule.edit <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="5" data-task="s5-4" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">GET /audit з фільтрами для ролей з правом audit.view <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— backend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="5" data-task="s5-5" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Сітка дня в кабінеті: створення, редагування і видалення заняття <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— frontend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="5" data-task="s5-6" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Діалог конфліктів: зрозумілий текст і збереження попри конфлікт з обовʼязковою причиною <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— frontend + UI/UX</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="5" data-task="s5-7" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Заміна, перенесення і скасування пари на конкретну дату просто з картки <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— frontend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="5" data-task="s5-8" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Сторінка експорту Excel для набору груп і журнал аудиту <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— frontend</b></span></li><li class="task" style="display:flex;gap:10px;padding:5px 0;"><input type="checkbox" class="task-check" data-sprint="5" data-task="s5-9" disabled aria-label="Пункт виконано" style="width:16px;height:16px;flex-shrink:0;margin-top:3px;accent-color:var(--success);"><span class="txt" style="font-size:14px;line-height:1.5;color:var(--text-soft);">Docker: контейнер фронтенду з Nginx (SPA + проксі /api), сервіс web у docker-compose <b style="font-weight:700;color:var(--accent);font-size:12.5px;">— DevOps</b></span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-6" data-sprint="6" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-init);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">6</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-init-soft);color:var(--phase-init);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Заплановано</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 6</h3>
-            </div>
-            <span class="sprint-status" data-sprint="6" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-7" data-sprint="7" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-init);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">7</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-init-soft);color:var(--phase-init);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Заплановано</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 7</h3>
-            </div>
-            <span class="sprint-status" data-sprint="7" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-8" data-sprint="8" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-init);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">8</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-init-soft);color:var(--phase-init);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Заплановано</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 8</h3>
-            </div>
-            <span class="sprint-status" data-sprint="8" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-9" data-sprint="9" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-init);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">9</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-init-soft);color:var(--phase-init);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Заплановано</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 9</h3>
-            </div>
-            <span class="sprint-status" data-sprint="9" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-10" data-sprint="10" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-init);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">10</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-init-soft);color:var(--phase-init);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Заплановано</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 10</h3>
-            </div>
-            <span class="sprint-status" data-sprint="10" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-11" data-sprint="11" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-init);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">11</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-init-soft);color:var(--phase-init);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Заплановано</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 11</h3>
-            </div>
-            <span class="sprint-status" data-sprint="11" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-12" data-sprint="12" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-init);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">12</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-init-soft);color:var(--phase-init);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Заплановано</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 12</h3>
-            </div>
-            <span class="sprint-status" data-sprint="12" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-13" data-sprint="13" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-init);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">13</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-init-soft);color:var(--phase-init);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Заплановано</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 13</h3>
-            </div>
-            <span class="sprint-status" data-sprint="13" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-14" data-sprint="14" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-init);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">14</div>
-        <div style="width:2px;flex-grow:1;background:var(--border);margin-top:4px;"></div>
-      </div>
-      <div style="flex-grow:1;min-width:0;padding-bottom:28px;">
-        <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-init-soft);color:var(--phase-init);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Заплановано</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 14</h3>
-            </div>
-            <span class="sprint-status" data-sprint="14" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-    <div class="sprint-row" id="sprint-row-15" data-sprint="15" style="display:flex;gap:20px;">
-      <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;width:44px;">
-        <div style="width:40px;height:40px;border-radius:50%;background:var(--phase-final);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;">15</div>
-        
-      </div>
-      <div style="flex-grow:1;min-width:0;">
-        <div style="background:var(--surface);border:1.5px solid var(--phase-final);border-radius:14px;padding:22px 24px;">
-          <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px;">
-            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
-              <span style="background:var(--phase-final-soft);color:var(--phase-final);font-family:var(--font-mono);font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:4px 10px;border-radius:999px;">Фінал · Захист</span>
-              <h3 style="font-size:17px;font-weight:700;">Спринт 15. Захист проєкту</h3>
-            </div>
-            <span class="sprint-status" data-sprint="15" style="flex-shrink:0;font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-soft);background:var(--surface-2);border:1px solid var(--border);padding:4px 10px;border-radius:999px;"></span>
-          </div>
-          
-          <ul style="display:flex;flex-direction:column;">
-            <li class="task-ph" style="display:flex;gap:10px;padding:5px 0;"><span style="width:16px;height:16px;flex-shrink:0;margin-top:3px;border:1.5px dashed var(--border);border-radius:4px;"></span><span style="font-size:14px;line-height:1.5;color:var(--text-soft);">Завдання поки не визначені — буде додано</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-<section id="dod" style="background:var(--surface-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div style="max-width:1200px;margin:0 auto;padding:56px 24px;">
-    <div style="max-width:70ch;margin-bottom:28px;">
-      <span style="font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--accent-2);text-transform:uppercase;letter-spacing:0.06em;">Definition of Done</span>
-      <h2 style="font-size:clamp(22px,2.6vw,28px);font-weight:800;margin:12px 0 0;">Критерії готовності системи</h2>
-    </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;">
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <h4 style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--phase-cal);">Календар</h4>
-        <p style="font-size:13px;line-height:1.55;color:var(--text-soft);">01.09 → тиждень 1, 07.09 → тиждень 1; ІІ семестр завжди починається з тижня 1 незалежно від кількості тижнів І семестру.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <h4 style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--phase-conf);">Конфлікти</h4>
-        <p style="font-size:13px;line-height:1.55;color:var(--text-soft);">ODD+ODD, EVEN+EVEN, BOTH+ODD, BOTH+EVEN → конфлікт; ODD+EVEN → без конфлікту, при однакових дні, парі й ресурсі.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <h4 style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--phase-excel);">Excel-експорт</h4>
-        <p style="font-size:13px;line-height:1.55;color:var(--text-soft);">Пн–Пт завжди; Сб/Нд лише за наявності занять; накладки не губляться; шапка закріплена і повторюється при друку.</p>
-      </div>
-      <div style="background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;">
-        <h4 style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--phase-found);">Безпека</h4>
-        <p style="font-size:13px;line-height:1.55;color:var(--text-soft);">Хешування паролів, RBAC на backend, CSRF/XSS і SQL-injection захист, rate limiting, secure cookies.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer style="padding:44px 24px;">
-  <div style="max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;">
-    <div>
-      <div style="font-family:var(--font-display);font-weight:700;font-size:16px;margin-bottom:6px;">Інформаційна система управління та відображення навчального розкладу</div>
-      <div style="font-size:13px;color:var(--text-soft);">Технічне завдання, версія 1.0 · Вебзастосунок</div>
-    </div>
-    <div style="font-size:13px;color:var(--text-soft);max-width:420px;">Склад команди та ім'я ментора на цій сторінці — рольові плейсхолдери; заповніть реальними даними перед публікацією.</div>
-  </div>
-</footer>
-
-</div>
-
-<script>
-(function(){
-  // Редагуйте ТІЛЬКИ цей список: додавайте id виконаних пунктів (формат "s<спринт>-<номер>").
-  // Приклад: var COMPLETED = ["s0-1", "s0-2", "s1-1"];
-  // Відвідувачі сайту змінити статус не можуть — чекбокси лише для читання.
-  var COMPLETED = ["s0-1", "s0-2", "s0-3", "s0-4", "s0-5", "s1-1", "s1-2", "s1-3", "s1-4", "s1-5", "s1-6", "s1-8", "s2-1", "s2-2", "s2-3", "s2-4", "s2-5", "s2-6", "s2-7", "s2-8", "s2-9", "s2-10", "s3-1", "s3-2", "s3-3", "s3-4", "s3-5", "s3-6", "s3-7", "s3-8", "s3-9", "s3-10", "s4-1", "s4-2", "s4-3", "s4-4", "s4-5", "s4-6", "s4-7", "s4-8", "s4-9", "s5-1", "s5-2", "s5-3", "s5-4", "s5-5", "s5-6", "s5-7", "s5-8", "s5-9"];
-
-  var done = {};
-  COMPLETED.forEach(function(id){ done[id] = true; });
-
-  var completedSprints = 0;
-  var rows = document.querySelectorAll('.sprint-row');
-  var total = rows.length;
-
-  Array.prototype.forEach.call(rows, function(row){
-    var tasks = row.querySelectorAll('li.task');
-    var finished = 0;
-    Array.prototype.forEach.call(tasks, function(li){
-      var box = li.querySelector('.task-check');
-      var isDone = !!done[box.getAttribute('data-task')];
-      box.checked = isDone;
-      li.classList.toggle('done', isDone);
-      if (isDone) finished++;
-    });
-    var complete = tasks.length > 0 && finished === tasks.length;
-    row.classList.toggle('done', complete);
-    var st = row.querySelector('.sprint-status');
-    if (st) st.textContent = tasks.length === 0 ? 'Не заплановано' : (complete ? 'Завершено' : finished + ' / ' + tasks.length);
-    if (complete) completedSprints++;
-  });
-
-  var progress = document.getElementById('sprint-progress');
-  if (progress) progress.textContent = 'Завершено спринтів: ' + completedSprints + ' / ' + total;
-})();
-</script>
+  <footer class="hub-footer">
+    <span>Інформаційна система управління та відображення навчального розкладу · ЧНУ</span>
+    <span>Документація · 18.11.2026 · <a href="README.md">README</a></span>
+  </footer>
+</main>
+<script src="docs/site/site.js?v=3c04bb9d"></script>
 </body>
 </html>

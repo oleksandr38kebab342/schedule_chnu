@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Створення календарного плану проєкту · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-14" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 14 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Діаграма</p>
+    <h1>Створення календарного плану проєкту</h1>
+    <p class="ip-task">Завдання Лаб 6: Створення календарного плану проєкту- PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>План і факт за спринтами</h2>
+<p>План:</p>
+<pre class="mermaid">gantt
+    title Календарний план проєкту по спринтах
+    dateFormat DD.MM.YYYY
+    axisFormat %d.%m
+    section Спринти
+    Спринт 0 ініціація           :s0, 09.09.2026, 23.09.2026
+    Спринт 1 вимоги і дизайн     :s1, 23.09.2026, 07.10.2026
+    Спринт 2 статут і діаграми   :s2, 08.10.2026, 21.10.2026
+    Спринт 3 беклог і тест-план  :s3, 22.10.2026, 04.11.2026
+    Спринт 4 конфлікти і Excel   :s4, 05.11.2026, 18.11.2026
+    Спринт 5 захист              :s5, 19.11.2026, 02.12.2026
+    section Віхи
+    Концепція затверджена        :milestone, m0, 23.09.2026, 0d
+    MVP готовий                  :milestone, m4, 18.11.2026, 0d
+    Захист                       :milestone, m5, 02.12.2026, 0d
+</pre>
+<p>Календар складено за шістьма спринтами з <code>risk-change.md</code> (розділ 3) і <code>build.py</code>. Кожен спринт триває приблизно два тижні. Віхи взято з того самого розділу.</p>
+<h2>Факт за записами в репозиторії</h2>
+<p>Факт — це дати коммітів і файлів. Вони не є датами завершення спринтів: фактичних дат закриття в джерелах немає.</p>
+<table>
+<thead>
+<tr>
+<th>Спринт (план)</th>
+<th>Що є в git або в робочій копії</th>
+<th>Коментар</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (09.09–23.09)</td>
+<td>21.09: сайт-презентація і дорожня карта (<code>3f4879a</code>)</td>
+<td>документи бізнес-аналізу спринтів 0–1 з'явилися в наступному коміті (01.10)</td>
+</tr>
+<tr>
+<td>1 (23.09–07.10)</td>
+<td>01.10: документи бізнес-аналізу спринтів 0–1 (<code>5b281e4</code>)</td>
+<td></td>
+</tr>
+<tr>
+<td>2 (08.10–21.10)</td>
+<td>13.10: бекенд FastAPI, MVP 1–6 (<code>ca4ac82</code>); 13.10: оновлено дорожню карту (<code>4ab1782</code>)</td>
+<td>бекенд MVP 1–6 з'явився до початку спринтів 3–4, які за планом мали його містити</td>
+</tr>
+<tr>
+<td>3 (22.10–04.11)</td>
+<td>19.10: сервіс представлення розкладу і публічний API (<code>d63dfce</code>)</td>
+<td>коміт 19.10 за датою належить спринту 3, а за змістом — спринту 4</td>
+</tr>
+<tr>
+<td>4 (05.11–18.11)</td>
+<td>19.10: React-фронтенд (<code>86093de</code>), документація спринтів 4–5 (<code>aa0073e</code>), PR #1 (<code>9c4838a</code>)</td>
+<td>за датами git більшість спринту 4 вже зроблено до його початку</td>
+</tr>
+<tr>
+<td>5 (19.11–02.12)</td>
+<td>25–26.11: незакомічена робота (міграції 0004–0006, адмінка, безпека); 08.12: CI-файл і перевірки</td>
+<td>робота 25–26.11 не в історії git</td>
+</tr>
+</tbody>
+</table>
+<p>Розбіжність: коміти 19.10 мають зміст спринту 4 (конфлікти, Excel, публічний API), але за планом спринт 4 почався 05.11. Розбіжність не розв'язано. Це зафіксовано в <a href="s4-19.html">s4-19</a>.</p>
+<h2>Віхи</h2>
+<table>
+<thead>
+<tr>
+<th>Віха</th>
+<th>План</th>
+<th>Факт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Концепція затверджена</td>
+<td>23.09</td>
+<td>Review спринту 0 (<code>communication.md</code>, сесія 3)</td>
+</tr>
+<tr>
+<td>MVP готовий</td>
+<td>18.11</td>
+<td>функціонально — на 18.11 (ручні TC-01…TC-12 passed); автотести 535 і 85 перевірено 08.12</td>
+</tr>
+<tr>
+<td>Захист</td>
+<td>02.12</td>
+<td>дата не зафіксована в джерелах (<a href="s5-16.html">s5-16</a>)</td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-13.html" rel="prev" title="Таблиця естімацій у форматі user story map з урахуванням ризиків"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Таблиця естімацій у форматі user story map з урахуванням ризиків</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-14" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-15.html" rel="next" title="Додавання оцінок і термінів в Jira"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Додавання оцінок і термінів в Jira</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>

@@ -91,7 +91,8 @@ ROLES: dict[str, dict[str, object]] = {
     },
     FACULTY_ADMIN: {
         "name": "Адміністратор факультету",
-        "permissions": [*_SCHEDULE_FULL, *_REFERENCE_FULL, AUDIT_VIEW],
+        # Керує користувачами нижчих рівнів у межах свого факультету (app/core/scope.py).
+        "permissions": [*_SCHEDULE_FULL, *_REFERENCE_FULL, USERS_MANAGE, AUDIT_VIEW],
     },
     DEPARTMENT_ADMIN: {
         "name": "Адміністратор кафедри",
@@ -102,6 +103,7 @@ ROLES: dict[str, dict[str, object]] = {
             TEACHER_MANAGE,
             GROUP_MANAGE,
             SUBJECT_MANAGE,
+            USERS_MANAGE,  # лише викладачів своєї кафедри
         ],
     },
     DISPATCHER: {

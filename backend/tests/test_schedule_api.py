@@ -110,7 +110,7 @@ def test_export_returns_valid_xlsx(client: TestClient, auth_headers, reference):
 
     r = client.post(
         "/api/v1/export",
-        json={"semester_id": reference["semester"], "group_ids": [reference["group1"]]},
+        json={"semester_id": reference["semester"], "group_ids": [reference["group1"]], "layout": "group"},
         headers=auth_headers(perm.SUPER_ADMIN),
     )
     assert r.status_code == 200
@@ -126,3 +126,35 @@ def test_export_rejects_unknown_groups(client: TestClient, auth_headers, referen
         headers=auth_headers(perm.SUPER_ADMIN),
     )
     assert r.status_code == 422
+
+
+def test_missing_references_return_422_listing_ids(client: TestClient, auth_headers, reference):
+    """Нескінченні посилання мають давати 422 з переліком id, а не IntegrityError (500)."""
+    payload = _entry_payload(
+        reference,
+        lesson_type_id=999901,
+        teacher_ids=[999902],
+        room_ids=[999903],
+        group_ids=[reference["group1"], 999904],
+        subgroup_ids=[999905],
+        stream_ids=[999906],
+    )
+    r = client.post("/api/v1/schedule", json=payload, headers=auth_headers(perm.DISPATCHER))
+    assert r.status_code == 422, r.text
+    detail = r.json()["detail"]
+    for missing in ("999901", "999902", "999903", "999904", "999905", "999906"):
+        assert missing in detail
+
+
+def test_update_also_validates_references(client: TestClient, auth_headers, reference):
+    headers = auth_headers(perm.DISPATCHER)
+    entry_id = client.post("/api/v1/schedule", json=_entry_payload(reference), headers=headers).json()[
+        "entry"
+    ]["id"]
+    r = client.put(
+        f"/api/v1/schedule/{entry_id}",
+        json=_entry_payload(reference, room_ids=[999907]),
+        headers=headers,
+    )
+    assert r.status_code == 422
+    assert "999907" in r.json()["detail"]

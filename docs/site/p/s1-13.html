@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Objectives and Success Criteria (SMART) · Спринт 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-1.html#s1-13" data-back>← Спринт 1</a>
+  <span class="ip-pos">Пункт 13 з 20</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 1 · Документ</p>
+    <h1>Business Objectives and Success Criteria (SMART)</h1>
+    <p class="ip-task">Завдання лаби 2:Business Objectives and Success Criteria (SMART) -БА</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>БА</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Бізнес-цілі сформульовано за методом SMART: кожна ціль конкретна, вимірювана, досяжна, доречна і має строк. Числові порогові значення, яких немає в ТЗ, позначено <strong>(пропозиція)</strong> — їх треба підтвердити із замовником.</p>
+<h2>Бізнес-цілі</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Ціль</th>
+<th>S — конкретно</th>
+<th>M — вимірювано</th>
+<th>A — досяжно</th>
+<th>R — доречно</th>
+<th>T — строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BO-1</td>
+<td>Прибрати приховані конфлікти</td>
+<td>Система виявляє конфлікти групи, викладача, аудиторії, підгрупи з урахуванням парності</td>
+<td>5/5 комбінацій ODD / EVEN / BOTH з розділу 104 ТЗ дають очікуваний результат в автотестах</td>
+<td>Логіка детермінована, покривається юніт-тестами</td>
+<td>Головна проблема Excel-процесу</td>
+<td>04.11.2026 (Спринт 3)</td>
+</tr>
+<tr>
+<td>BO-2</td>
+<td>Коректний календар</td>
+<td>Тиждень рахується від початку семестру, II семестр — з тижня 1</td>
+<td>Сценарії розділу 103 ТЗ (01.09, 07.09, II семестр) проходять</td>
+<td>Проста обчислювана логіка</td>
+<td>Основа парності й конфліктів</td>
+<td>21.10.2026 (Спринт 2)</td>
+</tr>
+<tr>
+<td>BO-3</td>
+<td>Друкований Excel без втрат</td>
+<td>Експорт групи / груп у .xlsx за структурою розділів 50–63 ТЗ</td>
+<td>15/15 сценаріїв розділу 101 і всі пункти acceptance розділу 102 виконані</td>
+<td>Є чіткий опис і бібліотека openpyxl</td>
+<td>Замінює ручне оформлення</td>
+<td>04.11.2026 (Спринт 3)</td>
+</tr>
+<tr>
+<td>BO-4</td>
+<td>Швидкий перегляд</td>
+<td>Розклад групи / викладача / аудиторії віддається з Redis-кешу</td>
+<td>Відповідь з кешу ≤ 300 мс на p95 <strong>(пропозиція)</strong></td>
+<td>Стандартна схема кешування</td>
+<td>Щоденний масовий перегляд</td>
+<td>04.11.2026 (Спринт 3)</td>
+</tr>
+<tr>
+<td>BO-5</td>
+<td>Прозорість змін</td>
+<td>Кожен override і критична зміна пишуться в журнал дій (audit log)</td>
+<td>100% override мають причину й автора</td>
+<td>Проста таблиця <code>audit_logs</code></td>
+<td>Звітність, довіра</td>
+<td>04.11.2026 (Спринт 3)</td>
+</tr>
+<tr>
+<td>BO-6</td>
+<td>Успішний захист</td>
+<td>Працюючий MVP розгорнуто і показано</td>
+<td>Усі MVP-1…MVP-6 демонструються на живих даних</td>
+<td>Розбито на 6 спринтів (0–5)</td>
+<td>Вимога курсу</td>
+<td>02.12.2026 (Спринт 5)</td>
+</tr>
+</tbody>
+</table>
+<p>Строки приведено до дат статуту (цілі G-1…G-6, <a href="s2-09.html">Project Charter</a>). У першій версії документа (<code>docs/sprint-1/03_business_objectives_smart.md</code>) строки були записані номерами спринтів 5–15 з плану на 16 ітерацій, який не відповідає календарю курсу (Спринти 0–5).</p>
+<h2>Де це перевіряється в проєкті</h2>
+<p>Цілі — це критерії, а не звіт про їх досягнення. Для орієнтиру нижче вказано, де в коді лежить перевірка відповідної частини:</p>
+<table>
+<thead>
+<tr>
+<th>Ціль</th>
+<th>Файли</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BO-1 конфлікти</td>
+<td><code>backend/app/services/conflicts.py</code>, <code>backend/tests/test_conflicts_service.py</code></td>
+</tr>
+<tr>
+<td>BO-2 календар</td>
+<td><code>backend/app/services/calendar.py</code>, <code>backend/tests/test_calendar_service.py</code></td>
+</tr>
+<tr>
+<td>BO-3 Excel</td>
+<td><code>backend/app/services/excel_export.py</code>, <code>backend/tests/test_excel_service.py</code></td>
+</tr>
+<tr>
+<td>BO-4 кеш</td>
+<td><code>backend/app/services/cache.py</code>, <code>backend/tests/test_cache.py</code></td>
+</tr>
+<tr>
+<td>BO-5 журнал</td>
+<td><code>backend/app/services/audit.py</code>, модель <code>audit_logs</code></td>
+</tr>
+<tr>
+<td>BO-6 захист</td>
+<td>Спринт 5: демо на живих даних</td>
+</tr>
+</tbody>
+</table>
+<h2>Критерії успіху продукту</h2>
+<ul>
+<li>Реальний друкований розклад завантажується без втрати нестандартних випадків (розділ 113 ТЗ).</li>
+<li>Диспетчер створює заняття і бачить конфлікт до збереження; override можливий лише з правом <code>schedule.override_conflict</code>.</li>
+<li>Excel відкривається, друкується Landscape, шапка повторюється на сторінках.</li>
+<li>Права перевіряються на backend, критичні дії записуються в журнал.</li>
+</ul>
+<p>Стан конкретних критеріїв (виконано / ні) — у <a href="../report-5.html">звітах спринтів</a> і <a href="../backlog.html">беклозі</a>.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s1-12.html" rel="prev" title="Follow-up інтерв’ю"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Follow-up інтерв’ю</span></a>
+  <a class="ip-list" href="../sprint-1.html#s1-13" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s1-14.html" rel="next" title="Аналіз User Personas"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Аналіз User Personas</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

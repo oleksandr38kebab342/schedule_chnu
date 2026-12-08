@@ -1,7 +1,7 @@
 import enum
 from datetime import date
 
-from sqlalchemy import Date, Enum, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import Date, Enum, ForeignKey, Index, Integer, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base, TimestampMixin
@@ -35,7 +35,11 @@ class AcademicYear(Base, TimestampMixin):
 
 class Semester(Base, TimestampMixin):
     __tablename__ = "semesters"
-    __table_args__ = (UniqueConstraint("academic_year_id", "ordinal", name="uq_semester_ordinal"),)
+    __table_args__ = (
+        UniqueConstraint("academic_year_id", "ordinal", name="uq_semester_ordinal"),
+        # Пошук семестру за датою: start_date <= day <= end_date.
+        Index("ix_semesters_start_end_date", "start_date", "end_date"),
+    )
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     academic_year_id: Mapped[int] = mapped_column(

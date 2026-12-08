@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import decode_access_token
 from app.models import User
+from app.services.audit import AUDIT_USER_KEY
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -24,14 +25,20 @@ def get_current_user(
     if credentials is None:
         raise _CREDENTIALS_ERROR
 
-    user_id = decode_access_token(credentials.credentials)
-    if user_id is None:
+    decoded = decode_access_token(credentials.credentials)
+    if decoded is None:
         raise _CREDENTIALS_ERROR
+    user_id, token_version = decoded
 
     user = db.get(User, user_id)
     if user is None or not user.is_active:
         raise _CREDENTIALS_ERROR
+    # Токен, виданий до зміни пароля, ролей чи деактивації, більше не дійсний.
+    if token_version != user.token_version:
+        raise _CREDENTIALS_ERROR
 
+    # Автор для автоматичного аудиту змін довідників і користувачів (services/audit.py).
+    db.info[AUDIT_USER_KEY] = user.id
     return user
 
 

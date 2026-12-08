@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Комунікації: матриця комунікацій, робочі домовленості, статус-звіт спринту · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-12" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 12 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Шаблон / таблиця</p>
+    <h1>Комунікації: матриця комунікацій, робочі домовленості, статус-звіт спринту</h1>
+    <p class="ip-task">Завдання Лаби 7 - Комунікації: матриця комунікацій, робочі домовленості, статус-звіт спринту</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Матриця комунікацій</h2>
+<p><a class="tpl-download" href="../templates/communication-matrix.csv">Завантажити шаблон (CSV)</a></p>
+<table>
+<thead>
+<tr>
+<th>Учасник або стейкголдер</th>
+<th>Що доносимо</th>
+<th>Канал</th>
+<th>Частота</th>
+<th>Відповідальний</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Замовник (університет: навчальний відділ / деканат)</td>
+<td>прогрес, демо, відкриті питання</td>
+<td>письмовий звіт або сесія</td>
+<td>раз на спринт</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>Ментор (Зацерковний І. Ю.)</td>
+<td>артефакти, ризики, план</td>
+<td>рев'ю</td>
+<td>щотижня</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>Диспетчери</td>
+<td>демо, фідбек</td>
+<td>demo review</td>
+<td>раз на спринт</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>Викладачі та студенти</td>
+<td>зміни в перегляді</td>
+<td>публічна сторінка</td>
+<td>за релізом</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>IT-підрозділ</td>
+<td>розгортання, безпека</td>
+<td>README, deployment</td>
+<td>за потреби</td>
+<td>PM</td>
+</tr>
+<tr>
+<td>Команда (внутрішня)</td>
+<td>статус, рішення, блокери</td>
+<td>async-нотатки в документації, Daily</td>
+<td>щодня (робочі дні)</td>
+<td>PM</td>
+</tr>
+</tbody>
+</table>
+<p>Джерело: <a href="../communication.html#workspace">комунікації, розд. 6</a> і <a href="../team.html">команда, розд. 4</a>. Частота «щодня» для Daily — план. Фактичних записів Daily немає; див. <a href="s5-09.html">s5-09</a>.</p>
+<h2>Робочі домовленості</h2>
+<p>Із <a href="../team.html">команди, розд. 3</a>:</p>
+<ol>
+<li>Одне джерело правди для вимог: ТЗ і сторінки вимог. Суперечності фіксуються в журналі рішень.</li>
+<li>Кожна зміна має артефакт: код, тест, документ або запис у журналі змін.</li>
+<li>Definition of Done перевіряється до закриття задачі (код, тести, документація, відсутність блокерів).</li>
+<li>Комунікація async-first: рішення записуються в документ, а не в чат. Синхронні сесії лише для складних рішень.</li>
+<li>Відповіді замовника, яких немає в записах, позначаються як припущення.</li>
+</ol>
+<p>Ці домовленості виконуються в документах. Окремого підписаного протоколу з ними немає. Відхилення за записами 25–26.11: зміни не закомічено, а журнал змін записано з запізненням (див. <a href="s5-11.html">s5-11</a>).</p>
+<h2>Статус-звіт спринту 5 на 08.12.2026</h2>
+<p>Звіт складено за записами репозиторію на 08.12. Попередній статус — на 18.11.</p>
+<ul>
+<li><strong>Мета спринту:</strong> регресія, демо, документація, передача до захисту.</li>
+<li><strong>Виконано:</strong> 1 із 6 задач (S5-2 Docker, демо-дані, healthchecks — станом на 18.11).</li>
+<li><strong>У роботі:</strong> S5-1 регресія (автотести 535 і 85 пройшли 08.12; ручні TC-01…TC-12 після 25–26.11 не перепрогнано); S5-3 документація (сайт перебудовано 08.12; README і <code>quality.md</code> оновлено до 535 і 85; не закомічено); S5-4 демо і презентація (сценарій — <a href="s5-16.html">s5-16</a>, архів — <a href="s5-14.html">s5-14</a>); S5-5 ретроспектива (дошка — <a href="s5-11.html">s5-11</a>); S5-6 передача і захист (дата захисту 02.12 за планом; факт не зафіксовано).</li>
+<li><strong>Інкремент:</strong> зміни 25–26.11 і 08.12 (автоаудит, вкладка «Зміни на дату») є в робочій копії, в історії git їх немає (<a href="s5-13.html">s5-13</a>).</li>
+<li><strong>Ризики:</strong> найвищі бали — R-02 (16), R-04 (16), R-03 (15); R-11 (незакомічена робота) — 12; див. <a href="s5-10.html">s5-10</a>.</li>
+<li><strong>Наступні кроки:</strong> закомітити зміни 25–26.11 і 08.12; прогнати ручні сценарії TC-01…TC-14; узгодити тривалість демо; завантажити архів презентації на Moodle.</li>
+</ul>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-11.html" rel="prev" title="Sprint Review і ретроспектива: протокол Review, дошка ретро, 2–3 дії, реєстр засвоєних…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Sprint Review і ретроспектива: протокол Review, дошка ретро, 2–3 дії, реєстр засвоєних…</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-12" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-13.html" rel="next" title="Development part: deliver increment (result) of current or last development sprint"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Development part: deliver increment (result) of current or last development sprint</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

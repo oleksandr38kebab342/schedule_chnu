@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Definition of Done у вигляді списку в Google Таблицях для всіх елементів беклогу один… · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-14" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 14 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Шаблон / таблиця</p>
+    <h1>Definition of Done у вигляді списку в Google Таблицях для всіх елементів беклогу один…</h1>
+    <p class="ip-task">Завдання лаби 4: Definition of Done у вигляді списку в Google Таблицях для всіх елементів беклогу один список  -   PM, Scrum Master, тімлід.</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM, Scrum Master, тімлід.</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Definition of Done</h2>
+<p>Один список для всіх елементів беклогу. Джерело — <code>backlog.md</code>, розділ 4. Кожен пункт має доказ у репозиторії або в документах.</p>
+<table>
+<thead>
+<tr>
+<th>№</th>
+<th>Критерій</th>
+<th>Як перевірено / доказ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Код у репозиторії, проходить build і lint</td>
+<td>коміти <code>ca4ac82</code>, <code>d63dfce</code>, <code>86093de</code>; <code>tsc</code> і <code>oxlint</code> чисті (<code>README.md</code>, 08.12.2026)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Автотести зелені (backend і frontend)</td>
+<td>backend — 535 пройдено; frontend — 85 пройдено (<code>README.md</code>, 08.12.2026)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Критерії приймання виконані</td>
+<td>RTM (<code>s3-28</code>) і тест-кейси (<code>s3-29</code>)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Документація і README оновлені</td>
+<td><code>README.md</code>, <code>backend/README.md</code>, <code>frontend/README.md</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Немає відомих критичних дефектів</td>
+<td>BUG-01…BUG-06 закриті (<code>quality.md</code>, розділ 6); відомі обмеження — <code>quality.md</code>, розділ 9</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Перевірено на демо-даних і на мобільному</td>
+<td>UI/UX-аудит 18.11.2026 (<code>design.md</code>, розділ 10); TC-12 (390×844)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Зміна не ламає існуючі сценарії</td>
+<td>автотести; фінальна регресія ще не завершена (<code>build.py</code>, Спринт 5)</td>
+</tr>
+</tbody>
+</table>
+<p>Заготовка для списку — <a href="../templates/definition-of-done.csv">порожній шаблон</a> з колонками «критерій» і «як перевірити».</p>
+<p><a class="tpl-download" href="../templates/definition-of-done.csv">Завантажити шаблон (CSV)</a></p>
+<h2>Примітки</h2>
+<ul>
+<li>Пункт 2: цифри відповідають стану на 08.12.2026. У <code>quality.md</code> (18.11.2026) було 109 backend і 24 frontend тести.</li>
+<li>Пункт 7: регресія пройдена автоматичними тестами. Повний ручний прогін перед демо виконано частково (див. <code>testing.html</code>).</li>
+<li>Пункт 6: повний WCAG-аудит і E2E-тести не проводилися (<code>design.md</code>, розділ 10).</li>
+</ul>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-13.html" rel="prev" title="Створити таблицю на основі шаблону - Template_story_map_estimation після проведення …"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Створити таблицю на основі шаблону - Template_story_map_estimation після проведення …</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-14" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-15.html" rel="next" title="Таблиця для естімації (Template_3_points_estimate_var2)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Таблиця для естімації (Template_3_points_estimate_var2)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

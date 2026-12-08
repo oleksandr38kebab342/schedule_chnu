@@ -1,17 +1,21 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, Navigate, useNavigate } from 'react-router-dom'
 
 import { useAuth } from '../auth/AuthContext'
 import { ErrorAlert } from '../components/Feedback'
+import { Icon } from '../components/Icon'
 import { Layout } from '../components/Layout'
 
 export function LoginPage() {
-  const { login } = useAuth()
+  const { login, user } = useAuth()
   const navigate = useNavigate()
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [reveal, setReveal] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [busy, setBusy] = useState(false)
+
+  if (user) return <Navigate to="/dispatcher" replace />
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault()
@@ -29,49 +33,77 @@ export function LoginPage() {
 
   return (
     <Layout>
-      <div className="card" style={{ maxWidth: '420px', margin: '40px auto' }}>
-        <h1 style={{ fontSize: '18px', marginBottom: '6px' }}>Вхід до кабінету</h1>
-        <p className="hint" style={{ marginBottom: '16px' }}>
-          Розклад можна дивитися без входу. Вхід потрібен диспетчерам і адміністраторам.
-        </p>
+      <div className="shell auth">
+        <section className="auth__card">
+          <span className="auth__badge">
+            <Icon name="shield" size={15} />
+            Лише для адміністраторів
+          </span>
+          <h1 className="auth__title">Вхід до системи</h1>
+          <p className="auth__lead">
+            Керування розкладом, експорт у Excel і журнал аудиту. Публічний розклад доступний
+            без входу.
+          </p>
 
-        <form className="form" onSubmit={submit}>
-          <div className="form__row">
-            <label className="label" htmlFor="email">
-              Email
+          <form className="form" onSubmit={submit}>
+            <label className="field" htmlFor="email">
+              <span className="field__label">Email</span>
+              <span className="input-wrap">
+                <Icon name="mail" size={18} />
+                <input
+                  id="email"
+                  className="input input--icon"
+                  type="email"
+                  autoComplete="username"
+                  inputMode="email"
+                  placeholder="name@chnu.edu.ua"
+                  required
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
+              </span>
             </label>
-            <input
-              id="email"
-              className="input"
-              type="email"
-              autoComplete="username"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-            />
-          </div>
 
-          <div className="form__row">
-            <label className="label" htmlFor="password">
-              Пароль
+            <label className="field" htmlFor="password">
+              <span className="field__label">Пароль</span>
+              <span className="input-wrap">
+                <Icon name="lock" size={18} />
+                <input
+                  id="password"
+                  className="input input--icon input--with-action"
+                  type={reveal ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  placeholder="Ваш пароль"
+                  required
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                />
+                <button
+                  type="button"
+                  className="input-wrap__action"
+                  aria-label={reveal ? 'Сховати пароль' : 'Показати пароль'}
+                  onClick={() => setReveal((current) => !current)}
+                >
+                  <Icon name={reveal ? 'eye-off' : 'eye'} size={18} />
+                </button>
+              </span>
             </label>
-            <input
-              id="password"
-              className="input"
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-            />
+
+            {error ? <ErrorAlert message={error} /> : null}
+
+            <button type="submit" className="btn btn--primary btn--block btn--lg" disabled={busy}>
+              {busy ? 'Вхід…' : 'Увійти'}
+              {!busy ? <Icon name="arrow-right" size={18} /> : null}
+            </button>
+          </form>
+
+          <div className="auth__foot">
+            <Link className="auth__back" to="/">
+              <Icon name="chevron-left" size={16} />
+              Переглянути розклад без входу
+            </Link>
           </div>
-
-          {error ? <ErrorAlert message={error} /> : null}
-
-          <button type="submit" className="btn btn--primary" disabled={busy}>
-            {busy ? 'Вхід…' : 'Увійти'}
-          </button>
-        </form>
+        </section>
       </div>
     </Layout>
   )

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Комунікації та робочі сесії · Документація проєкту</title>
+<meta name="description" content="Комунікації та робочі сесії — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group" open><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html" class="is-active">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Комунікації та робочі сесії</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 1 · Discovery</p>
+<h1>Комунікації та робочі сесії</h1>
+<p class="page-head__lead">Канали, робочі сесії, інтерв'ю, журнал рішень.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Статус:</strong> за артефактами репозиторію · 18.11.2026</p>
+<h2>1. Формат і учасники</h2>
+<p>Комунікація проєкту відбувається у форматі робочих сесій, асинхронних рев'ю та
+письмових рішень. Результат кожної взаємодії — конкретний артефакт або зміна в
+репозиторії.</p>
+<ul>
+<li>формат: робоча сесія / асинхронне рев'ю / письмове рішення;</li>
+<li>учасники: <strong>Team 5</strong> — Загул Іван (Team Lead/Backend), Катриніна Наталія
+  (UI/UX), Кісель Наталія (BA), Новицький Олександр (Full-Stack/RPA), ментор
+  Зацерковний Іван.</li>
+</ul>
+<p><a id="workspace"></a></p>
+<h2>2. Канали та інструменти</h2>
+<table>
+<thead>
+<tr>
+<th>Канал</th>
+<th>Призначення</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Google Doc курсу</td>
+<td>критерії оцінювання спринтів 0–5</td>
+<td>зовнішнє джерело, лише читання</td>
+</tr>
+<tr>
+<td>Moodle курсу</td>
+<td>лекції, шаблони, дедлайни</td>
+<td>зовнішнє джерело, лише перегляд</td>
+</tr>
+<tr>
+<td>Репозиторій</td>
+<td>код, тести, документація, історія змін</td>
+<td>основне джерело правди</td>
+</tr>
+<tr>
+<td>Trello / органайзер</td>
+<td>структура робочого простору, статуси задач</td>
+<td>описано документально; фактична дошка не є частиною репозиторію</td>
+</tr>
+<tr>
+<td>Jira / Confluence</td>
+<td>Scrum-дошка та база знань</td>
+<td><strong>не ведуться</strong>; мапінг у <a href="jira.html">Jira та Scrum</a></td>
+</tr>
+<tr>
+<td>Async-рев'ю</td>
+<td>статус, ризики, рішення</td>
+<td>письмові нотатки в документації</td>
+</tr>
+</tbody>
+</table>
+<p><a id="sessions"></a></p>
+<h2>3. Робочі сесії</h2>
+<p>Формат сесій: робоча сесія або асинхронне рев'ю, учасники — Team 5, ролі вказані
+в таблиці.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Дата</th>
+<th>Формат</th>
+<th>Ролі</th>
+<th>Мета</th>
+<th>Рішення / результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>09.09.2026</td>
+<td>Kickoff-сесія</td>
+<td>PM, БА, UI/UX, техлід</td>
+<td>узгодити межі MVP, ролі, інструменти</td>
+<td>6 спринтів, MVP-фокус, репозиторій + docs</td>
+</tr>
+<tr>
+<td>2</td>
+<td>16.09.2026</td>
+<td>Воркшоп вимог</td>
+<td>PM, БА, UI/UX</td>
+<td>проблеми, стейкголдери, перші сценарії</td>
+<td>stakeholder list, концепція, чек-лист інтерв'ю</td>
+</tr>
+<tr>
+<td>3</td>
+<td>23.09.2026</td>
+<td>Review спринту 0</td>
+<td>всі ролі</td>
+<td>перевірити концепцію та стейкголдерів</td>
+<td>затверджено концепцію, перехід до вимог</td>
+</tr>
+<tr>
+<td>4</td>
+<td>30.09.2026</td>
+<td>Story map / design workshop</td>
+<td>БА, UI/UX, PM</td>
+<td>побудувати backbone та варфрейми</td>
+<td>story map, 3 персони, чернетки екранів</td>
+</tr>
+<tr>
+<td>5</td>
+<td>07.10.2026</td>
+<td>Планування спринту 2</td>
+<td>PM, БА, техлід, QA</td>
+<td>статут, вимоги, діаграми, дизайн</td>
+<td>Project Charter, Requirements, modeling</td>
+</tr>
+<tr>
+<td>6</td>
+<td>14.10.2026</td>
+<td>Архітектурне рев'ю</td>
+<td>техлід, backend, frontend</td>
+<td>узгодити компоненти, ERD, API</td>
+<td>модульний моноліт, схема БД, контракти</td>
+</tr>
+<tr>
+<td>7</td>
+<td>21.10.2026</td>
+<td>Планування спринту 3</td>
+<td>PM, БА, QA</td>
+<td>беклог, DoR/DoD, оцінювання</td>
+<td>backlog, DoR, план естимації</td>
+</tr>
+<tr>
+<td>8</td>
+<td>28.10.2026</td>
+<td>Грумінг + planning poker</td>
+<td>вся команда</td>
+<td>уточнити історії та оцінки</td>
+<td>оцінки O/P/N, sprint backlog</td>
+</tr>
+<tr>
+<td>9</td>
+<td>04.11.2026</td>
+<td>Review спринту 3</td>
+<td>всі ролі</td>
+<td>перевірити інкремент і тест-план</td>
+<td>test plan v1, RTM v1, старт розробки</td>
+</tr>
+<tr>
+<td>10</td>
+<td>11.11.2026</td>
+<td>Ризики / тестування</td>
+<td>PM, QA, техлід</td>
+<td>оновити ризики, баги, календар</td>
+<td>risk register, change log, RACI</td>
+</tr>
+<tr>
+<td>11</td>
+<td>18.11.2026</td>
+<td>Підготовка Sprint 5</td>
+<td>всі ролі</td>
+<td>регресія, демо, документація</td>
+<td>demo script, фінальний чек-лист</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Інтерв'ю з замовником: agenda та follow-up</h2>
+<p>Повний сценарій — у <a href="interviews.html">Agenda та Follow-up</a>. Інтерв'ю
+зафіксовано як проведене; у follow-up нижче наведено уточнення за ТЗ і робочі
+припущення, які треба підтвердити з замовником.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Питання</th>
+<th>Рішення / припущення</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Обсяг даних на старті</td>
+<td>демо: 4 кафедри, 10 викладачів, 9 груп, 4 типи занять</td>
+<td>припущення</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Зразок реального розкладу</td>
+<td>взято структуру ТЗ і синтетичні дані; реальний файл не додано</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Час і кількість пар</td>
+<td>6 пар, стандартні інтервали; нестандартні часи підтримуються</td>
+<td>уточнено за ТЗ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Початок семестру</td>
+<td>дати задаються вручну; тижні рахуються від старту</td>
+<td>уточнено за ТЗ</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Формати аудиторій</td>
+<td><code>А.203А</code>, <code>А203А</code>, <code>А-203А</code> нормалізуються</td>
+<td>уточнено за ТЗ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Хто може override</td>
+<td>лише з правом <code>schedule.override_conflict</code> + причина</td>
+<td>уточнено за ТЗ</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Потрібні ролі</td>
+<td>7 ролей з ТЗ; студентські акаунти не керуються в адмінці</td>
+<td>реалізовано</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Excel-експорт</td>
+<td>одна або кілька груп, Landscape, дворядкова сітка</td>
+<td>реалізовано</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Сповіщення в MVP</td>
+<td>Telegram/push — поза MVP</td>
+<td>уточнено за ТЗ</td>
+</tr>
+<tr>
+<td>10</td>
+<td>SSO/LDAP, хостинг</td>
+<td>поза MVP; Docker Compose</td>
+<td>уточнено за ТЗ</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Критерії приймання</td>
+<td>тести, DoD, ручний прогін</td>
+<td>уточнено за ТЗ</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Журнал рішень</h2>
+<table>
+<thead>
+<tr>
+<th>Дата</th>
+<th>Рішення</th>
+<th>Обґрунтування</th>
+<th>Де відображено</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09.09</td>
+<td>MVP — розклад, конфлікти, календар, Excel</td>
+<td>найбільша цінність і ризик</td>
+<td>концепція, статут</td>
+</tr>
+<tr>
+<td>23.09</td>
+<td>Публічний розклад без входу</td>
+<td>сценарій «5 секунд на телефоні»</td>
+<td>public API</td>
+</tr>
+<tr>
+<td>30.09</td>
+<td>Конфлікт не завжди помилка</td>
+<td>потрібен override з причиною та аудитом</td>
+<td>конфлікти, аудит</td>
+</tr>
+<tr>
+<td>14.10</td>
+<td>Модульний моноліт</td>
+<td>швидкість MVP, простіше розгортання</td>
+<td>архітектура</td>
+</tr>
+<tr>
+<td>21.10</td>
+<td>DoR/DoD як чек-листи</td>
+<td>зменшити незавершені історії</td>
+<td>backlog</td>
+</tr>
+<tr>
+<td>11.11</td>
+<td>Курс групи — з назви</td>
+<td>124 → 1 курс, 224 → 2 курс</td>
+<td>групи</td>
+</tr>
+<tr>
+<td>11.11</td>
+<td>Дати семестру — день/місяць/рік</td>
+<td>прибрати незручний нативний календар</td>
+<td>семестр</td>
+</tr>
+</tbody>
+</table>
+<h2>6. План залучення стейкголдерів</h2>
+<table>
+<thead>
+<tr>
+<th>Стейкголдер</th>
+<th>Що доносимо</th>
+<th>Канал</th>
+<th>Частота</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Замовник</td>
+<td>прогрес, демо, відкриті питання</td>
+<td>письмовий звіт / сесія</td>
+<td>раз на спринт</td>
+</tr>
+<tr>
+<td>Ментор</td>
+<td>артефакти, ризики, план</td>
+<td>рев'ю</td>
+<td>щотижня</td>
+</tr>
+<tr>
+<td>Диспетчери</td>
+<td>демо, фідбек</td>
+<td>demo review</td>
+<td>раз на спринт</td>
+</tr>
+<tr>
+<td>Викладачі / студенти</td>
+<td>зміни в перегляді</td>
+<td>публічна сторінка</td>
+<td>за релізом</td>
+</tr>
+<tr>
+<td>IT-підрозділ</td>
+<td>розгортання, безпека</td>
+<td>README / deployment</td>
+<td>за потреби</td>
+</tr>
+</tbody>
+</table>
+<p>Деталі — у <a href="jira.html">Jira та Scrum</a> і <a href="team.html">Команда та ролі</a>.</p>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

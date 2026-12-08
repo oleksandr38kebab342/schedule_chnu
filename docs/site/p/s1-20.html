@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розробка: набори даних, стек технологій, архітектура, проєктування БД · Спринт 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-1.html#s1-20" data-back>← Спринт 1</a>
+  <span class="ip-pos">Пункт 20 з 20</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 1 · Розробка</p>
+    <h1>Розробка: набори даних, стек технологій, архітектура, проєктування БД</h1>
+    <p class="ip-task">Частина роботи з розробки ПЗ: набори даних, перелік стеку технологій, міркування з дизайну архітектури, проєктування баз даних тощо (залежить від продукту) — тімлід, команда розробки.</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>тімлід, команда розробки</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Технічну базу сформовано у спринті 1 (документ <a href="../../sprint-1/07_tehnichna_baza.md">07_tehnichna_baza.md</a>, коміт від 01.10.2026) і реалізовано в коді до 19.10.2026 (бекенд — від 13.10). Нижче — що задумано, що є в репозиторії і де відхилення.</p>
+<h2>Набори даних</h2>
+<table>
+<thead>
+<tr>
+<th>Група</th>
+<th>Що входить</th>
+<th>Таблиці в БД</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Довідкові</td>
+<td>факультети, кафедри, викладачі, групи / підгрупи / потоки, дисципліни, типи занять, корпуси, аудиторії (+ варіанти написання), час пар</td>
+<td><code>faculties</code>, <code>departments</code>, <code>teachers</code>, <code>groups</code>, <code>subgroups</code>, <code>streams</code>, <code>subjects</code>, <code>lesson_types</code>, <code>buildings</code>, <code>rooms</code>, <code>room_aliases</code>, <code>times</code></td>
+</tr>
+<tr>
+<td>Календарні</td>
+<td>академічні роки, семестри, навчальні тижні, календарні винятки</td>
+<td><code>academic_years</code>, <code>semesters</code>, <code>academic_weeks</code>, <code>calendar_exceptions</code></td>
+</tr>
+<tr>
+<td>Розклад</td>
+<td>заняття і зв'язки з групами, підгрупами, потоками, викладачами, аудиторіями; винятки, конфлікти, override</td>
+<td><code>schedule_entries</code> та <code>schedule_*</code>, <code>schedule_exceptions</code>, <code>schedule_conflicts</code>, <code>schedule_conflict_overrides</code></td>
+</tr>
+<tr>
+<td>Службові</td>
+<td>користувачі, ролі, права, журнал дій, системні налаштування</td>
+<td><code>users</code>, <code>roles</code>, <code>permissions</code>, <code>user_roles</code>, <code>role_permissions</code>, <code>audit_logs</code>, <code>system_settings</code></td>
+</tr>
+</tbody>
+</table>
+<p>Усього 35 таблиць: 34 описані в моделях <code>backend/app/models/</code> і таблиця зв'язку <code>role_permissions</code>. Тестові дані: демо-набір (<code>backend/scripts/seed_demo.py</code>) і синтетичні дані для крайніх випадків. Реального зразка розкладу від замовника в репозиторії немає.</p>
+<h2>Стек</h2>
+<table>
+<thead>
+<tr>
+<th>Шар</th>
+<th>Задумано (спринт 1)</th>
+<th>Реалізовано</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td>Python, FastAPI, SQLAlchemy</td>
+<td>FastAPI 0.142, SQLAlchemy 2.1, Alembic 1.20</td>
+<td><code>backend/requirements.txt</code></td>
+</tr>
+<tr>
+<td>БД</td>
+<td>PostgreSQL</td>
+<td>PostgreSQL 17 (<code>postgres:17-alpine</code>)</td>
+<td><code>docker-compose.yml</code></td>
+</tr>
+<tr>
+<td>Кеш</td>
+<td>Redis (Celery або RQ для фонових задач)</td>
+<td>Redis 7 з <code>maxmemory 128mb</code>, <code>allkeys-lru</code>; клієнт <code>redis</code> 8.1. Celery / RQ <strong>не використано</strong></td>
+<td><code>docker-compose.yml</code>, <code>requirements.txt</code></td>
+</tr>
+<tr>
+<td>Excel</td>
+<td>openpyxl + BytesIO</td>
+<td>openpyxl 3.1.5</td>
+<td><code>backend/app/services/excel_export.py</code></td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>React + TypeScript</td>
+<td>React 19, TypeScript, Vite</td>
+<td><code>frontend/README.md</code></td>
+</tr>
+<tr>
+<td>Безпека</td>
+<td>—</td>
+<td>bcrypt 5.0 для паролів, токени з <code>token_version</code></td>
+<td><code>requirements.txt</code>, <code>core/security.py</code></td>
+</tr>
+<tr>
+<td>Інфраструктура</td>
+<td>Docker, Nginx</td>
+<td>Docker Compose: <code>db</code>, <code>cache</code>, <code>api</code>, <code>web</code> (nginx + SPA)</td>
+<td><code>docker-compose.yml</code>, <code>frontend/nginx.conf</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Архітектура</h2>
+<p>Модульний моноліт: один бекенд з окремими модулями, без мікросервісів.</p>
+<pre class="mermaid">flowchart TD
+  B[Browser: Desktop / Mobile] --&gt; F[Frontend React/TS]
+  F --&gt; API[Backend API FastAPI]
+  API --&gt; S[Schedule Module]
+  API --&gt; C[Conflict Service]
+  API --&gt; A[Auth / RBAC]
+  S --&gt; DB[(PostgreSQL)]
+  C --&gt; DB
+  A --&gt; DB
+  API --&gt; R[(Redis)]
+  W[Background Workers] --&gt; DB
+  W --&gt; R
+  W --&gt; X[Excel / Import / Cache warm-up]
+</pre>
+<p>Схему з спринту 1 показано повністю, але фонових воркерів у реалізації немає (див. відхилення нижче).</p>
+<p>Модулі в коді:</p>
+<ul>
+<li><strong>Schedule / представлення:</strong> <code>backend/app/services/schedule_view.py</code>, маршрути в <code>app/api/routes/schedule.py</code>, <code>public.py</code>.</li>
+<li><strong>Конфлікти:</strong> <code>backend/app/services/conflicts.py</code>; збереження блокується без права <code>schedule.override_conflict</code> і причини.</li>
+<li><strong>Календар:</strong> <code>backend/app/services/calendar.py</code>: тижні від початку семестру, парність ODD / EVEN / BOTH.</li>
+<li><strong>Excel:</strong> <code>backend/app/services/excel_export.py</code>, без залежності від HTTP.</li>
+<li><strong>Кеш:</strong> <code>backend/app/services/cache.py</code>.</li>
+<li><strong>Журнал дій:</strong> <code>backend/app/services/audit.py</code>.</li>
+<li><strong>Права і області:</strong> <code>backend/app/core/permissions.py</code>, <code>scope.py</code>, <code>security.py</code>.</li>
+</ul>
+<p>Міркування з дизайну, які вже працюють у коді:</p>
+<ul>
+<li>права перевіряються на backend, фронтенд їх не довіряє;</li>
+<li>конфлікти рахуються за семестром, парністю тижня, днем, часом і ресурсом;</li>
+<li>кеш не обов'язковий для роботи: якщо Redis недоступний, запити йдуть у БД.</li>
+</ul>
+<h2>Проєктування БД</h2>
+<p>Спрощена схема зв'язків з документа спринту 1:</p>
+<pre class="mermaid">erDiagram
+  FACULTIES ||--o{ DEPARTMENTS : has
+  DEPARTMENTS ||--o{ TEACHER_DEPARTMENTS : links
+  TEACHERS ||--o{ TEACHER_DEPARTMENTS : links
+  DEPARTMENTS ||--o{ GROUPS : owns
+  GROUPS ||--o{ SUBGROUPS : splits
+  STREAMS ||--o{ STREAM_GROUPS : includes
+  GROUPS ||--o{ STREAM_GROUPS : in
+  SEMESTERS ||--o{ ACADEMIC_WEEKS : generates
+  SEMESTERS ||--o{ SCHEDULE_ENTRIES : contains
+  SUBJECTS ||--o{ SCHEDULE_ENTRIES : taught_in
+  TIMES ||--o{ SCHEDULE_ENTRIES : at
+  SCHEDULE_ENTRIES ||--o{ SCHEDULE_GROUPS : has
+  SCHEDULE_ENTRIES ||--o{ SCHEDULE_TEACHERS : has
+  SCHEDULE_ENTRIES ||--o{ SCHEDULE_ROOMS : has
+  SCHEDULE_ENTRIES ||--o{ SCHEDULE_CONFLICTS : detects
+  SCHEDULE_CONFLICTS ||--o{ SCHEDULE_CONFLICT_OVERRIDES : confirmed_by
+  USERS ||--o{ USER_ROLES : has
+  ROLES ||--o{ USER_ROLES : has
+  ROLES ||--o{ ROLE_PERMISSIONS : grants
+  PERMISSIONS ||--o{ ROLE_PERMISSIONS : in
+  USERS ||--o{ AUDIT_LOGS : writes
+</pre>
+<p>Індекси: спочатку <code>(semester_id, day_of_week, time_id)</code> і варіанти з <code>teacher_id</code>, <code>group_id</code>, <code>room_id</code>, як у документі. Їх додано міграцією <code>0004_performance_indexes</code>. Усього в репозиторії шість міграцій Alembic (<code>backend/alembic/versions/</code>), останні — <code>0005</code> (token_version для відкликання сесій) і <code>0006</code> (часткове унікальне обмеження: одна зміна основного заняття на дату).</p>
+<h2>Що реалізовано і відхилення від плану</h2>
+<table>
+<thead>
+<tr>
+<th>Пункт плану</th>
+<th>Що в коді</th>
+<th>Коментар</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Redis: ключі <code>schedule:{тип}:{id}:{дата}</code>, де тип — group, teacher, room або department</td>
+<td>Адмінський кеш: <code>schedule:{scope}:{id}</code>. Публічний: <code>public:v{version}:{path}?{query}</code>, версія в <code>schedule:version</code></td>
+<td>Інвалідація не по ключах, а збільшенням версії: після будь-якої зміни старі публічні ключі стають недосяжними. Простіше, ніж знати, які розклади зачеплено</td>
+</tr>
+<tr>
+<td>Фонові задачі (Celery або RQ), прогрів кешу, великий Excel у фоні</td>
+<td>Немає. Excel і кеш рахуються синхронно в запиті</td>
+<td>Відхилення від плану. Для MVP Excel формується синхронно; якщо експорт великих наборів стане повільним, його треба винести у фонову задачу</td>
+</tr>
+<tr>
+<td>Модульний моноліт</td>
+<td>Так</td>
+<td>Без змін</td>
+</tr>
+<tr>
+<td>35 таблиць</td>
+<td>35 таблиць у metadata</td>
+<td>Без змін</td>
+</tr>
+<tr>
+<td>Docker Compose, Nginx</td>
+<td><code>db</code>, <code>cache</code>, <code>api</code>, <code>web</code>; у <code>web</code> nginx з лімітами запитів і CSP</td>
+<td>Ліміти: вхід 5 запитів на хвилину з IP, решта API 20 запитів на секунду</td>
+</tr>
+</tbody>
+</table>
+<h2>Дати в git</h2>
+<ul>
+<li>01.10.2026 — документи спринтів 0–1, зокрема технічна база (<code>5b281e4</code>).</li>
+<li>13.10.2026 — бекенд FastAPI, MVP 1–6 (<code>ca4ac82</code>).</li>
+<li>19.10.2026 — сервіс представлення розкладу, публічний API, React-фронтенд, документація спринтів 4–5 (PR #1).</li>
+</ul>
+<p>Тестовий набір: <code>backend/tests/</code> (ядро: конфлікти, календар, Excel, кеш, права, міграції) і тести фронтенду. Поточні результати прогонів — у <a href="../report-5.html">звітах спринтів</a>.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s1-19.html" rel="prev" title="Лаба 1"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Лаба 1</span></a>
+  <a class="ip-list" href="../sprint-1.html#s1-20" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-01.html" rel="next" title="Бізнес-правила як окремий вид нефункціональних вимог"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Бізнес-правила як окремий вид нефункціональних вимог</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>

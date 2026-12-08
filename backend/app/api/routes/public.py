@@ -5,9 +5,15 @@
 захищених роутерах із перевіркою прав на backend.
 """
 
+import functools
+import json
+from collections.abc import Callable
 from datetime import date
+from typing import Any
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response, status
+from fastapi.responses import JSONResponse
+from pydantic import TypeAdapter
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -38,6 +44,7 @@ from app.schemas.view import (
     TeacherOption,
     WeekView,
 )
+from app.services import cache
 from app.services import calendar as calendar_service
 from app.services import schedule_view
 from app.services.schedule_view import Target, TargetKind
@@ -57,16 +64,74 @@ def public_access() -> None:
 public = Depends(public_access)
 
 
+def _today() -> date:
+    """Сьогодні для запитів без параметра date (окремою функцією — щоб тести могли підмінити)."""
+    return date.today()
+
+
+class _RawJSONResponse(JSONResponse):
+    """JSONResponse, що віддає вже серіалізований рядок (з кешу без повторного dumps)."""
+
+    def render(self, content: Any) -> bytes:
+        if isinstance(content, str):
+            return content.encode("utf-8")
+        return super().render(content)
+
+
+@functools.lru_cache(maxsize=None)
+def _adapter(response_model: Any) -> TypeAdapter:
+    return TypeAdapter(response_model)
+
+
+def _render_json(response_model: Any, value: Any) -> str:
+    """Серіалізує результат так само, як FastAPI серіалізує response_model."""
+    adapter = _adapter(response_model)
+    payload = adapter.validate_python(value, from_attributes=True)
+    data = adapter.dump_python(payload, mode="json", by_alias=True)
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":"))
+
+
+def _cache_params(request: Request, date_sensitive: bool) -> list[tuple[str, str]]:
+    """Query-параметри для ключа кешу; без date відповідь залежить від сьогодні."""
+    params = list(request.query_params.multi_items())
+    if date_sensitive and not request.query_params.get("date"):
+        params.append(("_today", _today().isoformat()))
+    return params
+
+
+def cached_json(
+    request: Request,
+    response_model: Any,
+    produce: Callable[[], Any],
+    *,
+    ttl: int,
+    date_sensitive: bool = False,
+) -> Response:
+    """Спільна обгортка для всіх публічних GET-відповідей.
+
+    Версію читаємо ДО обчислення: якщо зміна вже закомічена, її bump гарантовано
+    видно, а результат під старою версією стає недосяжним. Помилки (HTTPException)
+    пробрасуються й не кешуються. Якщо Redis недоступний, відповідь
+    рахується напряму з БД.
+    """
+    headers = {"Cache-Control": f"public, max-age={settings.public_http_max_age}"}
+    version = cache.current_version()
+    if version is None:
+        body = _render_json(response_model, produce())
+    else:
+        key = cache.public_key(version, request.url.path, _cache_params(request, date_sensitive))
+        body = cache.get_or_compute(
+            key, ttl, lambda: _render_json(response_model, produce())
+        )
+    return _RawJSONResponse(content=body, headers=headers)
+
+
 # ---------- довідники для фільтрів ----------
 
+REFERENCE_TTL = settings.public_cache_ttl_reference
 
-@router.get("/groups", response_model=list[GroupOption])
-def list_groups(
-    search: str | None = Query(default=None),
-    faculty_id: int | None = Query(default=None),
-    db: Session = Depends(get_db),
-    _=public,
-) -> list[GroupOption]:
+
+def _build_groups(db: Session, search: str | None, faculty_id: int | None) -> list[GroupOption]:
     departments = {d.id: d for d in db.scalars(select(Department))}
     faculties = {f.id: f for f in db.scalars(select(Faculty))}
 
@@ -94,18 +159,42 @@ def list_groups(
     return sorted(options, key=lambda o: natural_key(o.name))
 
 
-@router.get("/groups/{group_id}/subgroups", response_model=list[SubgroupOption])
-def list_subgroups(group_id: int, db: Session = Depends(get_db), _=public) -> list[Subgroup]:
+@router.get("/groups", response_model=list[GroupOption])
+def list_groups(
+    request: Request,
+    search: str | None = Query(default=None),
+    faculty_id: int | None = Query(default=None),
+    db: Session = Depends(get_db),
+    _=public,
+) -> Response:
+    return cached_json(
+        request,
+        list[GroupOption],
+        lambda: _build_groups(db, search, faculty_id),
+        ttl=REFERENCE_TTL,
+    )
+
+
+def _build_subgroups(db: Session, group_id: int) -> list[Subgroup]:
     if db.get(Group, group_id) is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Групу не знайдено")
     subgroups = list(db.scalars(select(Subgroup).where(Subgroup.group_id == group_id)))
     return sorted(subgroups, key=lambda s: natural_key(s.name))
 
 
-@router.get("/teachers", response_model=list[TeacherOption])
-def list_teachers(
-    search: str | None = Query(default=None), db: Session = Depends(get_db), _=public
-) -> list[TeacherOption]:
+@router.get("/groups/{group_id}/subgroups", response_model=list[SubgroupOption])
+def list_subgroups(
+    group_id: int, request: Request, db: Session = Depends(get_db), _=public
+) -> Response:
+    return cached_json(
+        request,
+        list[SubgroupOption],
+        lambda: _build_subgroups(db, group_id),
+        ttl=REFERENCE_TTL,
+    )
+
+
+def _build_teachers(db: Session, search: str | None) -> list[TeacherOption]:
     needle = (search or "").strip().lower()
     options: list[TeacherOption] = []
     for teacher in db.scalars(
@@ -130,10 +219,19 @@ def list_teachers(
     return options
 
 
-@router.get("/rooms", response_model=list[RoomOption])
-def list_rooms(
-    search: str | None = Query(default=None), db: Session = Depends(get_db), _=public
-) -> list[RoomOption]:
+@router.get("/teachers", response_model=list[TeacherOption])
+def list_teachers(
+    request: Request,
+    search: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+    _=public,
+) -> Response:
+    return cached_json(
+        request, list[TeacherOption], lambda: _build_teachers(db, search), ttl=REFERENCE_TTL
+    )
+
+
+def _build_rooms(db: Session, search: str | None) -> list[RoomOption]:
     buildings = {b.id: b for b in db.scalars(select(Building))}
     needle = normalize_room_code(search) if search else None
 
@@ -158,28 +256,43 @@ def list_rooms(
     return sorted(options, key=lambda o: (o.building_code, natural_key(o.number)))
 
 
+@router.get("/rooms", response_model=list[RoomOption])
+def list_rooms(
+    request: Request,
+    search: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+    _=public,
+) -> Response:
+    return cached_json(
+        request, list[RoomOption], lambda: _build_rooms(db, search), ttl=REFERENCE_TTL
+    )
+
+
 @router.get("/lesson-types", response_model=list[LessonTypeOption])
-def list_lesson_types(db: Session = Depends(get_db), _=public) -> list[LessonType]:
-    return list(db.scalars(select(LessonType).order_by(LessonType.code)))
+def list_lesson_types(request: Request, db: Session = Depends(get_db), _=public) -> Response:
+    return cached_json(
+        request,
+        list[LessonTypeOption],
+        lambda: list(db.scalars(select(LessonType).order_by(LessonType.code))),
+        ttl=REFERENCE_TTL,
+    )
 
 
 @router.get("/times", response_model=list[PairTimeOption])
-def list_times(db: Session = Depends(get_db), _=public) -> list[PairTime]:
-    return list(db.scalars(select(PairTime).order_by(PairTime.number)))
+def list_times(request: Request, db: Session = Depends(get_db), _=public) -> Response:
+    return cached_json(
+        request,
+        list[PairTimeOption],
+        lambda: list(db.scalars(select(PairTime).order_by(PairTime.number))),
+        ttl=REFERENCE_TTL,
+    )
 
 
 # ---------- календар ----------
 
 
-@router.get("/calendar", response_model=CalendarInfo)
-def calendar_info(
-    day: date | None = Query(default=None, alias="date"),
-    semester_id: int | None = Query(default=None),
-    db: Session = Depends(get_db),
-    _=public,
-) -> CalendarInfo:
-    """Семестр, номер навчального тижня і парність для дати (типово — сьогодні)."""
-    target_day = day or date.today()
+def _build_calendar(db: Session, day: date | None, semester_id: int | None) -> CalendarInfo:
+    target_day = day or _today()
     semester = (
         db.get(Semester, semester_id)
         if semester_id is not None
@@ -218,7 +331,27 @@ def calendar_info(
     )
 
 
+@router.get("/calendar", response_model=CalendarInfo)
+def calendar_info(
+    request: Request,
+    day: date | None = Query(default=None, alias="date"),
+    semester_id: int | None = Query(default=None),
+    db: Session = Depends(get_db),
+    _=public,
+) -> Response:
+    """Семестр, номер навчального тижня і парність для дати (типово — сьогодні)."""
+    return cached_json(
+        request,
+        CalendarInfo,
+        lambda: _build_calendar(db, day, semester_id),
+        ttl=settings.public_cache_ttl_calendar,
+        date_sensitive=True,
+    )
+
+
 # ---------- розклад ----------
+
+SCHEDULE_TTL = settings.public_cache_ttl_schedule
 
 
 def _target_or_404(db: Session, kind: TargetKind, target_id: int) -> Target:
@@ -232,7 +365,7 @@ def _target_or_404(db: Session, kind: TargetKind, target_id: int) -> Target:
     return Target(kind=kind, id=target_id)
 
 
-def _day(
+def _build_day(
     db: Session,
     kind: TargetKind,
     target_id: int,
@@ -245,14 +378,14 @@ def _day(
         schedule_view.day_view(
             db,
             target=target,
-            day=day or date.today(),
+            day=day or _today(),
             semester_id=semester_id,
             subgroup_id=subgroup_id,
         )
     )
 
 
-def _week(
+def _build_week(
     db: Session,
     kind: TargetKind,
     target_id: int,
@@ -265,7 +398,7 @@ def _week(
         schedule_view.week_view(
             db,
             target=target,
-            day=day or date.today(),
+            day=day or _today(),
             semester_id=semester_id,
             subgroup_id=subgroup_id,
         )
@@ -275,66 +408,108 @@ def _week(
 @router.get("/schedule/group/{group_id}/day", response_model=DayView)
 def group_day(
     group_id: int,
+    request: Request,
     day: date | None = Query(default=None, alias="date"),
     semester_id: int | None = Query(default=None),
     subgroup_id: int | None = Query(default=None),
     db: Session = Depends(get_db),
     _=public,
-) -> DayView:
-    return _day(db, TargetKind.GROUP, group_id, day, semester_id, subgroup_id)
+) -> Response:
+    return cached_json(
+        request,
+        DayView,
+        lambda: _build_day(db, TargetKind.GROUP, group_id, day, semester_id, subgroup_id),
+        ttl=SCHEDULE_TTL,
+        date_sensitive=True,
+    )
 
 
 @router.get("/schedule/group/{group_id}/week", response_model=WeekView)
 def group_week(
     group_id: int,
+    request: Request,
     day: date | None = Query(default=None, alias="date"),
     semester_id: int | None = Query(default=None),
     subgroup_id: int | None = Query(default=None),
     db: Session = Depends(get_db),
     _=public,
-) -> WeekView:
-    return _week(db, TargetKind.GROUP, group_id, day, semester_id, subgroup_id)
+) -> Response:
+    return cached_json(
+        request,
+        WeekView,
+        lambda: _build_week(db, TargetKind.GROUP, group_id, day, semester_id, subgroup_id),
+        ttl=SCHEDULE_TTL,
+        date_sensitive=True,
+    )
 
 
 @router.get("/schedule/teacher/{teacher_id}/day", response_model=DayView)
 def teacher_day(
     teacher_id: int,
+    request: Request,
     day: date | None = Query(default=None, alias="date"),
     semester_id: int | None = Query(default=None),
     db: Session = Depends(get_db),
     _=public,
-) -> DayView:
-    return _day(db, TargetKind.TEACHER, teacher_id, day, semester_id)
+) -> Response:
+    return cached_json(
+        request,
+        DayView,
+        lambda: _build_day(db, TargetKind.TEACHER, teacher_id, day, semester_id),
+        ttl=SCHEDULE_TTL,
+        date_sensitive=True,
+    )
 
 
 @router.get("/schedule/teacher/{teacher_id}/week", response_model=WeekView)
 def teacher_week(
     teacher_id: int,
+    request: Request,
     day: date | None = Query(default=None, alias="date"),
     semester_id: int | None = Query(default=None),
     db: Session = Depends(get_db),
     _=public,
-) -> WeekView:
-    return _week(db, TargetKind.TEACHER, teacher_id, day, semester_id)
+) -> Response:
+    return cached_json(
+        request,
+        WeekView,
+        lambda: _build_week(db, TargetKind.TEACHER, teacher_id, day, semester_id),
+        ttl=SCHEDULE_TTL,
+        date_sensitive=True,
+    )
 
 
 @router.get("/schedule/room/{room_id}/day", response_model=DayView)
 def room_day(
     room_id: int,
+    request: Request,
     day: date | None = Query(default=None, alias="date"),
     semester_id: int | None = Query(default=None),
     db: Session = Depends(get_db),
     _=public,
-) -> DayView:
-    return _day(db, TargetKind.ROOM, room_id, day, semester_id)
+) -> Response:
+    return cached_json(
+        request,
+        DayView,
+        lambda: _build_day(db, TargetKind.ROOM, room_id, day, semester_id),
+        ttl=SCHEDULE_TTL,
+        date_sensitive=True,
+    )
 
 
 @router.get("/schedule/room/{room_id}/week", response_model=WeekView)
 def room_week(
     room_id: int,
+    request: Request,
     day: date | None = Query(default=None, alias="date"),
     semester_id: int | None = Query(default=None),
     db: Session = Depends(get_db),
     _=public,
-) -> WeekView:
-    return _week(db, TargetKind.ROOM, room_id, day, semester_id)
+) -> Response:
+    return cached_json(
+        request,
+        WeekView,
+        lambda: _build_week(db, TargetKind.ROOM, room_id, day, semester_id),
+        ttl=SCHEDULE_TTL,
+        date_sensitive=True,
+    )

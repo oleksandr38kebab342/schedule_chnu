@@ -6,6 +6,7 @@ import { audienceLabel, statusBadge, statusNote, subgroupLabel, typeToken } from
 function lesson(over: Partial<LessonView> = {}): LessonView {
   return {
     entry_id: 1,
+    exception_id: null,
     pair_number: 2,
     pair_label: null,
     starts_at: '10:25:00',

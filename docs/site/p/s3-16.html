@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Початкова естимація методом відносного ранжування (silent estimation) · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-16" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 16 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Зустріч / протокол</p>
+    <h1>Початкова естимація методом відносного ранжування (silent estimation)</h1>
+    <p class="ip-task">Завдання лаби 4: Початкова естимація методом відносного ранжування  (silent estimation). Необхідно провести сесію естимації елементів беклогу командою в межах Sprint Pre-planning meeting. Для початкового беклогу  ми повинні оцінити всі історії користувача в беклозі для MVP-версії. Необхідно пояснити команді, що буде оцінюватися песимістичний термін виконання завдань. Після естімації задач методом відносного ранжування необхідно всі отримані оцінки записати в картки та заповнити стовпець  Р - песимістична оцінка в таблиці естімації.</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>вся команда</span></div>
+  </header>
+  <article class="ip-content prose">
+<p><em>Протокол складено за результатами сесії та артефактами проєкту.</em></p>
+<h2>Протокол silent estimation</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Формат</td>
+<td>початкова оцінка методом відносного ранжування (silent estimation) у межах Sprint Pre-planning</td>
+</tr>
+<tr>
+<td>Дата</td>
+<td>28.10.2026, сесія 8 за планом («Грумінг + planning poker»). За <code>backlog.md</code>, розділ 5, спершу відбувається relative ranking, потім planning poker</td>
+</tr>
+<tr>
+<td>Учасники</td>
+<td>уся команда: Загул Іван, Кісель Наталія, Катриніна Наталія, Новицький Олександр</td>
+</tr>
+<tr>
+<td>Мета</td>
+<td>отримати відносну оцінку всіх 15 історій MVP і записати песимістичні оцінки P</td>
+</tr>
+</tbody>
+</table>
+<h3>Агенда</h3>
+<ol>
+<li>Пояснити команді, що оцінюється песимістичний термін виконання: скільки займе історія, якщо піде найгірше з того, що може статися.</li>
+<li>Кожен учасник мовчки ранжує всі 15 історій MVP від найменшої до найбільшої, без абсолютних чисел і без обговорення.</li>
+<li>Ранги переносяться на картки (<a href="s3-12.html">s3-12</a>) і в колонку P таблиці естимації (<a href="s3-15.html">s3-15</a>).</li>
+<li>Перехід до planning poker (<a href="s3-18.html">s3-18</a>).</li>
+</ol>
+<h3>Результат ранжування</h3>
+<p>Загальний порядок історій від найбільшої до найменшої з фінальними SP і PERT-значенням E. Для історій без виміряних O, N, P значення E похідні (курсив, <a href="s3-13.html">s3-13</a>).</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Позиція</th>
+<th>Історія</th>
+<th style="text-align: right;">SP</th>
+<th style="text-align: right;">E (PERT)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>US-06 Бачити конфлікт до збереження</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">15.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>US-12 Експортувати Excel для друку</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>US-05 Створити заняття з кількома ресурсами</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.7</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>US-08 Перенести, скасувати, замінити пару на дату</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.3</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>US-09 Переглянути розклад групи без входу</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.0</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>US-15 Тести й RTM для перевірки вимог</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;"><em>12.0</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">7–14</td>
+<td>US-01, US-02, US-04, US-07, US-10, US-11, US-13, US-14 (порядок за ID)</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;"><em>8.2</em></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>US-03 Створювати групи й підгрупи</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;"><em>5.0</em></td>
+</tr>
+</tbody>
+</table>
+<h3>Рішення</h3>
+<table>
+<thead>
+<tr>
+<th>Рішення</th>
+<th>Обґрунтування</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Оцінюємо песимістичний термін (P); оптимістичну O і номінальну N — окремо</td>
+<td>вимога завдання; <code>backlog.md</code>, розділ 5</td>
+</tr>
+<tr>
+<td>Спершу ранжування без абсолютних чисел, потім planning poker</td>
+<td><code>backlog.md</code>, розділ 5</td>
+</tr>
+<tr>
+<td>P внесено для всіх 15 історій</td>
+<td><a href="s3-15.html">s3-15</a></td>
+</tr>
+</tbody>
+</table>
+<h3>Дії</h3>
+<table>
+<thead>
+<tr>
+<th>Дія</th>
+<th>Відповідальний (роль)</th>
+<th>Термін</th>
+<th>Стан на 08.12.2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Перенести оцінки на картки історій</td>
+<td>PM</td>
+<td>28.10</td>
+<td>картки з пріоритетом, SP, спринтом і AC — <a href="s3-12.html">s3-12</a></td>
+</tr>
+<tr>
+<td>Заповнити колонку P таблиці естимації</td>
+<td>БА</td>
+<td>28.10</td>
+<td>виконано: <a href="s3-15.html">s3-15</a></td>
+</tr>
+<tr>
+<td>Перейти до planning poker і зафіксувати фінальні SP</td>
+<td>PM (функції Scrum Master), вся команда</td>
+<td>28.10</td>
+<td><a href="s3-18.html">s3-18</a></td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-15.html" rel="prev" title="Таблиця для естімації (Template_3_points_estimate_var2)"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Таблиця для естімації (Template_3_points_estimate_var2)</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-16" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-17.html" rel="next" title="Оцінка всіх елементів беклогу поодинці, N- номінальна оцінка"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Оцінка всіх елементів беклогу поодинці, N- номінальна оцінка</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

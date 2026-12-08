@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user, require_permission
 from app.core import permissions
 from app.core.database import get_db
+from app.core.scope import ensure_global
 from app.models import AcademicWeek, AcademicYear, CalendarException, Semester
 from app.schemas.calendar import (
     AcademicWeekRead,
@@ -16,6 +17,7 @@ from app.schemas.calendar import (
     CalendarExceptionRead,
     SemesterCreate,
     SemesterRead,
+    SemesterUpdate,
     WeekForDateRead,
 )
 from app.services import calendar as calendar_service
@@ -31,7 +33,9 @@ def list_years(db: Session = Depends(get_db), _=Depends(get_current_user)) -> li
 
 
 @router.post("/academic-years", response_model=AcademicYearRead, status_code=status.HTTP_201_CREATED)
-def create_year(payload: AcademicYearCreate, db: Session = Depends(get_db), _=Depends(manage)) -> AcademicYear:
+def create_year(payload: AcademicYearCreate, db: Session = Depends(get_db), actor=Depends(manage)) -> AcademicYear:
+    # Календар спільний для університету.
+    ensure_global(actor, permissions.CALENDAR_MANAGE)
     if payload.ends_on <= payload.starts_on:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
@@ -50,16 +54,12 @@ def create_year(payload: AcademicYearCreate, db: Session = Depends(get_db), _=De
 
 # ---------- Semesters ----------
 @router.post("/semesters", response_model=SemesterRead, status_code=status.HTTP_201_CREATED)
-def create_semester(payload: SemesterCreate, db: Session = Depends(get_db), _=Depends(manage)) -> Semester:
+def create_semester(payload: SemesterCreate, db: Session = Depends(get_db), actor=Depends(manage)) -> Semester:
+    ensure_global(actor, permissions.CALENDAR_MANAGE)
     if db.get(AcademicYear, payload.academic_year_id) is None:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
             detail=f"Навчальний рік {payload.academic_year_id} не існує",
-        )
-    if payload.end_date <= payload.start_date:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="Дата завершення семестру має бути пізнішою за початок",
         )
     if db.scalar(
         select(Semester).where(
@@ -73,6 +73,8 @@ def create_semester(payload: SemesterCreate, db: Session = Depends(get_db), _=De
         )
     semester = Semester(**payload.model_dump())
     db.add(semester)
+    db.flush()
+    db.add_all(calendar_service.generate_weeks(semester))
     db.commit()
     db.refresh(semester)
     return semester
@@ -97,14 +99,50 @@ def _get_semester(db: Session, semester_id: int) -> Semester:
     return semester
 
 
+@router.patch("/semesters/{semester_id}", response_model=SemesterRead)
+def update_semester(
+    semester_id: int,
+    payload: SemesterUpdate,
+    db: Session = Depends(get_db),
+    actor=Depends(manage),
+) -> Semester:
+    """Змінює дати/парність і перегенеровує тижні.
+
+    Парність у розкладі рахується від першого тижня семестру, тому після
+    зміни дати початку тижні треба перебудувати — інакше старі номери
+    суперечитимуть новому календарю.
+    """
+    semester = _get_semester(db, semester_id)
+    ensure_global(actor, permissions.CALENDAR_MANAGE)
+    data = payload.model_dump(exclude_unset=True)
+    new_start = data.get("start_date", semester.start_date)
+    new_end = data.get("end_date", semester.end_date)
+    if new_end < new_start:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="Дата завершення семестру не може бути раніше дати початку",
+        )
+
+    for field, value in data.items():
+        setattr(semester, field, value)
+
+    db.query(AcademicWeek).filter(AcademicWeek.semester_id == semester_id).delete()
+    db.flush()
+    db.add_all(calendar_service.generate_weeks(semester))
+    db.commit()
+    db.refresh(semester)
+    return semester
+
+
 @router.post(
     "/semesters/{semester_id}/generate-weeks",
     response_model=list[AcademicWeekRead],
     status_code=status.HTTP_201_CREATED,
 )
-def generate_weeks(semester_id: int, db: Session = Depends(get_db), _=Depends(manage)) -> list[AcademicWeek]:
+def generate_weeks(semester_id: int, db: Session = Depends(get_db), actor=Depends(manage)) -> list[AcademicWeek]:
     """Перегенеровує навчальні тижні семестру (ідемпотентно: старі замінюються)."""
     semester = _get_semester(db, semester_id)
+    ensure_global(actor, permissions.CALENDAR_MANAGE)
     db.query(AcademicWeek).filter(AcademicWeek.semester_id == semester_id).delete()
     weeks = calendar_service.generate_weeks(semester)
     db.add_all(weeks)
@@ -160,14 +198,10 @@ def add_exception(
     semester_id: int,
     payload: CalendarExceptionCreate,
     db: Session = Depends(get_db),
-    _=Depends(manage),
+    actor=Depends(manage),
 ) -> CalendarException:
-    _get_semester(db, semester_id)
-    if payload.date_to < payload.date_from:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="Кінцева дата винятку раніша за початкову",
-        )
+    _get_semester(db, semester_id)  # порядок дат перевіряє CalendarExceptionCreate (схема)
+    ensure_global(actor, permissions.CALENDAR_MANAGE)
     exc = CalendarException(semester_id=semester_id, **payload.model_dump())
     db.add(exc)
     db.commit()

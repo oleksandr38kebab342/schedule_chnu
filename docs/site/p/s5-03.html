@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Вирішити кейс 2 · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-03" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 3 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Документ</p>
+    <h1>Вирішити кейс 2</h1>
+    <p class="ip-task">Завдання Лаби 7-Вирішити кейс 2</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Умова</h2>
+<p>Дані Solar City, млн $: виручка, собівартість (з амортизацією), амортизація, валовий прибуток і операційні витрати за 2014–2021 роки. Формули:</p>
+<ul>
+<li>валова маржа = валовий прибуток / виручка;</li>
+<li>EBIT = валовий прибуток − операційні витрати;</li>
+<li>EBITDA = EBIT + амортизація.</li>
+</ul>
+<h2>Розрахунок</h2>
+<table>
+<thead>
+<tr>
+<th>Рік</th>
+<th>Виручка</th>
+<th>Собівартість</th>
+<th>Амортизація</th>
+<th>Валовий прибуток</th>
+<th>Опер. витрати</th>
+<th>Валова маржа</th>
+<th>EBIT</th>
+<th>EBITDA</th>
+<th>EBIT, % виручки</th>
+<th>EBITDA, % виручки</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2014</td>
+<td>255</td>
+<td>176</td>
+<td>5</td>
+<td>79</td>
+<td>260</td>
+<td>31,0 %</td>
+<td>−181</td>
+<td>−176</td>
+<td>−71,0 %</td>
+<td>−69,0 %</td>
+</tr>
+<tr>
+<td>2015</td>
+<td>400</td>
+<td>281</td>
+<td>8</td>
+<td>119</td>
+<td>390</td>
+<td>29,8 %</td>
+<td>−271</td>
+<td>−263</td>
+<td>−67,8 %</td>
+<td>−65,8 %</td>
+</tr>
+<tr>
+<td>2016</td>
+<td>730</td>
+<td>479</td>
+<td>16</td>
+<td>251</td>
+<td>520</td>
+<td>34,4 %</td>
+<td>−269</td>
+<td>−253</td>
+<td>−36,8 %</td>
+<td>−34,7 %</td>
+</tr>
+<tr>
+<td>2017</td>
+<td>969</td>
+<td>583</td>
+<td>34</td>
+<td>386</td>
+<td>560</td>
+<td>39,8 %</td>
+<td>−174</td>
+<td>−140</td>
+<td>−18,0 %</td>
+<td>−14,4 %</td>
+</tr>
+<tr>
+<td>2018</td>
+<td>1 274</td>
+<td>703</td>
+<td>45</td>
+<td>571</td>
+<td>600</td>
+<td>44,8 %</td>
+<td>−29</td>
+<td><strong>16</strong></td>
+<td>−2,3 %</td>
+<td>1,3 %</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>2 066</td>
+<td>1 046</td>
+<td>72</td>
+<td>1 020</td>
+<td>690</td>
+<td>49,4 %</td>
+<td><strong>330</strong></td>
+<td>402</td>
+<td>16,0 %</td>
+<td>19,5 %</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>3 295</td>
+<td>1 530</td>
+<td>115</td>
+<td>1 765</td>
+<td>820</td>
+<td>53,6 %</td>
+<td>945</td>
+<td>1 060</td>
+<td>28,7 %</td>
+<td>32,2 %</td>
+</tr>
+<tr>
+<td>2021</td>
+<td>5 003</td>
+<td>2 130</td>
+<td>175</td>
+<td>2 873</td>
+<td>1 000</td>
+<td>57,4 %</td>
+<td>1 873</td>
+<td>2 048</td>
+<td>37,4 %</td>
+<td>40,9 %</td>
+</tr>
+</tbody>
+</table>
+<pre class="mermaid">xychart-beta
+    title &quot;Виручка, валовий прибуток і EBITDA, млн $&quot;
+    x-axis [2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021]
+    y-axis &quot;млн $&quot; -300 --&gt; 5100
+    line [255, 400, 730, 969, 1274, 2066, 3295, 5003]
+    line [79, 119, 251, 386, 571, 1020, 1765, 2873]
+    line [-176, -263, -253, -140, 16, 402, 1060, 2048]
+</pre>
+<p>Лінії зверху вниз: виручка, валовий прибуток, EBITDA.</p>
+<h2>Висновки</h2>
+<ul>
+<li><strong>Валова маржа зростає</strong> з 31 % до 57 % (з невеликим спадом у 2015). Причина — ефект масштабу: виручка росте у 20 разів, а собівартість лише у 12 разів, бо системи дешевшають у виробництві й монтажі, а частка лізингових договорів із повторюваним доходом збільшується.</li>
+<li><strong>EBITDA стає додатною у 2018 році</strong> (+16 млн $), <strong>EBIT — у 2019</strong> (+330 млн $). До цього операційні витрати (продажі, R&amp;D, адміністрування) перевищували валовий прибуток.</li>
+<li><strong>Чому EBITDA раніше за EBIT:</strong> EBITDA не віднімає амортизацію — негрошову витрату на вже вкладене обладнання. У 2018 амортизація (45 млн $) більша за операційний збиток (−29 млн $), тому EBITDA вже плюсова, а EBIT ще ні. Для капіталомісткого бізнесу (сонячні системи) EBITDA ближча до операційного грошового потоку, але не показує, чи окупаються самі інвестиції — це видно з EBIT.</li>
+</ul>
+<h2>Що це означає для нашого проєкту</h2>
+<p>Для «Розкладу ЧНУ» аналогом «валової маржі» є різниця між ціною для замовника і собівартістю годин команди, а «амортизацією» — витрати на інфраструктуру (сервер, домен), що розподіляються на роки використання. Як і в Solar City, перші періоди проєкту збиткові (витрати є, доходу ще немає), а окупність настає лише за рахунок масштабу — використання системи всіма факультетами (<a href="s5-06.html">модель оплати й окупність</a>).</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-02.html" rel="prev" title="Вирішити кейс 1"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Вирішити кейс 1</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-03" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-04.html" rel="next" title="Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>

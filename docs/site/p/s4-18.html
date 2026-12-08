@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Уточнення і підтримка всіх артефактів продукту · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-18" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 18 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Документ</p>
+    <h1>Уточнення і підтримка всіх артефактів продукту</h1>
+    <p class="ip-task">Уточнення і підтримка всіх артефактів продукту: документів (project charter, vision &amp; scope), діаграм (всі діаграми), архітектурних схем, user story map, варфреймів, мокапів, прототипу, UIkit, беклогу продукту в Jira тощо.</p>
+    <div class="ip-meta"><span class="ip-status ip-status--partial">Частково</span><span>вся команда</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Актуальність артефактів</h2>
+<p>Стан станом на 08.12.2026. Дата і версія — з шапок файлів; «актуальність» — порівняння з поточним кодом і результатами 08.12.</p>
+<table>
+<thead>
+<tr>
+<th>Артефакт</th>
+<th>Файл</th>
+<th>Версія</th>
+<th>Дата в джерелі</th>
+<th>Актуальність 08.12</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Статут проєкту</td>
+<td><code>_src/project-charter.md</code></td>
+<td>1.0</td>
+<td>08.10.2026</td>
+<td>частково: лічильники тестів у G-6 і розділі 5 оновлено 08.12 (535 + 85); ієрархія ролей і зміни 25–26.11 не внесені</td>
+</tr>
+<tr>
+<td>Вимоги та Vision &amp; Scope</td>
+<td><code>_src/requirements.md</code></td>
+<td>1.1</td>
+<td>04.11.2026</td>
+<td>частково: посилання RTM на тести виправлено (зокрема <code>test_auto_audit.py</code> для FR-13, 08.12); UC-07…UC-14 не внесені (<a href="s4-01.html">s4-01</a>)</td>
+</tr>
+<tr>
+<td>Моделювання</td>
+<td><code>_src/modeling.md</code></td>
+<td>1.0</td>
+<td>14.10.2026</td>
+<td>не оновлено після 25–26.11: ієрархія ролей, міграції 0004–0006</td>
+</tr>
+<tr>
+<td>Дизайн і прототип</td>
+<td><code>_src/design.md</code></td>
+<td>1.1</td>
+<td>11.11.2026</td>
+<td>частково: адмінка змінена 25–26.11 (пошук у фільтрах, попередження перед видаленням)</td>
+</tr>
+<tr>
+<td>Беклог, DoR/DoD, оцінки</td>
+<td><code>_src/backlog.md</code></td>
+<td>1.2</td>
+<td>11.11.2026</td>
+<td>O, N, P для 5 історій; повний перерахунок для 15 — у <a href="s4-03.html">s4-03</a> і <a href="s4-04.html">s4-04</a>, джерело ще не оновлено</td>
+</tr>
+<tr>
+<td>Тест-план, RTM, тест-кейси</td>
+<td><code>_src/quality.md</code></td>
+<td>1.2</td>
+<td>18.11.2026</td>
+<td>актуально за змістом: лічильники 535 і 85 і назви файлів тестів оновлено 08.12, але номер версії і дата в шапці лишилися 1.2 / 18.11</td>
+</tr>
+<tr>
+<td>Ризики, зміни, календар, RACI</td>
+<td><code>_src/risk-change.md</code></td>
+<td>1.1</td>
+<td>11.11.2026</td>
+<td>застарів: журнал без CH-07…CH-16; переоцінка ризиків — у <a href="s4-11.html">s4-11</a></td>
+</tr>
+<tr>
+<td>Jira-мапінг</td>
+<td><code>_src/jira.md</code></td>
+<td>—</td>
+<td>18.11.2026</td>
+<td>мапінг актуальний; фактичний стан — у Jira ROZ і Confluence (08.12.2026)</td>
+</tr>
+<tr>
+<td>Команда і ролі</td>
+<td><code>_src/team.md</code></td>
+<td>—</td>
+<td>18.11.2026</td>
+<td>актуально</td>
+</tr>
+<tr>
+<td>Документи спринтів 4–5</td>
+<td><code>docs/sprint-4/*</code>, <code>docs/sprint-5/*</code></td>
+<td>—</td>
+<td>дати в шапці немає</td>
+<td>частково: <code>03_testuvannia_i_dod.md</code> оновлено до 535 і 85 (08.12), дати в шапках немає</td>
+</tr>
+</tbody>
+</table>
+<p>Дати й версії — з шапок файлів. Файли <code>_src/*</code> — джерело для сторінок сайту, тому їх оновлення відображається в сайті після збірки.</p>
+<h2>Що не відповідає поточному стану</h2>
+<ul>
+<li><strong>Версії документів.</strong> <code>quality.md</code>, <code>requirements.md</code>, <code>README.md</code> і <code>03_testuvannia_i_dod.md</code> 08.12 приведено до 535 backend і 85 frontend тестів і до існуючих файлів тестів, але номери версій у шапках не підвищено. Історичні цифри 109 і 24 (18.11) лишилися лише з приміткою дати (<code>reporting.md</code>, <code>risk-change.md</code>, статут).</li>
+<li><strong>Jira і Confluence.</strong> Створено (станом на 08.12.2026). <code>jira.md</code> і <code>communication.md</code> описують стан до створення; ця розбіжність зафіксована тут, а не переписана в джерелах.</li>
+<li><strong>Статут проєкту.</strong> Версія 1.0 від 08.10 — після змін з'явилися нові межі ролей (див. <a href="s4-12.html">журнал змін</a>). Чи оновлювати статут до версії 1.1, вирішує команда; у джерелах це не записано.</li>
+<li><strong>Зміни 25–26.11.</strong> Опис (ієрархія адміністраторів, Excel як на папері, безпека) ще не внесено в <code>_src/*</code> і <code>docs/sprint-*</code>. Внесено лише в цю сторінку і в <a href="s4-12.html">s4-12</a>.</li>
+</ul>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-17.html" rel="prev" title="Розробка RACI-матриці"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Розробка RACI-матриці</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-18" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-19.html" rel="next" title="Development part: plan and start the next development sprint (user stories or Product…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Development part: plan and start the next development sprint (user stories or Product…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

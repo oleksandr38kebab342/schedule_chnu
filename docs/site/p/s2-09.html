@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Charter · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-09" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 9 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Документ</p>
+    <h1>Project Charter</h1>
+    <p class="ip-task">Завдання лаби 3: Project Charter - PM + вся команда</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM + вся команда</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Паспорт проєкту</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Назва</td>
+<td>Інформаційна система управління та відображення навчального розкладу</td>
+</tr>
+<tr>
+<td>Тип</td>
+<td>вебзастосунок, навчальний проєкт</td>
+</tr>
+<tr>
+<td>Замовник</td>
+<td>університет (контактна особа — навчальний відділ або деканат)</td>
+</tr>
+<tr>
+<td>Спонсор</td>
+<td>керівництво університету</td>
+</tr>
+<tr>
+<td>Виконавець</td>
+<td>Team 5: Загул Іван (Team Lead / Backend), Катриніна Наталія (UI/UX), Кісель Наталія (BA), Новицький Олександр (Full-Stack)</td>
+</tr>
+<tr>
+<td>Ментор</td>
+<td>Зацерковний Іван Юрійович</td>
+</tr>
+<tr>
+<td>Тривалість</td>
+<td>6 спринтів, 09.09–02.12.2026</td>
+</tr>
+</tbody>
+</table>
+<h2>Призначення</h2>
+<p>Розклад університету живе в розрізнених Excel- і Word-файлах. Через це конфлікти аудиторій і викладачів знаходять постфактум, заміни й перенесення губляться між версіями, назви аудиторій і час пар не зводяться до єдиного вигляду, а журналу змін немає. Проєкт створює єдине веб-джерело правди: диспетчер бачить конфлікт до збереження, студент і викладач бачать актуальний розклад на телефоні, а Excel-експорт зберігає звичний для друку вигляд.</p>
+<h2>Цілі (SMART)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ціль</th>
+<th>Критерій успіху</th>
+<th>Дата</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-1</td>
+<td>Виявляти конфлікти до збереження</td>
+<td>100% сценаріїв конфліктів з ТЗ покриті тестами; ERROR блокує збереження</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>G-2</td>
+<td>Коректно рахувати тижні</td>
+<td>тижні від старту семестру; ІІ семестр з тижня 1; ODD / EVEN / BOTH</td>
+<td>21.10.2026</td>
+</tr>
+<tr>
+<td>G-3</td>
+<td>Дати друкований Excel</td>
+<td>група або групи, Landscape, дворядкова сітка, об'єднані клітинки</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>G-4</td>
+<td>Публічний перегляд</td>
+<td>розклад групи, викладача або аудиторії без входу, день і тиждень</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>G-5</td>
+<td>Прозорість змін</td>
+<td>кожен override має автора, причину і запис у журналі дій</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>G-6</td>
+<td>Готовий MVP до захисту</td>
+<td>Docker-стек, демо-дані, тести</td>
+<td>02.12.2026</td>
+</tr>
+</tbody>
+</table>
+<h2>Обсяг</h2>
+<p>У скоупі: довідники (факультети, кафедри, викладачі, групи, підгрупи, потоки, дисципліни, типи занять, корпуси, аудиторії, час пар); академічний календар (роки, семестри, тижні, парність, свята і робочі дні); ядро розкладу (заняття з кількома групами, викладачами, аудиторіями); конфлікти, override з причиною і журнал дій; точкові зміни (скасування, перенесення, заміна); публічний перегляд і Excel-експорт; RBAC, адмінка, Docker-розгортання.</p>
+<p>Поза скоупом MVP: Telegram-бот, push, автогенерація розкладу, SSO і LDAP, мобільний застосунок, LMS, імпорт з Excel.</p>
+<h2>Результати</h2>
+<table>
+<thead>
+<tr>
+<th>Результат</th>
+<th>Ознака готовності</th>
+<th>Де</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Робочий вебзастосунок</td>
+<td>Docker Compose, healthchecks, демо-дані</td>
+<td><code>docker-compose.yml</code></td>
+</tr>
+<tr>
+<td>API</td>
+<td>OpenAPI на <code>/docs</code>, автотести</td>
+<td><code>backend/</code></td>
+</tr>
+<tr>
+<td>Публічний розклад</td>
+<td>день і тиждень, мобільний вигляд</td>
+<td><code>frontend/</code></td>
+</tr>
+<tr>
+<td>Адмінка</td>
+<td>CRUD, конфлікти, заміни, експорт, журнал дій</td>
+<td><code>/dispatcher</code>, <code>/data</code>, <code>/groups</code>, <code>/departments</code>, <code>/users</code>, <code>/semester</code></td>
+</tr>
+<tr>
+<td>Документація</td>
+<td>сайт, README, ТЗ</td>
+<td><code>docs/</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Етапи і контрольні точки</h2>
+<table>
+<thead>
+<tr>
+<th>Спринт</th>
+<th>Дати</th>
+<th>Ключовий результат</th>
+<th>Статус за статутом</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>09.09–23.09</td>
+<td>концепція, стейкголдери, команда</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>1</td>
+<td>23.09–07.10</td>
+<td>вимоги, персони, vision, вайрфрейми, технічна база</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>2</td>
+<td>08.10–21.10</td>
+<td>статут, вимоги, діаграми, дизайн, Jira-мапінг</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22.10–04.11</td>
+<td>беклог, DoR/DoD, оцінки, тест-план, перший інкремент</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>4</td>
+<td>05.11–18.11</td>
+<td>тестування, ризики, календар, RACI, інкремент</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>5</td>
+<td>19.11–02.12</td>
+<td>регресія, демо, документація, захист</td>
+<td>у роботі</td>
+</tr>
+</tbody>
+</table>
+<p>Календарна діаграма — на сторінці <a href="s2-10.html">s2-10</a>.</p>
+<h2>Обмеження і припущення</h2>
+<ul>
+<li>Бюджет 0 грн; безкоштовні або open-source інструменти.</li>
+<li>Команда з 4 учасників: ролі PM і QA розподілені між Team Lead, BA і Full-Stack. Це головне обмеження.</li>
+<li>Два тижні на спринт; навчальний графік.</li>
+<li>Локальний Docker Desktop; зовнішній хостинг не входить у MVP.</li>
+<li>Замовник приймає структуру ТЗ; реальні дані можна замінити демо-набором.</li>
+</ul>
+<h2>Ризики високого рівня</h2>
+<table>
+<thead>
+<tr>
+<th>Ризик</th>
+<th>Вплив</th>
+<th>Відповідь</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>перетин ролей, немає окремого QA</td>
+<td>пропущені вимоги і тести</td>
+<td>RACI, перехресне тестування, рев'ю ментора</td>
+</tr>
+<tr>
+<td>нечіткі відповіді замовника</td>
+<td>переробка</td>
+<td>припущення в документі, ітеративні демо</td>
+</tr>
+<tr>
+<td>складність конфліктів і парності</td>
+<td>критичні помилки</td>
+<td>окремий сервіс конфліктів і тести</td>
+</tr>
+<tr>
+<td>обсяг більший за MVP</td>
+<td>зрив дедлайну</td>
+<td>Must / Should / Could, поза скоупом</td>
+</tr>
+<tr>
+<td>Docker-середовище</td>
+<td>демо не запускається</td>
+<td>healthchecks, README, повторний прогін</td>
+</tr>
+</tbody>
+</table>
+<h2>Критерії приймання</h2>
+<ol>
+<li>Демо-стек піднімається однією командою <code>docker compose up -d --build</code>.</li>
+<li>Публічний розклад відкривається без входу; адмінка — з ролями.</li>
+<li>Конфлікт аудиторії або викладача блокує збереження; override — лише з правом і причиною.</li>
+<li>Excel відкривається і друкується у форматі Landscape.</li>
+<li>Тести зелені; DoD виконано; документація актуальна.</li>
+</ol>
+<h2>Затвердження</h2>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Рішення</th>
+<th>Дата</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team Lead / PM</td>
+<td>подано до захисту</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>Business Analyst</td>
+<td>артефакти вимог і тестів</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>UI/UX</td>
+<td>дизайн і прототип</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>Full-Stack</td>
+<td>інкремент і демо</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>Ментор</td>
+<td>рев'ю артефактів</td>
+<td>за графіком</td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-08.html" rel="prev" title="Уточнити варфрейми застосунку"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Уточнити варфрейми застосунку</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-09" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-10.html" rel="next" title="Діаграма Ганта для Project Charter"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Діаграма Ганта для Project Charter</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

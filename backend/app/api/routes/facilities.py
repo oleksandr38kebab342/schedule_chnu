@@ -5,8 +5,11 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user, require_permission
 from app.core import permissions
 from app.core.database import get_db
-from app.models import Building, PairTime, Room, RoomAlias, normalize_room_code
+from app.core.errors import lessons_in_use_conflict
+from app.core.scope import ensure_global
+from app.models import Building, PairTime, Room, RoomAlias, ScheduleRoom, normalize_room_code
 from app.schemas.reference import (
+    PAIR_TIME_ORDER_MESSAGE,
     BuildingCreate,
     BuildingRead,
     PairTimeCreate,
@@ -28,8 +31,9 @@ def list_buildings(db: Session = Depends(get_db), _=Depends(get_current_user)) -
 
 @router.post("/buildings", response_model=BuildingRead, status_code=status.HTTP_201_CREATED)
 def create_building(
-    payload: BuildingCreate, db: Session = Depends(get_db), _=Depends(room_manage)
+    payload: BuildingCreate, db: Session = Depends(get_db), actor=Depends(room_manage)
 ) -> Building:
+    ensure_global(actor, permissions.ROOM_MANAGE)
     if db.scalar(select(Building).where(Building.code == payload.code)):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail=f"Корпус {payload.code} вже існує"
@@ -82,7 +86,8 @@ def list_rooms(
 
 
 @router.post("/rooms", response_model=RoomRead, status_code=status.HTTP_201_CREATED)
-def create_room(payload: RoomCreate, db: Session = Depends(get_db), _=Depends(room_manage)) -> RoomRead:
+def create_room(payload: RoomCreate, db: Session = Depends(get_db), actor=Depends(room_manage)) -> RoomRead:
+    ensure_global(actor, permissions.ROOM_MANAGE)
     if db.get(Building, payload.building_id) is None:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
@@ -114,10 +119,14 @@ def create_room(payload: RoomCreate, db: Session = Depends(get_db), _=Depends(ro
 
 
 @router.delete("/rooms/{room_id}", status_code=status.HTTP_204_NO_CONTENT)
-def delete_room(room_id: int, db: Session = Depends(get_db), _=Depends(room_manage)) -> None:
+def delete_room(room_id: int, db: Session = Depends(get_db), actor=Depends(room_manage)) -> None:
     room = db.get(Room, room_id)
     if room is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Аудиторію не знайдено")
+    ensure_global(actor, permissions.ROOM_MANAGE)
+    used = db.scalars(select(ScheduleRoom.entry_id).where(ScheduleRoom.room_id == room_id)).all()
+    if used:
+        raise lessons_in_use_conflict(len(set(used)), "з цією аудиторією")
     db.delete(room)
     db.commit()
 
@@ -129,12 +138,9 @@ def list_times(db: Session = Depends(get_db), _=Depends(get_current_user)) -> li
 
 
 @router.post("/times", response_model=PairTimeRead, status_code=status.HTTP_201_CREATED)
-def create_time(payload: PairTimeCreate, db: Session = Depends(get_db), _=Depends(room_manage)) -> PairTime:
-    if payload.ends_at <= payload.starts_at:
-        raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="Час завершення пари має бути пізнішим за початок",
-        )
+def create_time(payload: PairTimeCreate, db: Session = Depends(get_db), actor=Depends(room_manage)) -> PairTime:
+    ensure_global(actor, permissions.ROOM_MANAGE)
+    # Порядок start < end перевіряє PairTimeCreate (схема).
     if db.scalar(select(PairTime).where(PairTime.number == payload.number)):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT, detail=f"Пара #{payload.number} вже існує"
@@ -148,18 +154,21 @@ def create_time(payload: PairTimeCreate, db: Session = Depends(get_db), _=Depend
 
 @router.patch("/times/{time_id}", response_model=PairTimeRead)
 def update_time(
-    time_id: int, payload: PairTimeUpdate, db: Session = Depends(get_db), _=Depends(room_manage)
+    time_id: int, payload: PairTimeUpdate, db: Session = Depends(get_db), actor=Depends(room_manage)
 ) -> PairTime:
     pair = db.get(PairTime, time_id)
     if pair is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Пару не знайдено")
-    for field, value in payload.model_dump(exclude_unset=True).items():
-        setattr(pair, field, value)
-    if pair.ends_at <= pair.starts_at:
+    ensure_global(actor, permissions.ROOM_MANAGE)
+    data = payload.model_dump(exclude_unset=True)
+    # Перевіряємо нову пару часу до запису, щоб невалідні значення не лишались у сесії.
+    if data.get("ends_at", pair.ends_at) <= data.get("starts_at", pair.starts_at):
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-            detail="Час завершення пари має бути пізнішим за початок",
+            detail=PAIR_TIME_ORDER_MESSAGE,
         )
+    for field, value in data.items():
+        setattr(pair, field, value)
     db.commit()
     db.refresh(pair)
     return pair

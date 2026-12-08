@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Створити журнал змін (Change log) · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-12" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 12 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Шаблон / таблиця</p>
+    <h1>Створити журнал змін (Change log)</h1>
+    <p class="ip-task">Завдання Лаби 6: створити журнал змін (Change log) - PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Журнал змін</h2>
+<p>Усі зміни вимог і рішень, які записано в репозиторії (<code>risk-change.md</code>, розділ 2). Політика змін: кожна зміна записується, оцінюється її вплив на MVP, тести й документацію, а після змін оновлюються RTM і сторінки артефактів.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Дата</th>
+<th>Зміна</th>
+<th>Причина</th>
+<th>Вплив</th>
+<th>Артефакт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH-01</td>
+<td>23.09</td>
+<td>Публічний розклад без входу</td>
+<td>сценарій «5 секунд»</td>
+<td>новий публічний API</td>
+<td><a href="../public-api.html">Публічний API</a></td>
+</tr>
+<tr>
+<td>CH-02</td>
+<td>14.10</td>
+<td>Модульний моноліт замість мікросервісів</td>
+<td>швидкість MVP</td>
+<td>одна БД, один деплой</td>
+<td><a href="../modeling.html">Моделювання</a></td>
+</tr>
+<tr>
+<td>CH-03</td>
+<td>04.11</td>
+<td>Адмін-редактор — список, а не календар</td>
+<td>швидший пошук і фільтри</td>
+<td>нова сторінка</td>
+<td><a href="../sprint-5.html">Sprint 5</a></td>
+</tr>
+<tr>
+<td>CH-04</td>
+<td>11.11</td>
+<td>Курс групи береться з назви</td>
+<td>124 → 1 курс, 224 → 2 курс</td>
+<td>поле «Курс» прибрано</td>
+<td><a href="../sprint-5.html">Групи</a></td>
+</tr>
+<tr>
+<td>CH-05</td>
+<td>11.11</td>
+<td>Дати семестру: день, місяць, рік</td>
+<td>нативний календар незручний</td>
+<td>новий компонент <code>DateSelect</code></td>
+<td><a href="../design.html">Дизайн</a></td>
+</tr>
+<tr>
+<td>CH-06</td>
+<td>18.11</td>
+<td>Студентські акаунти приховано з адмінки</td>
+<td>розділ для персоналу</td>
+<td>фільтр ролей</td>
+<td><a href="../dispatcher-cabinet.html">Користувачі</a></td>
+</tr>
+</tbody>
+</table>
+<h3>Зміни 25–26.11 (незакомічена робота)</h3>
+<p>Записи додано 08.12 з <a href="../../../README.md">README</a> і робочої копії. Дата — за README або за часом останньої зміни файлів (25.11 або 26.11). Причина — з рев'ю 25.11 (RV-01…RV-06) або з цілі проєкту, якщо вона є в статуті.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Дата</th>
+<th>Зміна</th>
+<th>Причина</th>
+<th>Вплив</th>
+<th>Артефакт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH-07</td>
+<td>25.11</td>
+<td>Excel «як на паперовому розкладі»: верхня клітинка — непарний тиждень, нижня — парний; щотижневі й потокові пари об'єднуються</td>
+<td>друкований вигляд (ціль G-3, статут, розділ 3); RV-01 (потокові пари не виводились)</td>
+<td><code>excel_export.py</code>; <code>test_excel_service.py</code> (44), <code>test_export_api.py</code> (14)</td>
+<td><a href="../assets/files/rozklad-fmi-priklad.xlsx">приклад файлу</a></td>
+</tr>
+<tr>
+<td>CH-08</td>
+<td>25–26.11</td>
+<td>Індекси БД (міграція 0004) і версійний кеш публічних запитів у Redis</td>
+<td>швидкість читання (NFR-01, ціль ≤ 300 мс p95)</td>
+<td><code>alembic/versions/0004</code>; <code>test_indexes.py</code> (5); <code>test_public_cache.py</code> (33)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CH-09</td>
+<td>25–26.11</td>
+<td>Безпека: <code>token_version</code> (міграція 0005), bcrypt, відмова стартувати з дефолтними секретами у production, захист від формул в Excel, rate limit і CSP у nginx</td>
+<td>RV-04, RV-05 (пароль з кирилицею дає 500), RV-06 (формульна ін'єкція)</td>
+<td><code>core/security.py</code>; <code>api/routes/users.py</code>; <code>nginx.conf</code></td>
+<td><a href="../dispatcher-cabinet.html">Безпека</a></td>
+</tr>
+<tr>
+<td>CH-10</td>
+<td>25.11</td>
+<td>Ієрархія адміністраторів з областю дії: суперадмін 100 &gt; головний 80 &gt; адмін факультету 60 &gt; адмін кафедри або диспетчер 40 &gt; викладач 10</td>
+<td>RV-04: адмін з обмеженим рівнем міг підвищити роль до суперадміна</td>
+<td><code>core/scope.py</code>; <code>test_scope.py</code> (32), <code>test_scope_routes.py</code> (39), <code>test_scope_hierarchy.py</code> (12)</td>
+<td><a href="../dispatcher-cabinet.html">Користувачі</a></td>
+</tr>
+<tr>
+<td>CH-11</td>
+<td>25.11</td>
+<td>Попередження з наслідками перед видаленням факультету або кафедри</td>
+<td>безпечне видалення (BUG-05: видалення з перевіркою наслідків)</td>
+<td><code>services/delete_impact.py</code>; <code>DeleteImpactDialog.tsx</code></td>
+<td><a href="../sprint-5.html">Довідники</a></td>
+</tr>
+<tr>
+<td>CH-12</td>
+<td>25.11</td>
+<td>Кілька змін одного заняття на одну дату (міграція 0006)</td>
+<td>RV-03: разова заміна викладача діяла на всіх датах</td>
+<td><code>alembic/versions/0006</code>; <code>test_migration_0006.py</code> (5); <code>test_schedule_changes_api.py</code> (35)</td>
+<td><a href="../sprint-5.html">Розклад</a></td>
+</tr>
+<tr>
+<td>CH-13</td>
+<td>26.11</td>
+<td>Пошук у фільтрах адмінки і фільтр за факультетом</td>
+<td>швидший пошук (продовження CH-03)</td>
+<td><code>AdminSchedulePage.tsx</code>, <code>ComboBox.tsx</code></td>
+<td><a href="../dispatcher-cabinet.html">Адмінка</a></td>
+</tr>
+<tr>
+<td>CH-14</td>
+<td>25–26.11</td>
+<td>Розширені демо-дані: 2 факультети, підкафедра, 12 груп, 3 потоки, 60 занять</td>
+<td>причина не зафіксована в джерелах; використовується для демо (сценарій s5-16)</td>
+<td><code>backend/scripts/seed_demo.py</code></td>
+<td><a href="../deployment.html">Розгортання</a></td>
+</tr>
+</tbody>
+</table>
+<h3>Зміни 08.12</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Дата</th>
+<th>Зміна</th>
+<th>Причина</th>
+<th>Вплив</th>
+<th>Артефакт</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH-15</td>
+<td>08.12</td>
+<td>Автоматичний аудит змін довідників, календаря, користувачів і призначень ролей; хеш пароля не пишеться, лише «пароль змінено»</td>
+<td>дефект AU-01: FR-13 і BO-5 виконувались лише для змін розкладу</td>
+<td><code>services/audit.py</code>; <code>test_auto_audit.py</code> (4); backend 535 тестів</td>
+<td><a href="s4-09.html">Дефекти</a></td>
+</tr>
+<tr>
+<td>CH-16</td>
+<td>08.12</td>
+<td>Окрема вкладка «Зміни на дату» (<code>/changes</code>): картки пар вибраного дня, «Дії» → «Заміна / перенесення» → скасувати, заміна або перенести з причиною; додаткова пара (<code>ADD</code>) — лише через API</td>
+<td>точкові зміни (US-08) мали бути доступні диспетчеру з інтерфейсу</td>
+<td><code>ManageNav.tsx</code>, <code>DispatcherPage.tsx</code>, <code>ExceptionForm.tsx</code>; ручний кейс TC-13</td>
+<td><a href="s2-21.html">Інтерфейс</a></td>
+</tr>
+</tbody>
+</table>
+<p>Погодження змін із замовником або ментором не зафіксовано. Жодна зміна 25–26.11 і 08.12 не має дати погодження, тому в журналі це лишається без позначки «погоджено».</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-11.html" rel="prev" title="Створити реєстр ризиків (Risk register)"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Створити реєстр ризиків (Risk register)</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-12" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-13.html" rel="next" title="Таблиця естімацій у форматі user story map з урахуванням ризиків"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Таблиця естімацій у форматі user story map з урахуванням ризиків</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

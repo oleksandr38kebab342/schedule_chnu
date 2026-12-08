@@ -9,6 +9,7 @@ const DAY = '2026-10-21'
 function lesson(over: Partial<LessonView> = {}): LessonView {
   return {
     entry_id: 7,
+    exception_id: null,
     pair_number: 2,
     pair_label: null,
     starts_at: '10:25:00',

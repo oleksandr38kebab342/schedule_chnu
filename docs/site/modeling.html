@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моделювання: процеси, архітектура, дані · Документація проєкту</title>
+<meta name="description" content="Моделювання: процеси, архітектура, дані — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group" open><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html" class="is-active">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Моделювання: процеси, архітектура, дані</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 2 · Архітектура</p>
+<h1>Моделювання: процеси, архітектура, дані</h1>
+<p class="page-head__lead">BPMN, use case, state, sequence, deployment, ERD.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Спринт 2 · БА + техлід · версія 1.0 · 14.10.2026</strong></p>
+<p>Це <strong>оглядові</strong> діаграми для документації. Вони не замінюють код і ERD
+міграцій, але показують логіку, яку перевіряють тести. Детальні контракти —
+у <a href="public-api.html">публічному API</a> і <a href="schedule-view.html">сервісі розкладу</a>.</p>
+<p><a id="bpmn"></a></p>
+<h2>1. BPMN / activity: створення заняття</h2>
+<pre><code class="language-text">[Диспетчер]
+    │
+    ▼
+[Відкрити форму заняття]
+    │
+    ▼
+[Обрати дисципліну, тип, пару, день, парність]
+    │
+    ▼
+[Додати групи / підгрупи / потоки]
+    │
+    ▼
+[Додати викладачів і аудиторії]
+    │
+    ▼
+&lt;Перевірити конфлікти&gt;
+    │
+    ├── немає ──────────────► [Зберегти] ──► [Audit] ──► [Інвалідувати кеш]
+    │
+    ├── WARNING ────────────► [Показати попередження] ──► [Зберегти]
+    │
+    └── ERROR ──────────────► [Показати причину]
+                                   │
+                                   ├── без права ──► [Скасувати]
+                                   └── з правом + причина ──► [Override] ──► [Audit]
+</code></pre>
+<p><a id="usecase"></a></p>
+<h2>2. Use case diagram (актори)</h2>
+<pre><code class="language-text">            ┌─────────────────────────────────────────────┐
+            │  Система управління розкладом              │
+            │                                             │
+ Диспетчер ─┼─► (Створити / редагувати заняття)          │
+            │   (Дозволити конфлікт)                      │
+            │   (Перенести / скасувати / замінити)        │
+            │   (Експортувати Excel)                      │
+            │                                             │
+ Студент ───┼─► (Переглянути розклад групи)              │
+ Викладач ──┼─► (Переглянути особистий розклад)          │
+            │                                             │
+ Адмін ─────┼─► (Керувати довідниками / користувачами)   │
+            └─────────────────────────────────────────────┘
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Актор</th>
+<th>Use cases</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Диспетчер</td>
+<td>UC-01 створити, UC-02 override, UC-03 перенести, UC-05 експорт</td>
+</tr>
+<tr>
+<td>Студент</td>
+<td>UC-04 перегляд групи / підгрупи / потоку</td>
+</tr>
+<tr>
+<td>Викладач</td>
+<td>перегляд особистого розкладу, замін</td>
+</tr>
+<tr>
+<td>Адміністратор</td>
+<td>довідники, семестр, користувачі, аудит</td>
+</tr>
+</tbody>
+</table>
+<p><a id="state"></a></p>
+<h2>3. State chart: заняття на дату</h2>
+<pre><code class="language-text">                 ┌─────────────┐
+                 │   NORMAL    │
+                 └──────┬──────┘
+        ┌───────────────┼──────────────┬──────────────┐
+        ▼               ▼              ▼              ▼
+ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐ ┌─────────────┐
+ │  CANCELLED  │ │  MOVED_OUT  │ │   SHIFTED   │ │  REPLACED   │
+ └─────────────┘ └─────────────┘ └─────────────┘ └─────────────┘
+   CANCEL          MOVE на іншу    MOVE на ту саму  REPLACE
+                   дату            дату (інша пара
+                                   або аудиторія)
+
+ Дата, на яку заняття перенесли або додали:
+ ┌─────────────┐ ┌─────────────┐
+ │  MOVED_IN   │ │    ADDED    │
+ └─────────────┘ └─────────────┘
+   MOVE з іншої    ADD: додаткове
+   дати            заняття на дату
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Стан</th>
+<th>Причина (<code>ExceptionAction</code>)</th>
+<th>Що бачить користувач</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>NORMAL</code></td>
+<td>немає винятку на дату</td>
+<td>звичайна картка</td>
+</tr>
+<tr>
+<td><code>CANCELLED</code></td>
+<td><code>CANCEL</code></td>
+<td>закреслено + причина</td>
+</tr>
+<tr>
+<td><code>MOVED_OUT</code></td>
+<td><code>MOVE</code> на іншу дату</td>
+<td>«перенесено на …»</td>
+</tr>
+<tr>
+<td><code>MOVED_IN</code></td>
+<td><code>MOVE</code> з іншої дати</td>
+<td>«перенесено з …»</td>
+</tr>
+<tr>
+<td><code>SHIFTED</code></td>
+<td><code>MOVE</code> на ту саму дату</td>
+<td>зміна пари або аудиторії в межах дня</td>
+</tr>
+<tr>
+<td><code>REPLACED</code></td>
+<td><code>REPLACE</code></td>
+<td>новий викладач/аудиторія, позначка заміни</td>
+</tr>
+<tr>
+<td><code>ADDED</code></td>
+<td><code>ADD</code></td>
+<td>додаткове заняття саме на цю дату</td>
+</tr>
+</tbody>
+</table>
+<p><a id="architecture"></a></p>
+<h2>4. Архітектурні компоненти</h2>
+<pre><code class="language-text">┌────────────────────────────────────────────────────────────┐
+│ Browser: React 19 + TypeScript (Vite)                      │
+│  Публічний розклад · Адмінка · Експорт                     │
+└───────────────────────────┬────────────────────────────────┘
+                            │ HTTPS / JSON
+┌───────────────────────────▼────────────────────────────────┐
+│ Nginx (SPA + /api proxy)                                   │
+└───────────────────────────┬────────────────────────────────┘
+                            │
+┌───────────────────────────▼────────────────────────────────┐
+│ FastAPI                                                     │
+│  Auth/RBAC · Reference · Calendar · Schedule · Public      │
+│  Conflict Service · Schedule View · Excel Export · Audit   │
+└───────────────┬──────────────────────────────┬─────────────┘
+                │ SQLAlchemy                   │ cache
+        ┌───────▼────────┐             ┌───────▼────────┐
+        │ PostgreSQL 17  │             │ Redis 7        │
+        └────────────────┘             └────────────────┘
+</code></pre>
+<p><strong>Рішення:</strong> модульний моноліт. Він швидший для MVP, ніж мікросервіси, і
+дозволяє тримати конфлікти, календар і view-сервіс в одному процесі.</p>
+<p><a id="sequence"></a></p>
+<h2>5. Sequence: створення заняття</h2>
+<pre><code class="language-text">Диспетчер   Frontend        API           Conflict      DB        Redis
+    │           │             │              │           │          │
+    │ submit    │             │              │           │          │
+    ├──────────►│ POST /schedule              │           │          │
+    │           ├────────────►│ validate     │           │          │
+    │           │             ├─────────────►│ detect    │          │
+    │           │             │              ├──────────►│          │
+    │           │             │◄─────────────┤ conflicts │          │
+    │           │             │              │           │          │
+    │           │             ├── no ERROR ──┼──────────►│ insert   │
+    │           │             ├── audit ─────┼──────────►│          │
+    │           │             ├── invalidate ┼───────────┼─────────►│
+    │           │◄────────────┤ result       │           │          │
+    │◄──────────┤ show        │              │           │          │
+</code></pre>
+<p><a id="deployment"></a></p>
+<h2>6. Deployment (Docker Compose)</h2>
+<pre><code class="language-text">┌──────────────────────── docker network ────────────────────────┐
+│                                                                │
+│  ┌────────────┐    /api     ┌────────────┐                    │
+│  │ web: Nginx │────────────►│ api: FastAPI│                    │
+│  │  :5180→80  │             │  :8000      │                    │
+│  └────────────┘             └─────┬──────┘                    │
+│                                   │                            │
+│                     ┌─────────────┴─────────────┐              │
+│                     ▼                           ▼              │
+│             ┌──────────────┐            ┌──────────────┐       │
+│             │ db: Postgres │            │ cache: Redis │       │
+│             │ том pgdata   │            │              │       │
+│             └──────────────┘            └──────────────┘       │
+└────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p><code>api</code> при старті чекає БД, застосовує <code>alembic upgrade head</code>, синхронізує
+права/ролі. <code>web</code> — статика + проксі <code>/api</code>.</p>
+<p><a id="erd"></a></p>
+<h2>7. ERD: основні таблиці</h2>
+<pre><code class="language-text">faculties 1──* departments 1──* groups 1──* subgroups
+                   │  ▲
+                   │  └── parent_id (дерево кафедр)
+                   │
+                   ├──* teacher_departments *── teachers
+                   └──* subject_departments *── subjects
+
+groups *──* streams                       (stream_groups)
+academic_years 1──* semesters 1──* academic_weeks
+semesters 1──* calendar_exceptions
+buildings 1──* rooms 1──* room_aliases
+
+semesters 1──* schedule_entries
+subjects 1──* schedule_entries
+lesson_types 1──* schedule_entries
+times 1──* schedule_entries                (пара)
+schedule_entries *──* groups               (schedule_groups)
+schedule_entries *──* subgroups            (schedule_subgroups)
+schedule_entries *──* streams              (schedule_streams)
+schedule_entries *──* teachers             (schedule_teachers)
+schedule_entries *──* rooms                (schedule_rooms)
+schedule_entries 1──* schedule_exceptions
+schedule_entries *──* schedule_entries     (schedule_conflicts: entry_id, other_entry_id)
+schedule_conflicts 1──0..1 schedule_conflict_overrides
+
+users 1──* audit_logs                      (user_id, ON DELETE SET NULL)
+audit_logs ···· будь-яка сутність через entity_type + entity_id (без FK)
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Таблиця</th>
+<th>Призначення</th>
+<th>Ключові поля</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schedule_entries</code></td>
+<td>шаблон заняття</td>
+<td>semester, subject, lesson type, pair (<code>times</code>), day, parity, created/updated_by</td>
+</tr>
+<tr>
+<td><code>schedule_groups/subgroups/streams</code></td>
+<td>аудиторія слухачів</td>
+<td>entry_id + group/subgroup/stream</td>
+</tr>
+<tr>
+<td><code>schedule_teachers/rooms</code></td>
+<td>ресурси</td>
+<td>entry_id + teacher/room</td>
+</tr>
+<tr>
+<td><code>schedule_exceptions</code></td>
+<td>точкова зміна</td>
+<td>action (ADD / MOVE / CANCEL / REPLACE), on_date, new_*</td>
+</tr>
+<tr>
+<td><code>schedule_conflicts</code></td>
+<td>зафіксований конфлікт</td>
+<td>entry_id, other_entry_id, kind, severity, details</td>
+</tr>
+<tr>
+<td><code>schedule_conflict_overrides</code></td>
+<td>override конфлікту</td>
+<td>conflict_id, reason, created_by</td>
+</tr>
+<tr>
+<td><code>audit_logs</code></td>
+<td>журнал</td>
+<td>user_id, action, entity_type/entity_id, old/new value, reason</td>
+</tr>
+</tbody>
+</table>
+<p>Повна схема — у <code>backend/alembic/versions</code> і моделях <code>backend/app/models</code>.</p>
+<h2>8. Sitemap</h2>
+<pre><code class="language-text">/                         Публічний розклад (день/тиждень)
+  ?kind=group|teacher|room
+  ?date=YYYY-MM-DD
+  ?scope=day|week
+/login                    Службовий вхід
+/dispatcher               Керування → Заняття (список + фільтри)
+/data                     Викладачі та дзвінки
+/groups                   Групи
+/departments              Кафедри
+/users                    Користувачі (персонал)
+/semester                 Семестри
+/export                   Excel-експорт
+/audit                    Журнал дій
+</code></pre>
+<h2>9. User journey (скорочено)</h2>
+<table>
+<thead>
+<tr>
+<th>Крок</th>
+<th>Диспетчер</th>
+<th>Студент</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Вхід</td>
+<td>Відкриває публічну сторінку</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Обирає семестр (поточний перший)</td>
+<td>Обирає групу / підгрупу</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Фільтрує список занять</td>
+<td>Бачить «Сьогодні» або тиждень</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Створює/редагує пару</td>
+<td>Бачить зміну/скасування</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Бачить конфлікт, виправляє</td>
+<td>Оновлює сторінку</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Експортує Excel</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<h2>10. Обмеження моделей</h2>
+<ul>
+<li>Діаграми <strong>оглядові</strong>: деталі полів і обмежень — у коді та міграціях.</li>
+<li>Jira/Confluence не є джерелом даних для цих діаграм; вони не змінювалися.</li>
+<li>Реальні назви корпусів/аудиторій у демо замінені.</li>
+</ul>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Презентація продукту · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-06" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 6 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Зустріч / протокол</p>
+    <h1>Презентація продукту</h1>
+    <p class="ip-task">Завдання лаби 2: Презентація продукту -БА+ PM + UI/UX дизайнер + тімліди+вся команда</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>БА+ PM + UI/UX дизайнер + тімліди+вся команда</span></div>
+  </header>
+  <article class="ip-content prose">
+<p><em>Протокол складено за результатами сесії та артефактами проєкту.</em></p>
+<h2>Формат</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Формат</td>
+<td>презентація продукту для команди (за описом лаби)</td>
+</tr>
+<tr>
+<td>Учасники</td>
+<td>Team 5: Загул Іван (PM / Team Lead), Кісель Наталія (БА), Катриніна Наталія (UI/UX), Новицький Олександр (Full-Stack); ментор — за описом лаби</td>
+</tr>
+<tr>
+<td>Дата</td>
+<td>у межах Спринту 2 (08.10–21.10). Точна дата в плані сесій не вказана</td>
+</tr>
+<tr>
+<td>Мета</td>
+<td>показати бачення продукту, межі MVP і вайрфрейми перед переходом до вимог, архітектури й дизайну Спринту 2</td>
+</tr>
+</tbody>
+</table>
+<h2>Матеріали для показу</h2>
+<table>
+<thead>
+<tr>
+<th>Матеріал</th>
+<th>Де</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Концепція продукту</td>
+<td><a href="../koncepciya-produktu.html"><code>koncepciya-produktu.html</code></a></td>
+</tr>
+<tr>
+<td>Vision &amp; Scope</td>
+<td><a href="../requirements.html#vision"><code>requirements.html</code></a></td>
+</tr>
+<tr>
+<td>Персони і ролі користувачів</td>
+<td><a href="../personas.html"><code>personas.html</code></a></td>
+</tr>
+<tr>
+<td>Бачення продукту й user story map</td>
+<td><a href="../product-vision.html"><code>product-vision.html</code></a></td>
+</tr>
+<tr>
+<td>Вайрфрейми застосунку</td>
+<td><a href="../../sprint-1/06_wireframes.html"><code>06_wireframes.html</code></a></td>
+</tr>
+<tr>
+<td>Технічна база і архітектура</td>
+<td><a href="../technical-base.html"><code>technical-base.html</code></a></td>
+</tr>
+<tr>
+<td>Статут проєкту</td>
+<td><a href="../project-charter.html"><code>project-charter.html</code></a></td>
+</tr>
+</tbody>
+</table>
+<h2>Агенда</h2>
+<ol>
+<li>Проблема і концепція продукту.</li>
+<li>Межі MVP (Vision &amp; Scope).</li>
+<li>Персони і ролі користувачів.</li>
+<li>Story map і пріоритети Must / Should / Could.</li>
+<li>Вайрфрейми.</li>
+<li>Технічна база й архітектура.</li>
+<li>Питання команди, рішення, дії.</li>
+</ol>
+<h2>Хід обговорення по пунктах</h2>
+<p><strong>1. Проблема і концепція.</strong> Показали проблему: розклад у розрізнених Excel- і Word-файлах, конфлікти знаходять постфактум, журналу змін немає. Ідею сформулювали одним реченням: централізований вебзастосунок, де диспетчер складає і перевіряє розклад, а студенти й викладачі бачать його актуальним, зокрема на телефоні. Розклад вирішили описувати як модель (заняття з групами, викладачами, аудиторіями, парністю), а не як таблицю.</p>
+<p><strong>2. Межі MVP.</strong> Порівняли два варіанти: увесь обсяг ТЗ або ядро MVP. Залишили ядро — розклад, конфлікти, календар, Excel. Аргумент: ці частини найцінніші для диспетчерів і найризикованіші. Telegram-бот, push, автогенерацію, SSO / LDAP, мобільний застосунок і LMS винесли за межі MVP.</p>
+<p><strong>3. Персони.</strong> Показали чотири персони: диспетчер (основна), викладач, студентка, адміністратор кафедри. Обговорили, що диспетчер — основний користувач, тож її потреби (підказка про конфлікт до збереження, експорт кількох груп) мають пріоритет. Зв'язок персон з ролями і вайрфреймами — на сторінках <a href="../personas.html">персон</a> і <a href="s1-15.html">ролей</a>.</p>
+<p><strong>4. Story map.</strong> Показали шість активностей: довідники, календар, розклад, конфлікти, перегляд, експорт / адміністрування. Пріоритети: Must — конфлікти, розклад, календар, експорт; Should — Redis, мобільний екран, імпорт; Could — масові операції, drag &amp; drop. Redis і мобільний екран віднесли до Should: вони не блокують складання розкладу.</p>
+<p><strong>5. Вайрфрейми.</strong> Показали три схеми: інтерфейс диспетчера з попередженням про конфлікт, мобільний екран «Сьогодні», експорт в Excel. Фідбек з вайрфреймів згодом зафіксовано в <a href="../design.html">дизайн-документі</a> (розділ 9).</p>
+<p><strong>6. Архітектура.</strong> Технічна база спринту 1 передбачала модульний монолітний застосунок. Рішення про монолітну архітектуру підтвердили на архітектурному рев'ю (14.10): швидкість MVP і простіше розгортання важливіші за мікросервіси.</p>
+<h2>Таблиця рішень (на момент презентації)</h2>
+<table>
+<thead>
+<tr>
+<th>Дата</th>
+<th>Рішення</th>
+<th>Обґрунтування</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09.09</td>
+<td>MVP — розклад, конфлікти, календар, Excel</td>
+<td>найбільша цінність і найбільший ризик</td>
+</tr>
+<tr>
+<td>23.09</td>
+<td>Публічний розклад без входу</td>
+<td>сценарій «5 секунд на телефоні»</td>
+</tr>
+<tr>
+<td>30.09</td>
+<td>Конфлікт не завжди помилка: override з причиною й аудитом</td>
+<td>не блокувати роботу, але фіксувати винятки</td>
+</tr>
+<tr>
+<td>14.10</td>
+<td>Модульний моноліт</td>
+<td>швидкість MVP, простіше розгортання</td>
+</tr>
+</tbody>
+</table>
+<h2>Дії</h2>
+<table>
+<thead>
+<tr>
+<th>Що зробити</th>
+<th>Хто</th>
+<th>Термін</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Внести фідбек з вайрфреймів у дизайн-документ</td>
+<td>UI/UX + БА</td>
+<td>після презентації (розділ 9 <code>design.md</code>)</td>
+</tr>
+<tr>
+<td>Оновити беклог за Must / Should / Could</td>
+<td>БА</td>
+<td>до планування Спринту 3 (21.10)</td>
+</tr>
+<tr>
+<td>Фіксувати кожне рішення в журналі рішень</td>
+<td>PM</td>
+<td>одразу після обговорення</td>
+</tr>
+</tbody>
+</table>
+<h2>Проблеми</h2>
+<ul>
+<li>Дата і склад учасників не зафіксовані. Точних формулювань учасників протокол не відображає.</li>
+<li>Слайди презентації в репозиторії не збережено; скріншотів із презентації немає. Для показу використано концепцію, вайрфрейми і статут.</li>
+</ul>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-05.html" rel="prev" title="Розробити діаграму, яка потрібна окремій команді"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Розробити діаграму, яка потрібна окремій команді</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-06" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-07.html" rel="next" title="Vision and Scope document"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Vision and Scope document</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>
