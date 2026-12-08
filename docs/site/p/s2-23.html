@@ -20,11 +20,11 @@
     <p class="ip-eyebrow">Спринт 2 · Jira / трекер</p>
     <h1>Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного…</h1>
     <p class="ip-task">Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного продукту та зробити налаштування, які вказані в описі завдання лаби (Обов’язково зробити тип проєкту Scrum Company, а не Team, інакше доведеться переробляти!!! в Moodle є відео!!!) - PM</p>
-    <div class="ip-meta"><span class="ip-status ip-status--todo">Не виконано</span><span>PM</span></div>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
   </header>
   <article class="ip-content prose">
-<p>Проєкту в Jira Software Cloud немає. Створювати проєкт треба з поточними датами (див. <a href="../jira.html">Jira та Scrum</a>). Підготовлено параметри проєкту, мапінг епіків і CSV для імпорту; самих кроків у Jira ще не виконано.</p>
-<h2>Що підготовлено</h2>
+<p>Проєкт створено в Jira Software Cloud: <strong>«Розклад ЧНУ», ключ <code>ROZ</code></strong>, тип <strong>company-managed Scrum</strong> (classic). Дошка: <a href="https://chnu-team-trvos159.atlassian.net/jira/software/c/projects/ROZ/boards/3">ROZ, дошка 3</a>.</p>
+<h2>Налаштування проєкту</h2>
 <table>
 <thead>
 <tr>
@@ -34,32 +34,28 @@
 </thead>
 <tbody>
 <tr>
-<td>Продукт</td>
-<td>Jira Software Cloud</td>
-</tr>
-<tr>
 <td>Тип проєкту</td>
-<td><strong>Company-managed Scrum</strong>. Team-managed обирати не можна: за текстом пункту це призведе до переробки</td>
+<td>Scrum, company-managed (classic). Team-managed не брали: за текстом пункту це призвело б до переробки</td>
 </tr>
 <tr>
-<td>Назва</td>
-<td><code>Rozklad CHNU</code></td>
+<td>Назва і ключ</td>
+<td>Розклад ЧНУ, <code>ROZ</code></td>
 </tr>
 <tr>
-<td>Ключ</td>
-<td><code>ROZ</code></td>
+<td>Робочий процес дошки</td>
+<td>To Do → In Progress → Code Review → Ready for QA → Done</td>
 </tr>
 <tr>
-<td>Борд</td>
-<td>Scrum, колонки To Do · In Progress · In Review · Done</td>
+<td>Ліміти WIP</td>
+<td>In Progress — не більше 4; Code Review — не більше 3</td>
 </tr>
 <tr>
 <td>Спринти</td>
-<td>2 тижні за графіком курсу</td>
+<td>2 тижні за графіком курсу; «ROZ Спринт 1…5», усі закриті</td>
 </tr>
 <tr>
 <td>Оцінка</td>
-<td>Story points (Fibonacci)</td>
+<td>Story Points</td>
 </tr>
 <tr>
 <td>Епіки</td>
@@ -67,19 +63,15 @@
 </tr>
 </tbody>
 </table>
-<p>Файл <a href="../assets/jira-backlog.csv"><code>jira-backlog.csv</code></a> містить 7 епіків і 15 історій з пріоритетом, оцінкою, спринтом, описом і Acceptance Criteria. Дат створення в ньому немає.</p>
-<h2>Кроки</h2>
-<ol>
-<li>Увійти в Jira Software Cloud під обліковим записом команди.</li>
-<li>Create project → <strong>Scrum</strong> → обрати <strong>Company-managed</strong>. Назва <code>Rozklad CHNU</code>, ключ <code>ROZ</code>.</li>
-<li>Налаштувати колонки борду: To Do, In Progress, In Review, Done.</li>
-<li>Додати поля <code>Acceptance Criteria</code>, <code>Component</code> (backend, frontend, docs) і <code>Risk</code> за розділом 3 <code>jira.md</code>. <code>Story Points</code> і <code>Sprint</code> є в Jira за замовчуванням.</li>
-<li>Імпортувати CSV через імпорт з CSV у налаштуваннях Jira (потрібні права адміністратора; шлях меню залежить від версії Jira Cloud). Або створити епіки й історії вручну за тим самим мапінгом.</li>
-<li>Перевірити результат: 7 епіків, 15 історій, оцінки і спринти заповнені.</li>
-<li>Додати посилання на сайт у поле Description епіку E-01 або як Remote Link.</li>
-</ol>
-<p>Імпорт проставить дату створення на момент імпорту. Це правильно: вписувати минулі дати не можна. Відео з інструкцією від курсу є в Moodle; його немає в репозиторії.</p>
-
+<h2>Що є в проєкті на 08.12.2026</h2>
+<ul>
+<li>7 епіків E-01…E-07 і 15 історій US-01…US-15 (ROZ-8…ROZ-22) з описом, критеріями приймання, пріоритетом, Story Points, оцінкою і терміном;</li>
+<li>8 нефункціональних вимог як Task з міткою <code>nfr</code>;</li>
+<li>11 задач артефактів спринтів 1–4 з міткою <code>docs</code>;</li>
+<li>9 задач Спринту 5 (S5-1…S5-9);</li>
+<li>13 дефектів типу Bug (див. <a href="s4-09.html">s4-09</a>).</li>
+</ul>
+<p>Беклог перенесено з документації проєкту. Деталі наповнення — у <a href="s2-24.html">s2-24</a> і <a href="s3-22.html">s3-22</a>.</p>
   </article>
 </main>
 <nav class="ip-foot" aria-label="Перехід між пунктами">

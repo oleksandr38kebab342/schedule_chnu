@@ -25,10 +25,18 @@
   <article class="ip-content prose">
 <h2>Що зроблено</h2>
 <ul>
-<li><strong>Репозиторій:</strong> <a href="https://github.com/oleksandr38kebab342/schedule_chnu">github.com/oleksandr38kebab342/schedule_chnu</a>, гілка <code>main</code>. Джерело коду, тестів і документації.</li>
-<li><strong>CI на GitHub Actions:</strong> файл <code>.github/workflows/ci.yml</code> з двома job-ами: <code>backend</code> і <code>frontend</code>. Призначено для push і pull request до <code>main</code>. Файл створено 08.12 і ще не закомічено, тож на GitHub він поки не запускався.</li>
+<li><strong>Jira (проєкт ROZ):</strong> робочий процес дошки To Do → In Progress → Code Review → Ready for QA → Done; ліміти WIP: In Progress — не більше 4, Code Review — не більше 3. Увімкнено 3 правила автоматизації:</li>
+<li>When all child work items are completed → then close parent;</li>
+<li>When a work item is transitioned → then automatically assign;</li>
+<li>When parent is completed → then close all the child work items present.</li>
+</ul>
+<p><img alt="Правила автоматизації Jira, проєкт ROZ" src="../assets/screens/jira-automation.jpg" /></p>
+<ul>
+<li><strong>Trello:</strong> дошка команди з колонками Code Review і Ready for QA (<a href="s3-25.html">s3-25</a>).</li>
+<li><strong>Репозиторій:</strong> <a href="https://github.com/oleksandr38kebab342/schedule_chnu">github.com/oleksandr38kebab342/schedule_chnu</a>. Гілка <code>main</code> і гілка <code>sprint-5-final</code> (запушена, 5 комітів).</li>
+<li><strong>CI на GitHub Actions:</strong> файл <code>.github/workflows/ci.yml</code> з двома job-ами: <code>backend</code> і <code>frontend</code>. Запускається на push і pull request до <code>main</code>. Файл є в гілці <code>sprint-5-final</code>. Прогін на GitHub у цьому пункті не зафіксовано.</li>
 <li><strong>Перевірка команд локально (08.12.2026):</strong> кожна команда з CI пройшла без помилок на поточному коді: <code>pytest</code> (backend, Python 3.12 у чистому venv без <code>.env</code>), <code>npx tsc -b</code>, <code>npx vitest run</code> (85 тестів), <code>npx oxlint src</code> (0 помилок, 17 попереджень).</li>
-<li><strong>Staging:</strong> стек <code>docker compose up -d --build</code> (web, api, db, cache) на локальній машині. Окремого сервера для staging немає: зовнішній хостинг не входить у MVP (<a href="../project-charter.html">статут, розд. 7</a>).</li>
+<li><strong>Staging:</strong> стек <code>docker compose up -d --build</code> (web, api, db, cache) на локальній машині.</li>
 </ul>
 <p>Шаблон самого workflow наведено нижче повністю.</p>
 <pre><code class="language-yaml">name: CI
@@ -54,8 +62,8 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: &quot;3.12&quot;
           cache: pip
@@ -72,8 +80,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: &quot;22&quot;
           cache: npm
@@ -102,12 +110,12 @@ jobs:
     api --&gt; cache[(&quot;cache: Redis 7&quot;)]
 </pre>
 <p>CI не розгортає нічого сам: збірка й запуск контейнерів на staging виконуються вручну командою <code>docker compose</code>. Образи <code>api</code> і <code>web</code> збираються з <code>./backend</code> і <code>./frontend</code> локально.</p>
-<h2>Що не зроблено</h2>
+<h2>Що лишилось</h2>
 <ul>
-<li><strong>Jira-автоматизації немає.</strong> Jira Software-проєкт не створювався, задач у ньому немає, тож переходів статусів за PR і коммітами не налаштовано. Мапінг для створення вперед є в <a href="../jira.html">Jira-документі</a>.</li>
-<li><strong>Зв'язок Jira ↔ GitHub</strong> не налаштовано: Jira-проєкту немає, тому й зв'язувати нічого.</li>
+<li><strong>Зв'язок Jira ↔ GitHub</strong> (застосунок GitHub for Jira) не підключено.</li>
 <li><strong>Захист гілки <code>main</code></strong> (Settings → Branches → rule для <code>main</code>): вимога pull request, обов'язкові status checks <code>backend</code> і <code>frontend</code> — не увімкнено.</li>
-<li>Перший запуск CI на GitHub з цього файлу ще не зафіксовано: локально перевірено команди, а не сам runner.</li>
+<li><strong>Повний життєвий цикл дефектів</strong> у Jira (New → Open → In Progress → Fixed → Verified → Closed, з переходом Reopened) не налаштовано.</li>
+<li><strong>Розгортання на staging у хмарі</strong> не зроблено: staging — локальний <code>docker compose</code>, зовнішній хостинг не входить у MVP (<a href="../project-charter.html">статут, розд. 7</a>).</li>
 </ul>
 
   </article>

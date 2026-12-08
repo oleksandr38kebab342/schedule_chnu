@@ -20,7 +20,7 @@
     <p class="ip-eyebrow">Спринт 3 · Jira / трекер</p>
     <h1>Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма:…</h1>
     <p class="ip-task">Завдання Лаби 5: Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма: презентація, есе, доповідь, звіт) - PM</p>
-    <div class="ip-meta"><span class="ip-status ip-status--partial">Частково</span><span>PM</span></div>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
   </header>
   <article class="ip-content prose">
 <h2>Цінності Scrum у проєкті</h2>
@@ -46,7 +46,7 @@
 </tr>
 <tr>
 <td>Відкритість</td>
-<td>Розбіжності записано, а не приховано: US-09 у двох спринтах, Jira не створено, burndown не вели</td>
+<td>Розбіжності записано, а не приховано: US-09 у двох спринтах, burndown не вели; беклог перенесено в Jira з документації</td>
 <td><code>s3-08</code>, <code>s3-21</code>, <code>s3-33</code></td>
 </tr>
 <tr>
@@ -56,8 +56,8 @@
 </tr>
 <tr>
 <td>Сміливість</td>
-<td>Визнано, що Jira і Trello не заповнені</td>
-<td><code>jira.md</code>, розділ 1; <code>communication.md</code>, розділ 2</td>
+<td>Визнано, що Jira і Trello створено пізніше за план: Trello мав бути з Спринту 0, Jira — з Спринту 2</td>
+<td><code>communication.md</code>, розділ 2; протокол 09.09</td>
 </tr>
 </tbody>
 </table>
@@ -73,18 +73,23 @@
 <tbody>
 <tr>
 <td>Product Backlog</td>
-<td><code>backlog.md</code>, розділи 1–2</td>
-<td>є, 15 історій з критеріями</td>
+<td>Jira, проєкт ROZ; <code>backlog.md</code>, розділи 1–2</td>
+<td>7 епіків, 15 історій з AC, SP і термінами</td>
 </tr>
 <tr>
 <td>Sprint Backlog</td>
-<td>план спринтів, <code>backlog.md</code>, розділ 7</td>
-<td>є для Спринтів 2–5</td>
+<td>Jira, «ROZ Спринт 2–5»; <code>backlog.md</code>, розділ 7</td>
+<td>5 спринтів, історії розподілено</td>
 </tr>
 <tr>
 <td>Sprint Goal</td>
 <td><code>backlog.md</code>, розділ 7</td>
 <td>є для кожного спринту</td>
+</tr>
+<tr>
+<td>Velocity</td>
+<td>Jira, дошка ROZ (<a href="s2-25.html">s2-25</a>)</td>
+<td>18, 8 і 65 SP для Спринтів 2–4</td>
 </tr>
 <tr>
 <td>Increment</td>
@@ -102,6 +107,11 @@
 <td>є</td>
 </tr>
 <tr>
+<td>Дошка задач</td>
+<td>Trello, «Розклад ЧНУ — дошка команди» (<a href="s3-25.html">s3-25</a>)</td>
+<td>колонки Беклог · У роботі · Code Review · Ready for QA · Готово</td>
+</tr>
+<tr>
 <td>Burndown chart</td>
 <td><code>build.py</code>, звіт спринту 3</td>
 <td>не вівся («щоденний burndown не вівся»)</td>
@@ -109,7 +119,7 @@
 <tr>
 <td>Daily / стендап</td>
 <td><code>team.md</code>, розділ 4 (cadence)</td>
-<td>описано, фактичні записи відсутні</td>
+<td>описано; записи — у <a href="s4-19.html">s4-19</a></td>
 </tr>
 <tr>
 <td>Sprint Review / демо</td>
@@ -119,19 +129,15 @@
 <tr>
 <td>Retrospective</td>
 <td><code>team.md</code>, розділ 4</td>
-<td>описано, протоколів немає</td>
+<td>описано; ретроспективи записано у звітах спринтів</td>
 </tr>
 </tbody>
 </table>
 <h2>Що не виконано</h2>
 <ul>
-<li>Burndown не вели, тому прогрес по днях не видно.</li>
-<li>Стендапи і ретроспективи описано як cadence, але протоколів немає.</li>
-<li>Jira і Trello як трекер не використовувалися (див. <code>s3-21</code>, <code>s3-25</code>). Цю частину пункту не виконано, тому статус partial.</li>
+<li>Burndown за спринти не вели, тому прогрес по днях не видно.</li>
+<li>Стендапи описано як cadence; фактичних записів стендапів немає в репозиторії.</li>
 </ul>
-<h2>Вільна форма</h2>
-<p>Звіт за спринт 3 — на сторінці <a href="../report-3.html">звіту</a>: обсяг (21 з 22 задач), внесок учасників, дефекти. Звіт описує спринт, а не є таблицею Scrum-артефактів.</p>
-
   </article>
 </main>
 <nav class="ip-foot" aria-label="Перехід між пунктами">

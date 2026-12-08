@@ -20,28 +20,44 @@
     <p class="ip-eyebrow">Спринт 4 · Jira / трекер</p>
     <h1>Додавання оцінок і термінів в Jira</h1>
     <p class="ip-task">Завдання Лаб 6: Додавання оцінок і термінів в Jira - PM</p>
-    <div class="ip-meta"><span class="ip-status ip-status--todo">Не виконано</span><span>PM</span></div>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
   </header>
   <article class="ip-content prose">
-<h2>Стан</h2>
-<p>Оцінки й терміни в Jira Software Cloud не внесено. Епіки й історії в Jira не створено, Jira-ключів немає (<code>jira.md</code>, розділ 4: «<em>не створено</em>»).</p>
-<h2>Що вже підготовлено</h2>
-<ul>
-<li>Мапінг епіків, історій і спринтів: <code>jira.md</code>, розділи 4–5.</li>
-<li>CSV для імпорту <a href="../assets/jira-backlog.csv">jira-backlog.csv</a>: 7 епіків і 15 історій. У рядках історій є Story Points (SP), Sprint і Acceptance Criteria. Дат створення в CSV немає.</li>
-<li>SP — з беклогу. O, N, P у CSV немає, бо Jira не має стандартного поля під ці оцінки.</li>
-<li>Оцінки для внесення: E і σ для всіх 15 історій — у <a href="s4-03.html">s4-03</a> (E = 148.7 год, σ проєкту = 5.71). Для 10 історій O, N, P виведено з SP, тому їх варто позначити в описі як розрахункові.</li>
-</ul>
-<h2>Кроки, щоб зробити вперед</h2>
-<ol>
-<li>Створити Company-managed Scrum-проєкт <code>ROZ</code> (<code>jira.md</code>, розділ 2). Тип Team-managed не брати.</li>
-<li>Імпортувати CSV з <code>assets/jira-backlog.csv</code>. Перевірити, що SP, Sprint і Acceptance Criteria потрапили у відповідні поля.</li>
-<li>Вирішити, де зберігати O, N, P: окреме custom field або опис історії. Рішення записати в <code>jira.md</code>. Поки поля немає, записати O, N, P і E в описі історії з позначкою «розрахунок за SP» для 10 історій.</li>
-<li>Терміни (due date або дати спринту) взяти з <a href="s4-14.html">календарного плану</a>.</li>
-<li>Записати Jira-ключі в <code>jira.md</code>, розділ 4, замість «<em>не створено</em>».</li>
-</ol>
-<p>Статус лишається <code>todo</code>: без доступу до Jira ці кроки не виконати з репозиторію.</p>
-
+<h2>Оцінки й терміни в Jira</h2>
+<p>У проєкті ROZ кожна з 15 історій має Story Points, оцінку (Original Estimate) і термін (due date). Оцінка — PERT-значення E в годинах з <a href="s4-13.html">таблиці естимацій</a>.</p>
+<h2>Що внесено</h2>
+<table>
+<thead>
+<tr>
+<th>Поле Jira</th>
+<th>Значення</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Story Points</td>
+<td>3, 5 або 8; разом 91 SP</td>
+<td>беклог, <a href="s3-18.html">s3-18</a></td>
+</tr>
+<tr>
+<td>Original Estimate</td>
+<td>PERT E в годинах; сума по історіях — 148.7 год</td>
+<td><a href="s4-13.html">s4-13</a></td>
+</tr>
+<tr>
+<td>Термін (due date)</td>
+<td>заповнено для кожної історії</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Епік</td>
+<td>прив'язка до E-01…E-07</td>
+<td><a href="s3-22.html">s3-22</a></td>
+</tr>
+</tbody>
+</table>
+<p>Історії мають ключі ROZ-8…ROZ-22; проєкт і дошка — <a href="https://chnu-team-trvos159.atlassian.net/jira/software/c/projects/ROZ/boards/3">ROZ, дошка 3</a>. Timeline з епіками — <a href="s2-24.html">s2-24</a>.</p>
   </article>
 </main>
 <nav class="ip-foot" aria-label="Перехід між пунктами">
