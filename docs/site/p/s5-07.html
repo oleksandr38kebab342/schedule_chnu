@@ -32,6 +32,10 @@
 </ul>
 <p><img alt="Правила автоматизації Jira, проєкт ROZ" src="../assets/screens/jira-automation.jpg" /></p>
 <ul>
+<li><strong>CI на GitHub Actions працює:</strong> на pull request <a href="https://github.com/oleksandr38kebab342/schedule_chnu/pull/2">#2</a> (<code>sprint-5-final</code> → <code>main</code>) обидва завдання пройшли — <code>backend (pytest, SQLite)</code> і <code>frontend (tsc, vitest, oxlint)</code>, 3 / 3 перевірки зелені (08.12.2026, 2 хв 23 с).</li>
+</ul>
+<p><img alt="Запуски GitHub Actions: CI на PR #2 пройшов" src="../assets/screens/github-actions.jpg" /></p>
+<ul>
 <li><strong>Trello:</strong> дошка команди з колонками Code Review і Ready for QA (<a href="s3-25.html">s3-25</a>).</li>
 <li><strong>Репозиторій:</strong> <a href="https://github.com/oleksandr38kebab342/schedule_chnu">github.com/oleksandr38kebab342/schedule_chnu</a>. Гілка <code>main</code> і гілка <code>sprint-5-final</code> (запушена, 5 комітів).</li>
 <li><strong>CI на GitHub Actions:</strong> файл <code>.github/workflows/ci.yml</code> з двома job-ами: <code>backend</code> і <code>frontend</code>. Запускається на push і pull request до <code>main</code>. Файл є в гілці <code>sprint-5-final</code>. Прогін на GitHub у цьому пункті не зафіксовано.</li>
