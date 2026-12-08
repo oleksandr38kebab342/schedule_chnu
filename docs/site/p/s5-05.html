@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контроль вартості: аналіз освоєного обсягу · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-05" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 5 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Шаблон / таблиця</p>
+    <h1>Контроль вартості: аналіз освоєного обсягу</h1>
+    <p class="ip-task">Завдання Лаби 7- Контроль вартості: аналіз освоєного обсягу</p>
+    <div class="ip-meta"><span class="ip-status ip-status--partial">Частково</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Контрольна дата і метод</h2>
+<p>Контрольна дата — <strong>18.11.2026</strong>, кінець Спринту 4. Це остання дата, на яку є записані статуси (звіти, <a href="../backlog.html#planning">беклог</a>). Спринт 5 у розрахунок не входить. BAC, WP і години — з <a href="s5-04.html">s5-04</a>, без резерву. Історії рахуються за PERT (15 історій), допоміжні WP — за оцінкою.</p>
+<pre><code class="language-text">BAC  = Σ вартість WP (без резерву)                      = 149 501 грн
+PV   = Σ BAC_i × частка WP_i, запланована до контрольної дати
+EV   = Σ BAC_i × фактична готовність WP_i               (освоєна вартість)
+AC   = фактичні витрати (табеля немає — розрахунок за припущенням)
+SV   = EV − PV            SPI = EV / PV
+CV   = EV − AC            CPI = EV / AC
+EAC  = BAC / CPI          ETC = EAC − AC        VAC = BAC − EAC
+</code></pre>
+<h2>PV і EV по Work Packages</h2>
+<p><a class="tpl-download" href="../templates/evm-control.csv">Завантажити шаблон (CSV)</a></p>
+<table>
+<thead>
+<tr>
+<th>WP</th>
+<th style="text-align: right;">BAC, грн</th>
+<th style="text-align: right;">План до 18.11, %</th>
+<th style="text-align: right;">PV, грн</th>
+<th style="text-align: right;">Готовність, %</th>
+<th style="text-align: right;">EV, грн</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WP-01…WP-07 (історії E-01…E-07)</td>
+<td style="text-align: right;">55 751</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">55 751</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">55 751</td>
+</tr>
+<tr>
+<td>WP-08 Управління проєктом</td>
+<td style="text-align: right;">24 000</td>
+<td style="text-align: right;">83</td>
+<td style="text-align: right;">20 000</td>
+<td style="text-align: right;">75</td>
+<td style="text-align: right;">18 000</td>
+</tr>
+<tr>
+<td>WP-09 Аналіз, вимоги, тест-план</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">16 200</td>
+<td style="text-align: right;">90</td>
+<td style="text-align: right;">16 200</td>
+</tr>
+<tr>
+<td>WP-10 Дизайн і прототип</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18 000</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">18 000</td>
+</tr>
+<tr>
+<td>WP-11 Тестування</td>
+<td style="text-align: right;">15 000</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">10 500</td>
+<td style="text-align: right;">80</td>
+<td style="text-align: right;">12 000</td>
+</tr>
+<tr>
+<td>WP-12 Інфраструктура</td>
+<td style="text-align: right;">11 250</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">5 625</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">11 250</td>
+</tr>
+<tr>
+<td>WP-13 Документація</td>
+<td style="text-align: right;">7 500</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">5 250</td>
+<td style="text-align: right;">70</td>
+<td style="text-align: right;">5 250</td>
+</tr>
+<tr>
+<td><strong>Разом</strong></td>
+<td style="text-align: right;"><strong>149 501</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>131 326</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>136 451</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Історії (100 %).</strong> Усі 15 історій у <a href="../backlog.html#stories">беклозі</a> мають статус «Готово», тому їхня готовність 100 %. Їхній BAC — 55 751 грн, тобто 148.7 год PERT × 375 грн/год (з округленням по WP).</p>
+<p><strong>Допоміжні WP.</strong> Частки плану й готовності — <strong>ПРИПУЩЕННЯ</strong>, виведені з джерел:</p>
+<ul>
+<li>WP-08: Jira і Trello не створювалися, решта управління є (план спринтів, ризики, RACI, журнал змін). Готовність 75 %.</li>
+<li>WP-09: вимоги, персони, беклог, тест-план v1 і RTM є. Готовність 90 %.</li>
+<li>WP-10: дизайн, UI kit, прототип і перевірка mobile зроблені. Готовність 100 %.</li>
+<li>WP-11: тест-кейси passed, автотести є (535 і 85), ручні E2E-сценарії не автоматизовані. Готовність 80 %.</li>
+<li>WP-12: 4 контейнери healthy (на 18.11), Docker-стек готовий. Готовність 100 %.</li>
+<li>WP-13: документація спринтів 0–4 є, спринт 5 у роботі. Готовність 70 %.</li>
+</ul>
+<p><strong>Графік освоєння (план по спринтах, ПРИПУЩЕННЯ):</strong></p>
+<table>
+<thead>
+<tr>
+<th>WP</th>
+<th style="text-align: right;">Sp 0</th>
+<th style="text-align: right;">Sp 1</th>
+<th style="text-align: right;">Sp 2</th>
+<th style="text-align: right;">Sp 3</th>
+<th style="text-align: right;">Sp 4</th>
+<th style="text-align: right;">Sp 5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Історії WP-01…WP-07</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">WP-01, WP-02 (US-01…US-04)</td>
+<td style="text-align: right;">WP-03 (US-05)</td>
+<td style="text-align: right;">WP-04…WP-07 (US-06…US-15)</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>WP-08</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+<td style="text-align: right;">16.7</td>
+</tr>
+<tr>
+<td>WP-09</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr>
+<td>WP-10</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>WP-11</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr>
+<td>WP-12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">50</td>
+<td style="text-align: right;">50</td>
+</tr>
+<tr>
+<td>WP-13</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">15</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">30</td>
+</tr>
+</tbody>
+</table>
+<p>Числа в таблиці — відсотки від вартості WP. Для історій PV рахується за спринтом у беклозі (історії за спринтами — з <a href="../backlog.html#planning">беклогу</a>).</p>
+<h2>Результат на 18.11.2026</h2>
+<table>
+<thead>
+<tr>
+<th>Показник</th>
+<th>Значення</th>
+<th>Пояснення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PV</td>
+<td>131 326 грн</td>
+<td>вартість, яку мали освоїти до 18.11</td>
+</tr>
+<tr>
+<td>EV</td>
+<td>136 451 грн</td>
+<td>вартість, яку освоєно</td>
+</tr>
+<tr>
+<td>SV = EV − PV</td>
+<td>+5 125 грн</td>
+<td>попереду плану</td>
+</tr>
+<tr>
+<td>SPI = EV / PV</td>
+<td>1,04</td>
+<td>відхилення в межах точності припущень</td>
+</tr>
+<tr>
+<td>AC</td>
+<td>немає даних</td>
+<td>табеля немає, нижче розрахунок за припущенням AC = EV</td>
+</tr>
+<tr>
+<td>CV</td>
+<td>0 грн (припущення)</td>
+<td></td>
+</tr>
+<tr>
+<td>CPI</td>
+<td>1,00 (припущення)</td>
+<td></td>
+</tr>
+<tr>
+<td>EAC = BAC / CPI</td>
+<td>149 501 грн (припущення)</td>
+<td>прогноз збігається з BAC</td>
+</tr>
+<tr>
+<td>ETC = EAC − AC</td>
+<td>13 050 грн</td>
+<td>залишок до завершення</td>
+</tr>
+<tr>
+<td>VAC = BAC − EAC</td>
+<td>0 грн</td>
+<td>перевитрати немає</td>
+</tr>
+</tbody>
+</table>
+<p>SPI 1,04 не доводить випередження графіка. Значну частину дає WP-12: Docker уже готовий, хоча за планом частина його робіт припадала на спринт 5.</p>
+<h2>Чутливість до фактичних витрат</h2>
+<p>Фактичні витрати невідомі. Тому показано, як змінюються показники, якщо AC перевищить освоєний обсяг.</p>
+<table>
+<thead>
+<tr>
+<th>AC відносно EV</th>
+<th style="text-align: right;">AC, грн</th>
+<th style="text-align: right;">CPI</th>
+<th style="text-align: right;">EAC, грн</th>
+<th style="text-align: right;">VAC, грн</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,00 (базово)</td>
+<td style="text-align: right;">136 451</td>
+<td style="text-align: right;">1,00</td>
+<td style="text-align: right;">149 501</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1,10</td>
+<td style="text-align: right;">150 096</td>
+<td style="text-align: right;">0,91</td>
+<td style="text-align: right;">164 451</td>
+<td style="text-align: right;">−14 950</td>
+</tr>
+<tr>
+<td>1,20</td>
+<td style="text-align: right;">163 741</td>
+<td style="text-align: right;">0,83</td>
+<td style="text-align: right;">179 401</td>
+<td style="text-align: right;">−29 900</td>
+</tr>
+</tbody>
+</table>
+<p>Резерв 10 % (14 950 грн) покриває перевитрату до +10 % від освоєного обсягу. При +20 % прогноз виходить за межі резерву.</p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-04.html" rel="prev" title="Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Обчислити бюджет проєкту на основі підходу Work Packages (для MVP версії)</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-05" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-06.html" rel="next" title="Модель оплати, грошовий потік, окупність"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Модель оплати, грошовий потік, окупність</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

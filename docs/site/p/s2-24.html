@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити… · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-24" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 24 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Jira / трекер</p>
+    <h1>Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити…</h1>
+    <p class="ip-task">Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити декомпозицію вимог: епіки, історії користувача, додати інші елементи беклогу (дослідницькі, нефункціональні), запустити перший спринт розробки - PM, BA, тестувальник</p>
+    <div class="ip-meta"><span class="ip-status ip-status--partial">Частково</span><span>PM, BA, тестувальник</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Roadmap (Timeline) і декомпозиція в Jira не створені. Підготовлено мапінг: епіки E-01…E-07, історії US-01…US-15 з пріоритетами й оцінками, релізи MVP-1…MVP-6 і прив'язка до спринтів. Це основа для переносу в Jira, а не сама дорожня карта.</p>
+<h2>Мапінг епіків</h2>
+<table>
+<thead>
+<tr>
+<th>Епік</th>
+<th>Історії</th>
+<th>Реліз</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01 Довідники та структура університету</td>
+<td>US-01…US-03</td>
+<td>MVP-1</td>
+</tr>
+<tr>
+<td>E-02 Академічний календар і тижні</td>
+<td>US-04</td>
+<td>MVP-2</td>
+</tr>
+<tr>
+<td>E-03 Ядро розкладу</td>
+<td>US-05</td>
+<td>MVP-3</td>
+</tr>
+<tr>
+<td>E-04 Конфлікти, override, аудит</td>
+<td>US-06…US-08</td>
+<td>MVP-4</td>
+</tr>
+<tr>
+<td>E-05 Публічний перегляд і мобільний</td>
+<td>US-09…US-11</td>
+<td>MVP-3 / MVP-5</td>
+</tr>
+<tr>
+<td>E-06 Excel-експорт</td>
+<td>US-12</td>
+<td>MVP-6</td>
+</tr>
+<tr>
+<td>E-07 Адміністрування та безпека</td>
+<td>US-13…US-15</td>
+<td>MVP-1 / MVP-4</td>
+</tr>
+</tbody>
+</table>
+<p>Прив'язка історій до спринтів береться з беклогу (<code>backlog.md</code>, розділ 2). У <code>jira.md</code> (розділ 5) US-09 стоїть у спринті 3, а в беклозі й CSV — у спринті 4; тут взято беклог.</p>
+<h2>Що бракує для повного беклогу</h2>
+<ul>
+<li>У CSV є лише епіки й історії. NFR-елементи беклогу (<code>backlog.md</code>, розділ 8) і дослідницькі задачі (UI kit, вибір інструментів) до CSV не додано. Вони потрібні для пункту про нефункціональні та дослідницькі елементи.</li>
+<li>Roadmap створюється в Jira після епіків: Timeline будується з епіків і їхніх дат.</li>
+</ul>
+<h2>Кроки</h2>
+<ol>
+<li>Створити епіки E-01…E-07 з CSV.</li>
+<li>Створити історії US-01…US-15 і заповнити Summary, Description, Acceptance Criteria, Story Points, Epic, Priority.</li>
+<li>Перенести user story map з <code>product-vision.html</code>: активності стають епіками, кроки — історіями.</li>
+<li>Відкрити Roadmap (Timeline), показати епіки за релізами MVP-1…MVP-6.</li>
+<li>Додати нефункціональні і дослідницькі елементи беклогу.</li>
+<li>Створити спринт з поточними датами, додати в нього перші історії й натиснути «Start sprint». Назви спринтів курсу можна використати, але дати мають бути поточні.</li>
+</ol>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-23.html" rel="prev" title="Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного…</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-24" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-25.html" rel="next" title="Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма:…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Впровадження цінностей та артефактів Scrum в проєкти (Jira плюс вільна форма:…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

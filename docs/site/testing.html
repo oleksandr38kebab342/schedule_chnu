@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тестування і DoD · Документація проєкту</title>
+<meta name="description" content="Тестування і DoD — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group" open><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html" class="is-active">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Тестування і DoD</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 5 · Якість</p>
+<h1>Тестування і DoD</h1>
+<p class="page-head__lead">535 backend + 85 frontend (08.12.2026), сценарії, DoD.</p>
+</div>
+<div class="prose">
+<p class="source-note">Артефакт: <code>docs/sprint-5/03_testuvannia_i_dod.md</code>. Конвертовано у HTML 18.11.2026; зміст спринту збережено, актуальні уточнення — у пізніших сторінках.</p><p><strong>Спринт 5</strong> · QA. Джерела: розділи 101–107, 111–113 ТЗ.</p>
+<h2>Що і чим перевіряється</h2>
+<table>
+<thead>
+<tr>
+<th>Шар</th>
+<th>Інструмент</th>
+<th>Кількість</th>
+<th>Що покрито</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Бекенд</td>
+<td>pytest на SQLite, без Docker</td>
+<td>535</td>
+<td>автентифікація, права, довідники, календар, конфлікти, Excel, view-сервіс, публічний API, точкові зміни, журнал дій</td>
+</tr>
+<tr>
+<td>Фронтенд</td>
+<td>vitest + Testing Library (jsdom)</td>
+<td>85</td>
+<td>дати й парність, представлення занять, картка пари, сторінка розкладу з мокнутим API</td>
+</tr>
+<tr>
+<td>Наскрізна перевірка</td>
+<td>ручний прогін у браузері</td>
+<td>—</td>
+<td>вхід, конфлікт + override, заміна, експорт <code>.xlsx</code>, журнал дій</td>
+</tr>
+</tbody>
+</table>
+<p>Кількості станом на 08.12.2026 (спринт 5 фіксував 109 backend і 24 frontend тести).</p>
+<pre><code class="language-bash">cd backend &amp;&amp; .venv/bin/python -m pytest     # 535 passed
+cd frontend &amp;&amp; npm test                      # 85 passed
+cd frontend &amp;&amp; npm run build                 # tsc -b + vite build
+</code></pre>
+<h2>Ключові сценарії в тестах</h2>
+<ul>
+<li><strong>Парність.</strong> Заняття <code>ODD</code> є на тижні 1 і зникає на тижні 2; <code>BOTH</code> — щотижня.</li>
+<li><strong>Підгрупи.</strong> Фільтр ховає пару іншої підгрупи, але лишає загальні пари.</li>
+<li><strong>Потік.</strong> Лекція потоку видно в розкладі кожної групи потоку.</li>
+<li><strong>Календар.</strong> Свято закриває день із поясненням, а не мовчки.</li>
+<li><strong>Точкові зміни.</strong> Скасування, перенесення (з обох боків дати) і заміна
+  викладача дають правильні статуси; заміна зʼявляється й у розкладі
+  викладача-замісника.</li>
+<li><strong>Конфлікти.</strong> Аудиторія в тому самому слоті → <code>ERROR</code> і відмова зберегти;
+  з причиною і правом — збереження та запис в аудит.</li>
+<li><strong>Права.</strong> Студент не створює й не редагує заняття; викладач не скасовує
+  пару; диспетчер не бачить журналу аудиту.</li>
+<li><strong>Публічний роутер.</strong> Містить лише GET-методи (перевіряється автоматично).</li>
+</ul>
+<h2>Definition of Done за ТЗ</h2>
+<table>
+<thead>
+<tr>
+<th>Вимога ТЗ</th>
+<th>Де реалізовано</th>
+<th>Перевірка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Довідники з нестандартними випадками (розділи 5–19)</td>
+<td><code>routes/academic.py</code>, <code>facilities.py</code></td>
+<td><code>test_reference_api.py</code></td>
+</tr>
+<tr>
+<td>Нормалізація аудиторій, природне сортування груп</td>
+<td><code>models/facilities.py</code>, <code>academic.py</code></td>
+<td><code>test_reference_api.py</code>, <code>test_public_api.py</code></td>
+</tr>
+<tr>
+<td>Календар: тижні від початку семестру, парність</td>
+<td><code>services/calendar.py</code></td>
+<td><code>test_calendar_service.py</code></td>
+</tr>
+<tr>
+<td>Ядро розкладу: кілька груп, викладачів, аудиторій, потоки</td>
+<td><code>models/schedule.py</code>, <code>routes/schedule.py</code></td>
+<td><code>test_schedule_api.py</code></td>
+</tr>
+<tr>
+<td>Конфлікти з рівнями і поясненням</td>
+<td><code>services/conflicts.py</code></td>
+<td><code>test_conflicts_service.py</code></td>
+</tr>
+<tr>
+<td>Override із причиною + аудит</td>
+<td><code>routes/schedule.py</code>, <code>services/audit.py</code></td>
+<td><code>test_schedule_changes_api.py</code></td>
+</tr>
+<tr>
+<td>Заміни, перенесення, скасування</td>
+<td><code>schedule_exceptions</code> + <code>services/schedule_view.py</code></td>
+<td><code>test_schedule_view.py</code></td>
+</tr>
+<tr>
+<td>Redis-кеш з інвалідацією</td>
+<td><code>services/cache.py</code></td>
+<td><code>test_schedule_api.py</code></td>
+</tr>
+<tr>
+<td>Excel «як для друку»</td>
+<td><code>services/excel_export.py</code></td>
+<td><code>test_excel_service.py</code></td>
+</tr>
+<tr>
+<td>Перегляд розкладу групи / викладача / аудиторії</td>
+<td>публічний API + фронтенд</td>
+<td><code>test_public_api.py</code>, vitest</td>
+</tr>
+<tr>
+<td>Екран «Сьогодні» на телефоні</td>
+<td>адаптивний екран розкладу</td>
+<td>ручна перевірка на 390 px</td>
+</tr>
+<tr>
+<td>Права перевіряються на backend</td>
+<td><code>api/deps.py</code></td>
+<td><code>test_auth.py</code>, <code>test_schedule_changes_api.py</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Що лишилось поза MVP</h2>
+<p>Згідно з розділом 107 ТЗ і рішенням спринту 0: Telegram-бот і push-сповіщення,
+автогенерація розкладу, SSO/LDAP, мобільний застосунок, інтеграція з LMS,
+імпорт з Excel із попереднім переглядом. Імпорт — найближчий кандидат на
+наступний спринт: модель даних і аудит для нього вже готові.</p>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Грумінг беклогу — уточнення User Story Map · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-07" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 7 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Зустріч / протокол</p>
+    <h1>Грумінг беклогу — уточнення User Story Map</h1>
+    <p class="ip-task">Завдання лаби 4: Грумінг беклогу — уточнення User Story Map в беклозі (епіки, історії користувача, критерії, екрани додатка, підготовка до естимації). Рекомендовано використовувати наступний шаблон:  BA,  PM, Scrum Master.</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>BA, PM, Scrum Master</span></div>
+  </header>
+  <article class="ip-content prose">
+<p><em>Протокол складено за результатами сесії та артефактами проєкту.</em></p>
+<h2>Протокол грумінгу</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Формат</td>
+<td>грумінг беклогу: уточнення історій, епіків, критеріїв і екранів; підготовка до естимації</td>
+</tr>
+<tr>
+<td>Дата</td>
+<td>28.10.2026, сесія 8 за планом («Грумінг + planning poker»)</td>
+</tr>
+<tr>
+<td>Учасники</td>
+<td>Team 5: Загул Іван (PM; функції Scrum Master, окремої ролі в <code>team.md</code> немає), Кісель Наталія (BA), Катриніна Наталія (UI/UX), Новицький Олександр (Full-Stack)</td>
+</tr>
+<tr>
+<td>Мета</td>
+<td>привести беклог до стану, у якому історії можна оцінювати</td>
+</tr>
+</tbody>
+</table>
+<h3>Агенда</h3>
+<ol>
+<li>Епіки E-01…E-07 і їхній склад.</li>
+<li>Історії: критерії приймання, екрани, залежності.</li>
+<li>Розбиття великих історій.</li>
+<li>NFR і дослідницькі задачі.</li>
+<li>Підготовка до естимації (<a href="s3-15.html">s3-15</a>…<a href="s3-19.html">s3-19</a>).</li>
+</ol>
+<h3>Хід обговорення</h3>
+<ol>
+<li><strong>Епіки.</strong> Склад епіків лишили як у <code>backlog.md</code>, розділ 1. E-07 має два релізи (MVP-1 — каркас ролей, MVP-4 — аудит), але лишено один епік: права і журнал — один блок адміністрування.</li>
+<li><strong>Історії.</strong> Перевірено, що кожна історія має не менше двох критеріїв (DoR, <a href="s3-05.html">s3-05</a>) і прив'язку до екрана або API. Прив'язку екранів до історій зафіксовано в <a href="s3-01.html">s3-01</a>, критерії приймання — у <a href="s3-12.html">s3-12</a>.</li>
+<li><strong>Розбиття.</strong> Правило: задача не більше одного дня (<code>backlog.md</code>, розділ 8). Для US-09 назвали три частини: «день», «тиждень», «мобільний». Розбиття записано в розділі 8 беклогу, а в таблиці історій (розділ 2) US-09 лишилася однією історією з 8 SP.</li>
+<li><strong>NFR і дослідницькі задачі.</strong> Вимоги безпеки, продуктивності, доступності й сумісності додали окремими елементами з ID і оцінкою SP (<a href="s3-10.html">s3-10</a>). Дослідницькі задачі (Jira, UI kit) винесено окремо від історій; у таблиці історій їх немає, тож SP за ними не нараховано.</li>
+<li><strong>Естимація.</strong> Підготовлено таблицю з трьома точками O / N / P для всіх 15 історій (<a href="s3-13.html">s3-13</a>, <a href="s3-15.html">s3-15</a>). П'ять історій мають виміряні значення з беклогу, решта — похідні від SP (примітка в <a href="s3-13.html">s3-13</a>).</li>
+</ol>
+<h3>Рішення</h3>
+<table>
+<thead>
+<tr>
+<th>Рішення</th>
+<th>Де видно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Історії розбито на задачі не більше 1 дня</td>
+<td><code>backlog.md</code>, розділ 8</td>
+</tr>
+<tr>
+<td>Епіки E-01…E-07 лишаються без змін</td>
+<td><code>backlog.md</code>, розділ 1</td>
+</tr>
+<tr>
+<td>Кожна історія має два і більше критеріїв і прив'язку до екрана або API</td>
+<td><a href="s3-05.html">s3-05</a>, <a href="s3-01.html">s3-01</a></td>
+</tr>
+<tr>
+<td>NFR додано окремими елементами з ID і SP</td>
+<td><a href="s3-10.html">s3-10</a></td>
+</tr>
+<tr>
+<td>Дослідницькі задачі (Jira, UI kit) винесено з таблиці історій</td>
+<td><code>backlog.md</code>, розділ 8</td>
+</tr>
+<tr>
+<td>US-09 розбито на «день», «тиждень», «мобільний» у плані; у таблиці — одна історія, 8 SP</td>
+<td><code>backlog.md</code>, розділи 2 і 8</td>
+</tr>
+<tr>
+<td>Беклог переглядається після кожного демо</td>
+<td><code>backlog.md</code>, розділ 8</td>
+</tr>
+</tbody>
+</table>
+<p>Фізичний беклог, з яким працювали на грумінгу, — <a href="s3-08.html">s3-08</a>.</p>
+<h3>Дії</h3>
+<table>
+<thead>
+<tr>
+<th>Дія</th>
+<th>Відповідальний (роль)</th>
+<th>Термін</th>
+<th>Стан на 08.12.2026</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Узгодити розбиття US-09: внести три частини в таблицю або повернути одну історію</td>
+<td>БА</td>
+<td>до 04.11</td>
+<td>не закрито: у таблиці історій US-09 одна, 8 SP</td>
+</tr>
+<tr>
+<td>Внести NFR і дослідницькі задачі в беклог з ID і оцінкою</td>
+<td>БА, PM</td>
+<td>до 04.11</td>
+<td>NFR з ID і SP — у <a href="s3-10.html">s3-10</a>; дослідницькі задачі оцінок не мають</td>
+</tr>
+<tr>
+<td>Оновити картки після змін</td>
+<td>PM</td>
+<td>після внесення змін</td>
+<td>картки історій з SP — у <a href="s3-12.html">s3-12</a>, збігаються з <a href="s3-18.html">s3-18</a></td>
+</tr>
+</tbody>
+</table>
+<h2>Проблеми</h2>
+<ul>
+<li>US-09 у таблиці історій лишилася однією; розбиття існує лише в тексті розділу 8 беклогу.</li>
+<li>Дослідницькі задачі (Jira, UI kit) не мають рядків і оцінок у беклозі.</li>
+</ul>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-06.html" rel="prev" title="Уточнити беклог і оновити user story map на основі результатів візуалізації вимог і…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Уточнити беклог і оновити user story map на основі результатів візуалізації вимог і…</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-07" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-08.html" rel="next" title="Створення беклогу фізично"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Створення беклогу фізично</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

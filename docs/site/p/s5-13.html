@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development part: deliver increment (result) of current or last development sprint · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-13" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 13 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Розробка</p>
+    <h1>Development part: deliver increment (result) of current or last development sprint</h1>
+    <p class="ip-task">Development part: deliver increment (result) of current or last development sprint - Developers and QA</p>
+    <div class="ip-meta"><span class="ip-status ip-status--partial">Частково</span><span>Developers and QA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Що змінилося 25–26.11</h2>
+<p>Статус «частково»: інкремент є і пройшов перевірки, але в історії git його немає. Робоча версія ще не закомічена (79 змінених і 67 нових записів у <code>git status</code> на 08.12), тож це поточний інкремент, а не звіт з історії git. Зміни стосуються адмінки, експорту, безпеки та даних. Записи в журналі — <a href="s4-12.html">s4-12</a>, CH-07…CH-16.</p>
+<ul>
+<li><strong>Excel «як для друку»:</strong> верхня клітинка пари — непарний тиждень, нижня — парний. Щотижневі й потокові пари об'єднуються. Орієнтація Landscape. Приклад: <a href="../assets/files/rozklad-fmi-priklad.xlsx">rozklad-fmi-priklad.xlsx</a>.</li>
+<li><strong>Швидкість:</strong> індекси БД (міграція 0004) і версійований кеш публічних запитів у Redis.</li>
+<li><strong>Безпека:</strong> <code>token_version</code> (відкликання сесій), bcrypt, відмова стартувати в production з дефолтними секретами, захист від формул Excel, rate limit і CSP у Nginx.</li>
+<li><strong>Ієрархія адміністраторів з областю дії:</strong> суперадмін 100 &gt; головний адмін 80 &gt; адмін факультету 60 &gt; адмін кафедри або диспетчер 40 &gt; викладач 10.</li>
+<li><strong>Захист від помилок видалення:</strong> попередження з наслідками перед видаленням факультету чи кафедри.</li>
+<li><strong>Зміни на дату:</strong> одна зміна основного заняття на дату плюс кілька додаткових пар і перенесень сюди (міграція 0006 — частковий унікальний індекс).</li>
+<li><strong>Адмінка:</strong> пошук у фільтрах і фільтр за факультетом.</li>
+<li><strong>Демо-дані:</strong> 2 факультети, підкафедра, 12 груп, 3 потоки, 60 занять.</li>
+</ul>
+<h2>Що додано 08.12</h2>
+<ul>
+<li><strong>Журнал дій для довідників і користувачів:</strong> зміни факультетів, кафедр, викладачів, груп, підгруп, потоків, дисциплін, типів занять, корпусів, аудиторій, пар, навчальних років, семестрів, календарних винятків, користувачів і призначень ролей пишуться в журнал автоматично, з автором. Хеш пароля не записується, лише позначка «пароль змінено». Виправлено дефект AU-01 (<a href="s4-09.html">s4-09</a>); тести — <code>test_auto_audit.py</code> (4).</li>
+<li><strong>Вкладка «Зміни на дату»</strong> (<code>/changes</code>) у «Керуванні»: група, день тижня, картки пар; «Дії» → «Заміна / перенесення» → «Скасувати», «Заміна» або «Перенести» з причиною. Додаткову пару (<code>ADD</code>) поки можна створити лише через API.</li>
+</ul>
+<h2>Скріншоти</h2>
+<p>Публічний розклад тижня на десктопі:</p>
+<p><img alt="Публічний розклад тижня" src="../assets/screens/public-week.png" /></p>
+<p>Публічний розклад на телефоні:</p>
+<p><img alt="Публічний розклад на телефоні" src="../assets/screens/public-mobile.png" /></p>
+<p>Адмінка, список занять із фільтрами:</p>
+<p><img alt="Адмінка: список занять" src="../assets/screens/admin-schedule.png" /></p>
+<p>Зміни на дату: картки пар вибраного дня з меню «Дії»:</p>
+<p><img alt="Зміни на дату" src="../assets/screens/admin-changes.png" /></p>
+<p>Форма зміни на дату:</p>
+<p><img alt="Форма зміни на дату" src="../assets/screens/admin-change-form.png" /></p>
+<p>Пошук у фільтрах адмінки:</p>
+<p><img alt="Пошук у фільтрах" src="../assets/screens/admin-filter-open.png" /></p>
+<p>Експорт розкладу:</p>
+<p><img alt="Експорт розкладу" src="../assets/screens/admin-export.png" /></p>
+<p>Журнал дій:</p>
+<p><img alt="Журнал дій" src="../assets/screens/admin-audit.png" /></p>
+<h2>Перевірка</h2>
+<p>Перевірено 08.12.2026 на поточній робочій копії:</p>
+<table>
+<thead>
+<tr>
+<th>Перевірка</th>
+<th>Команда</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td><code>python -m pytest</code></td>
+<td>535 passed</td>
+</tr>
+<tr>
+<td>Frontend, тести</td>
+<td><code>npx vitest run</code></td>
+<td>85 passed</td>
+</tr>
+<tr>
+<td>Frontend, типи</td>
+<td><code>npx tsc -b</code></td>
+<td>без помилок</td>
+</tr>
+<tr>
+<td>Frontend, lint</td>
+<td><code>npx oxlint src</code></td>
+<td>0 помилок, 17 попереджень</td>
+</tr>
+</tbody>
+</table>
+<p>Попередження oxlint: 14 × <code>set-state-in-effect</code>, по одному <code>exhaustive-deps</code>, <code>purity</code> і <code>only-export-components</code>, усі в React-компонентах. Вони не блокують збірку, але лишаються в коді.</p>
+<p>Щоб статус став «виконано», потрібно закомітити зміни в гілку з PR (або в <code>main</code>). Коміт матиме реальну дату створення, без підстановки 25–26.11. Це дія команди; у цій сторінці її не виконано.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-12.html" rel="prev" title="Комунікації: матриця комунікацій, робочі домовленості, статус-звіт спринту"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Комунікації: матриця комунікацій, робочі домовленості, статус-звіт спринту</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-13" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-14.html" rel="next" title="Завантажений архів з презентацією"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Завантажений архів з презентацією</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

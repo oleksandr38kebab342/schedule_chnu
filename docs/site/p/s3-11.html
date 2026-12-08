@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sprint Pre-planning meeting (провести) · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-11" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 11 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Зустріч / протокол</p>
+    <h1>Sprint Pre-planning meeting (провести)</h1>
+    <p class="ip-task">Завдання лаби 4: Sprint Pre-planning meeting (провести) - PM, Scrum Master, вся команда</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM, Scrum Master, вся команда</span></div>
+  </header>
+  <article class="ip-content prose">
+<p><em>Протокол складено за результатами сесії та артефактами проєкту.</em></p>
+<h2>Протокол Sprint Pre-planning</h2>
+<p><strong>Формат:</strong> Sprint Pre-planning перед стартом Спринту 3.
+<strong>Дата:</strong> 21.10.2026, «Планування спринту 3», до старту спринту 22.10.2026.
+<strong>Учасники за планом:</strong> PM, БА, QA. За завданням — PM, Scrum Master і вся команда. QA-функції виконують БА, Full-Stack і Team Lead (<code>team.md</code>, розділ 2). Роль Scrum Master не виділено.
+<strong>Мета за <code>backlog.md</code> (розділ 7):</strong> ядро розкладу і беклог.</p>
+<p><strong>Агенда:</strong> sprint goal, обсяг, DoR і DoD, метод оцінювання, ризики.</p>
+<h2>Хід обговорення</h2>
+<ol>
+<li><strong>Sprint goal.</strong> Ціль — «ядро розкладу + беклог». Ядро (US-05) можна було почати, бо довідники й календар Спринту 2 (US-01…US-04) вже були готові. Беклог лишався в цій цілі, бо без нього не було б що оцінювати на грумінгу (28.10).</li>
+<li><strong>Обсяг.</strong> За розділом 7 <code>backlog.md</code> у Спринт 3 входять US-05 і US-09: по 8 SP, разом 16. За таблицею історій (розділ 2) — лише US-05 (8 SP). Розходження записано в <code>s3-08</code>. Для обсягу взято значення розділу 7, бо там прямо названо ключові історії спринту.</li>
+<li><strong>Тривалість.</strong> Два тижні, за графіком курсу (<code>jira.md</code>, розділ 2): 22.10–04.11.</li>
+<li><strong>DoR і DoD як чек-листи.</strong> Мета — зменшити кількість історій, які переходять у наступний спринт незавершеними (журнал рішень, <code>communication.md</code>, 21.10).</li>
+<li><strong>Оцінювання.</strong> Story points за шкалою Фібоначчі (<code>jira.md</code>, розділ 2). Трьохточкова оцінка (O, N, P) — для обговорення ризику; PERT використано як орієнтир.</li>
+<li><strong>Ризики.</strong> R-03 «складність парності й конфліктів» — ймовірність 4, вплив 5, бал 20 (<code>risk-change.md</code>, розділ 1). Тому для US-05 і US-06 заплановано тести на всі комбінації парності й конфліктів (TP-05). R-09 «відсутність Jira-історії» прийнято як ризик.</li>
+</ol>
+<h2>Рішення</h2>
+<table>
+<thead>
+<tr>
+<th>Рішення</th>
+<th>Джерело</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprint goal: «ядро розкладу + беклог». Ключові історії — US-05 і US-09 (за розділом 7)</td>
+<td><code>backlog.md</code>, розділ 7</td>
+</tr>
+<tr>
+<td>Тривалість спринту — 2 тижні</td>
+<td><code>jira.md</code>, розділ 2; графік курсу</td>
+</tr>
+<tr>
+<td>DoR і DoD як чек-листи</td>
+<td><code>communication.md</code>, журнал рішень (21.10)</td>
+</tr>
+<tr>
+<td>Story points за Фібоначчі</td>
+<td><code>jira.md</code>, розділ 2</td>
+</tr>
+<tr>
+<td>Парність і конфлікти — пріоритетний ризик, покривається тестами</td>
+<td><code>risk-change.md</code>, R-03</td>
+</tr>
+<tr>
+<td>Jira заповнюється вперед</td>
+<td><code>jira.md</code>, розділ 1</td>
+</tr>
+</tbody>
+</table>
+<h2>Дії</h2>
+<table>
+<thead>
+<tr>
+<th>Дія</th>
+<th>Відповідальний (роль)</th>
+<th>Строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Записати sprint goal на дошці і в картках</td>
+<td>PM</td>
+<td>21.10</td>
+</tr>
+<tr>
+<td>Перевірити DoR кожної історії перед стартом</td>
+<td>БА</td>
+<td>21.10</td>
+</tr>
+<tr>
+<td>Підготувати тестові сценарії для парності й конфліктів</td>
+<td>QA (БА, Full-Stack)</td>
+<td>до 22.10</td>
+</tr>
+</tbody>
+</table>
+<h2>Проблеми</h2>
+<ul>
+<li>Обсяг спринту в двох джерелах різний: 16 SP за розділом 7 проти 8 SP за таблицею (<code>s3-08</code>).</li>
+<li>Роль Scrum Master не виділено; у протоколі це питання лишається відкритим.</li>
+<li>Залежності й ризики, які обговорювали, у документах записані лише частково (R-03, R-09).</li>
+</ul>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-10.html" rel="prev" title="Задокументувати та додати частину нефункціональних елементів в беклог, які необхідні…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Задокументувати та додати частину нефункціональних елементів в беклог, які необхідні…</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-11" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-12.html" rel="next" title="Оновити беклог в шаблоні Index Card Generator Template (Google Sheets) після проведення…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Оновити беклог в шаблоні Index Card Generator Template (Google Sheets) після проведення…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

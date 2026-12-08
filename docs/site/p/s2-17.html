@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>User journey map · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-17" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 17 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Діаграма</p>
+    <h1>User journey map</h1>
+    <p class="ip-task">Завдання лаби 3: user journey map -  UX-дизайнер, BA, Frontend developer, тестувальник</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>UX-дизайнер, BA, Frontend developer, тестувальник</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Карта подорожі показує два шляхи: студента, який шукає свою пару, і диспетчера, який змінює розклад. Оцінки кроків від 1 до 5 умовні: 5 означає, що крок займає мало зусиль. Вони відображають дизайн-рішення, а не тестування з реальними користувачами.</p>
+<pre class="mermaid">journey
+    title Шлях студента і диспетчера
+    section Студент
+      Відкриває сайт без входу: 5: Студент
+      Обирає групу і підгрупу: 4: Студент
+      Бачить день або тиждень: 5: Студент
+      Бачить поточну пару: 5: Студент
+      Бачить перенесення або скасування: 4: Студент
+    section Диспетчер
+      Входить на сторінку входу: 4: Диспетчер
+      Обирає семестр, поточний першим: 4: Диспетчер
+      Фільтрує список занять: 4: Диспетчер
+      Створює або редагує пару: 3: Диспетчер
+      Бачить конфлікт і виправляє: 2: Диспетчер
+      Скасовує або переносить пару на дату: 4: Диспетчер
+      Експортує Excel: 4: Диспетчер
+</pre>
+<p>Кроки студента відповідають сценарію UC-04: розклад відкривається без входу, а підгрупа визначає, які пари видно. Кроки диспетчера відповідають UC-01…UC-05; скасування чи перенесення на дату робиться у вкладці «Зміни на дату» (UC-03). Найнижча оцінка — виправлення конфлікту: там потрібна або зміна даних, або причина override.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-16.html" rel="prev" title="Sitemap"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Sitemap</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-17" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-18.html" rel="next" title="Деталізовані вайрфрейми сторінок програмного забезпечення MVP-версії продукту"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Деталізовані вайрфрейми сторінок програмного забезпечення MVP-версії продукту</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>

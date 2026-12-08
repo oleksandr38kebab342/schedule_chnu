@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дизайн і прототип · Документація проєкту</title>
+<meta name="description" content="Дизайн і прототип — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group" open><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html" class="is-active">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Дизайн і прототип</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 2 · Дизайн</p>
+<h1>Дизайн і прототип</h1>
+<p class="page-head__lead">Принципи, sitemap, journey, вайрфрейми, UI kit, OOP-дизайн.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Спринт 2–4 · UI/UX + frontend · версія 1.1 · 11.11.2026</strong></p>
+<h2>1. Принципи</h2>
+<ol>
+<li><strong>Академічний, а не SaaS.</strong> Теплий папір, глибокий синій, золотий акцент;
+   заголовки антиквою (Playfair Display), інтерфейс — Manrope, час і номери —
+   JetBrains Mono.</li>
+<li><strong>Спочатку мобільний сценарій «Сьогодні».</strong> Студент має побачити пару за
+   кілька секунд, без входу й без горизонтального скролу.</li>
+<li><strong>Один екран — одна дія.</strong> Адмінка не показує зайвих панелей: список занять,
+   фільтри, форма в діалозі.</li>
+<li><strong>Стан завжди видимий.</strong> Конфлікт, перенесення, скасування, заміна мають
+   текст і колір, а не лише іконку.</li>
+</ol>
+<p><a id="sitemap"></a></p>
+<h2>2. Sitemap і навігація</h2>
+<pre><code class="language-text">Публічна частина
+  /                         розклад: день / тиждень
+    група / викладач / аудиторія
+    підгрупа
+    «Сьогодні»
+
+Службова частина
+  /login                    вхід
+  /dispatcher               Керування → Заняття
+  /data                     Викладачі · дзвінки
+  /groups                   Групи
+  /departments              Кафедри
+  /users                    Користувачі (персонал)
+  /semester                 Семестри
+  /export                   Excel
+  /audit                    Журнал дій
+</code></pre>
+<p>Головна навігація: <strong>Розклад · Керування · Експорт · Журнал дій</strong>. У
+«Керуванні» — підвкладки; вони прокручуються на телефоні, активна підсвічується.</p>
+<p><a id="journey"></a></p>
+<h2>3. User journey</h2>
+<table>
+<thead>
+<tr>
+<th>Крок</th>
+<th>Студент</th>
+<th>Диспетчер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Відкриває сайт</td>
+<td>Входить у <code>/login</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Обирає групу / підгрупу</td>
+<td>Обирає семестр (поточний перший)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Бачить день або тиждень</td>
+<td>Фільтрує список занять</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Бачить поточну пару</td>
+<td>Створює/редагує пару</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Бачить перенесення/скасування</td>
+<td>Бачить конфлікт, виправляє</td>
+</tr>
+<tr>
+<td>6</td>
+<td>—</td>
+<td>Експортує Excel</td>
+</tr>
+</tbody>
+</table>
+<p><a id="wireframes"></a></p>
+<h2>4. Вайрфрейми</h2>
+<p>Інтерактивні вайрфрейми спринту 1: <a href="../sprint-1/06_wireframes.html">відкрити окрему сторінку</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Екран</th>
+<th>Що показує</th>
+<th>Рішення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Публічний розклад</td>
+<td>вибір групи, дні, картки пар</td>
+<td>день за замовчуванням, тиждень — перемикач</td>
+</tr>
+<tr>
+<td>Мобільний «Сьогодні»</td>
+<td>картки замість таблиці</td>
+<td>вертикальний список, великі тап-зони</td>
+</tr>
+<tr>
+<td>Адмін-список занять</td>
+<td>семестр + фільтри + таблиця</td>
+<td>список замість календарної сітки</td>
+</tr>
+<tr>
+<td>Форма заняття</td>
+<td>дисципліна, тип, аудиторія, ресурси</td>
+<td>чипи з пошуком замість <code>&lt;select multiple&gt;</code></td>
+</tr>
+<tr>
+<td>Семестр</td>
+<td>дати, парність</td>
+<td>день/місяць/рік + «стандартні дати»</td>
+</tr>
+<tr>
+<td>Користувачі</td>
+<td>персонал і ролі</td>
+<td>ролі під email; студентські акаунти приховані</td>
+</tr>
+</tbody>
+</table>
+<p><a id="uikit"></a></p>
+<h2>5. UI kit і дизайн-система</h2>
+<p>Токени — у <code>frontend/src/styles/tokens.css</code>; деталі — у
+<a href="design-system.html">дизайн-системі</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Токен</th>
+<th>Значення / роль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--bg</code>, <code>--surface</code>, <code>--surface-2</code></td>
+<td>теплий папір, картки, вкладені блоки</td>
+</tr>
+<tr>
+<td><code>--text</code>, <code>--text-soft</code>, <code>--text-faint</code></td>
+<td>три рівні тексту</td>
+</tr>
+<tr>
+<td><code>--primary</code>, <code>--primary-soft</code></td>
+<td>головна дія, активний день</td>
+</tr>
+<tr>
+<td><code>--gold</code>, <code>--gold-soft</code></td>
+<td>акцент, «сьогодні»</td>
+</tr>
+<tr>
+<td><code>--type-lec/lab/pract/elect</code></td>
+<td>кольори типів занять</td>
+</tr>
+<tr>
+<td><code>--success/warning/danger</code></td>
+<td>зараз іде / перенесення / скасування</td>
+</tr>
+<tr>
+<td><code>--fs-*</code>, <code>--sp-*</code>, <code>--r-*</code></td>
+<td>шість розмірів, крок 4/8, радіуси</td>
+</tr>
+</tbody>
+</table>
+<p>Компоненти: кнопки (primary/soft/ghost/danger), поля, селекти, чипи, бейджі,
+картки пар, таблиця занять, діалоги, меню «Дії», порожні стани, скелетони.</p>
+<p><a id="oop"></a></p>
+<h2>6. Об'єктно-орієнтований дизайн сторінки</h2>
+<p>Сторінка розкладу будується як композиція об'єктів:</p>
+<pre><code class="language-text">SchedulePage
+ ├── TargetPicker        (група / викладач / аудиторія)
+ ├── WeekStrip           (дні, кількість пар)
+ ├── DayScope / WeekScope
+ │    └── LessonCard     (час, дисципліна, тип, викладач, аудиторія)
+ └── Sidebar
+      ├── WeekBadge
+      └── LessonTypeLegend
+</code></pre>
+<p>Кожен компонент має власний стан/пропси й не знає про API; дані приходять із
+<code>SchedulePage</code>. Це дозволяє тестувати картку пари окремо.</p>
+<p><a id="prototype"></a></p>
+<h2>7. Прототип і адаптивність</h2>
+<ul>
+<li>Інтерактивний прототип — SPA в <code>frontend/</code>; доступний на
+  <code>http://localhost:5180</code>.</li>
+<li>Breakpoints: 640 / 900 / 1100 px; таблиця занять на телефоні стає картками.</li>
+<li>Мінімальна тап-зона — 40 px; фокус видимий; контраст перевірено в обох темах.</li>
+<li>Тема світла/темна/системна; вибір у <code>localStorage</code> (<code>rozklad.theme</code>).</li>
+</ul>
+<h2>8. Скріншоти</h2>
+<p><img alt="Публічний розклад" src="assets/public-schedule.png" /></p>
+<p><img alt="Адмін-список занять" src="assets/admin-list.png" /></p>
+<p><img alt="Користувачі: ролі під email" src="assets/users.png" /></p>
+<p><img alt="Семестр: день / місяць / рік" src="assets/semester.png" /></p>
+<blockquote>
+<p>Скріншоти знято з демо-даних; імена й аудиторії вигадані.</p>
+</blockquote>
+<h2>9. Що покращено за фідбеком</h2>
+<table>
+<thead>
+<tr>
+<th>Було</th>
+<th>Стало</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ролі в окремій колонці посередині</td>
+<td>ролі під email</td>
+<td>візуально «криво», багато порожнього місця</td>
+</tr>
+<tr>
+<td>студентські акаунти в адмінці</td>
+<td>приховані, роль «Студент» не пропонується</td>
+<td>адмінка — для персоналу</td>
+</tr>
+<tr>
+<td>нативний календар поверх діалогу</td>
+<td>день / місяць / рік + стандартні дати</td>
+<td>обрізані поля, незручний вибір</td>
+</tr>
+<tr>
+<td>курс групи вручну</td>
+<td>з назви (124 → 1, 224 → 2)</td>
+<td>дублювання даних</td>
+</tr>
+<tr>
+<td>календарна сітка в адмінці</td>
+<td>список із фільтрами</td>
+<td>швидший пошук і редагування</td>
+</tr>
+</tbody>
+</table>
+<h2>10. UI/UX-аудит (18.11.2026)</h2>
+<p>Перевірено з UI/UX-чек-листом і реальними розмірами:</p>
+<table>
+<thead>
+<tr>
+<th>Перевірка</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Публічний розклад 1440×900 / 390×844</td>
+<td>немає обрізання, горизонтального скролу чи накладань</td>
+</tr>
+<tr>
+<td>Контраст тексту (світла/темна тема)</td>
+<td>базові рівні витримані; повний WCAG-аудит не проводився</td>
+</tr>
+<tr>
+<td>Іконки</td>
+<td>SVG, без emoji; розміри токенізовані</td>
+</tr>
+<tr>
+<td>Фокус</td>
+<td><code>:focus-visible</code> для полів, кнопок, навігації</td>
+</tr>
+<tr>
+<td>Touch targets</td>
+<td>на mobile піднято до 44×44 для іконок, дій і табличних кнопок</td>
+</tr>
+<tr>
+<td>Довгий список</td>
+<td>адмін-список обмежено 25 записами на сторінку + пагінація</td>
+</tr>
+<tr>
+<td>Дати семестру</td>
+<td>на 390 px рік більше не обрізається (<code>2027</code>, а не <code>202:</code>)</td>
+</tr>
+<tr>
+<td>Ролі</td>
+<td>під email; на mobile дії vertical, імʼя не переноситься на два рядки</td>
+</tr>
+<tr>
+<td>Мобільна навігація</td>
+<td>підвкладки прокручуються; меню дій — нижня панель</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Що ще не автоматизовано:</strong> повний keyboard/screen-reader прогін, E2E
+Playwright/Cypress, навантажувальне тестування та аудит усіх сторінок на
+планшеті. Це зафіксовано як обмеження, а не «перевірено все».</p>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Додавання оцінок і термінів в Jira · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-15" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 15 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Jira / трекер</p>
+    <h1>Додавання оцінок і термінів в Jira</h1>
+    <p class="ip-task">Завдання Лаб 6: Додавання оцінок і термінів в Jira - PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--todo">Не виконано</span><span>PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Стан</h2>
+<p>Оцінки й терміни в Jira Software Cloud не внесено. Епіки й історії в Jira не створено, Jira-ключів немає (<code>jira.md</code>, розділ 4: «<em>не створено</em>»).</p>
+<h2>Що вже підготовлено</h2>
+<ul>
+<li>Мапінг епіків, історій і спринтів: <code>jira.md</code>, розділи 4–5.</li>
+<li>CSV для імпорту <a href="../assets/jira-backlog.csv">jira-backlog.csv</a>: 7 епіків і 15 історій. У рядках історій є Story Points (SP), Sprint і Acceptance Criteria. Дат створення в CSV немає.</li>
+<li>SP — з беклогу. O, N, P у CSV немає, бо Jira не має стандартного поля під ці оцінки.</li>
+<li>Оцінки для внесення: E і σ для всіх 15 історій — у <a href="s4-03.html">s4-03</a> (E = 148.7 год, σ проєкту = 5.71). Для 10 історій O, N, P виведено з SP, тому їх варто позначити в описі як розрахункові.</li>
+</ul>
+<h2>Кроки, щоб зробити вперед</h2>
+<ol>
+<li>Створити Company-managed Scrum-проєкт <code>ROZ</code> (<code>jira.md</code>, розділ 2). Тип Team-managed не брати.</li>
+<li>Імпортувати CSV з <code>assets/jira-backlog.csv</code>. Перевірити, що SP, Sprint і Acceptance Criteria потрапили у відповідні поля.</li>
+<li>Вирішити, де зберігати O, N, P: окреме custom field або опис історії. Рішення записати в <code>jira.md</code>. Поки поля немає, записати O, N, P і E в описі історії з позначкою «розрахунок за SP» для 10 історій.</li>
+<li>Терміни (due date або дати спринту) взяти з <a href="s4-14.html">календарного плану</a>.</li>
+<li>Записати Jira-ключі в <code>jira.md</code>, розділ 4, замість «<em>не створено</em>».</li>
+</ol>
+<p>Статус лишається <code>todo</code>: без доступу до Jira ці кроки не виконати з репозиторію.</p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-14.html" rel="prev" title="Створення календарного плану проєкту"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Створення календарного плану проєкту</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-15" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-16.html" rel="next" title="План управління ресурсами"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">План управління ресурсами</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

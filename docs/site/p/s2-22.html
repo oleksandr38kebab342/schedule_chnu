@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність, яка… · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-22" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 22 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Дизайн / макет</p>
+    <h1>Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність, яка…</h1>
+    <p class="ip-task">Завдання лаби 3: Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність, яка необхідна для перших спринтів  UI-дизайнер, BA, тестувальник</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>UI-дизайнер, BA, тестувальник</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Прототип MVP — це сам робочий застосунок у <code>frontend/</code> (React, Vite, TypeScript), який підіймається на <code>http://localhost:5180</code> через Docker Compose. Інтерактивність потрібна для перших спринтів: вона працює на реальних даних API, а не на макетних клацаннях.</p>
+<p>Що інтерактивно:</p>
+<ul>
+<li><strong>Публічний розклад.</strong> Вибір групи, викладача або аудиторії (<code>Picker</code>); перемикач «День / Тиждень» (<code>Segmented</code>); стрілки переходу за режимом; повернення до сьогодні. Стан зберігається в адресі, тож посилання відкривається з тим самим розкладом.</li>
+<li><strong>Адмінка занять.</strong> Пошук і фільтри списку працюють без перезавантаження (див. скріншот нижче).</li>
+<li><strong>Форма заняття.</strong> Конфлікти показуються людською мовою. Якщо є <code>ERROR</code>, кнопка збереження неактивна, поки користувач без права override або без причини. Право перевіряється у <code>can('schedule.override_conflict')</code>.</li>
+<li><strong>Зміни на дату</strong> (<code>/changes</code>). Диспетчер обирає семестр, групу і день тижня, у картці пари відкриває «Дії» → «Заміна / перенесення» і обирає «Скасувати», «Заміна» або «Перенести»; причину можна вказати, вона зберігається в журналі дій і показується студентам. Додаткова пара (<code>ADD</code>) у формі не передбачена, лише через API.</li>
+<li><strong>Видалення факультету або кафедри.</strong> Перед підтвердженням діалог показує наслідки (<code>DeleteImpactDialog</code>).</li>
+<li><strong>Тема.</strong> Світла, темна або системна; вибір зберігається у <code>localStorage</code>.</li>
+</ul>
+<p><img alt="Пошук у фільтрі адмінки" src="../assets/screens/admin-filter-open.png" /></p>
+<p><img alt="Форма зміни на дату" src="../assets/screens/admin-change-form.png" /></p>
+<p>Обмеження: автоматичних E2E-тестів (Playwright, Cypress) немає, а повний прогін з клавіатурою і screen reader не виконано (<code>design.md</code>, розділ 10). Прототип — це застосунок, а не окремий клікабельний макет у Figma.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-21.html" rel="prev" title="Мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту, які…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Мокапи або готовий дизайн декількох сторінок застосунку MVP-версії продукту, які…</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-22" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-23.html" rel="next" title="Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

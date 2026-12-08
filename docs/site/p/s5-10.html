@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Моніторинг і контроль: звіти Jira, аналіз відхилень за розкладом, вартістю, якістю,… · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-10" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 10 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Документ</p>
+    <h1>Моніторинг і контроль: звіти Jira, аналіз відхилень за розкладом, вартістю, якістю,…</h1>
+    <p class="ip-task">Завдання Лаби 7 - Моніторинг і контроль: звіти Jira, аналіз відхилень за розкладом, вартістю, якістю, ризиками; журнал проблем; запити на зміни</p>
+    <div class="ip-meta"><span class="ip-status ip-status--partial">Частково</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Звіти Jira</h2>
+<p>Звітів Jira немає: Jira-проєкт не створювався, тому й звітів про спринти з неї немає. Замість них нижче — звіти з документів репозиторію. Дані звірено 08.12.2026.</p>
+<h2>Відхилення за розкладом</h2>
+<p>Планові задачі й виконані за спринтами (<a href="../reporting.html">звіти</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Спринт</th>
+<th style="text-align: right;">Задач за планом</th>
+<th style="text-align: right;">Виконано</th>
+<th style="text-align: right;">Відхилення</th>
+<th>Примітка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 (у складі 1)</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0</td>
+<td></td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">11</td>
+<td style="text-align: right;">−1</td>
+<td>інтерв'ю частково, відповідей замовника немає</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">26</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">−2</td>
+<td>Jira і Confluence позначено частково</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">−1</td>
+<td>Jira/Trello частково</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">17</td>
+<td style="text-align: right;">−1</td>
+<td>Jira-оцінки не внесено</td>
+</tr>
+<tr>
+<td>5 (станом на 18.11)</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">у роботі</td>
+<td>регресія, демо, захист ще тривають</td>
+</tr>
+</tbody>
+</table>
+<p>За спринти 0–4: 78 з 83 задач, 94 %. Усі спринти 0–4 мають статус «завершено» (<a href="../project-charter.html">статут, розд. 6</a>). Фактичні дати завершення не записані, тож судити про відхилення в днях неможливо. Фактичні дати коммітів — у <a href="s4-14.html">s4-14</a>.</p>
+<p>Спринт 5 на 08.12: автотести пройдено (S5-1 частково), docker-стек готовий на 18.11 (S5-2), документація в роботі, архів презентації зібрано 08.12 (<a href="s5-14.html">s5-14</a>), захист за планом був 02.12, але його факт не зафіксовано.</p>
+<h2>Відхилення за вартістю</h2>
+<p>За <a href="s5-05.html">s5-05</a> на 18.11: BAC = 149 501 грн (після перерахунку PERT для всіх 15 історій). SPI = 1,04, CPI = 1,00 за припущенням AC = EV. Фактичних витрат немає, тому реальний CPI невідомий. Чутливість: при перевитраті +10 % резерв (15 056 грн) ще покриває прогноз.</p>
+<h2>Відхилення за якістю</h2>
+<ul>
+<li>Автотести: backend 535 пройшли, frontend 85 пройшли (08.12.2026, локальний прогін; CI-прогін на GitHub ще не зафіксовано: файл <code>ci.yml</code> не закомічено).</li>
+<li>Ручні сценарії TC-01…TC-12: усі passed на 18.11; після змін 25–26.11 не прогнано.</li>
+<li>Дефекти BUG-01…BUG-06: усі закриті. Помилки рев'ю 25.11 (RV-01…RV-06): виправлено. Дефект аудиту AU-01 (зміни довідників і користувачів не писалися в журнал): виправлено 08.12.</li>
+<li>Відкриті обмеження: немає автоматизованого E2E і навантажувального тестування (<a href="../quality.html#nfr">тест-план, розд. 9</a>).</li>
+</ul>
+<h2>Відхилення за ризиками</h2>
+<p>Оцінка: ймовірність × вплив. Переоцінка 08.12 після змін 25–26.11 (<a href="s4-11.html">s4-11</a>):</p>
+<ul>
+<li><strong>Високі (15 і більше):</strong> R-02 (16, активний), R-04 (16, активний), R-03 (15, знижено).</li>
+<li><strong>Бал 12:</strong> R-01, R-05, R-07, R-11 (новий: незакомічена робота).</li>
+<li><strong>Решта:</strong> R-06 (10), R-08, R-09, R-10 (8).</li>
+</ul>
+<p>Для 11.11 було R-03 з балом 20 і R-02 з 16. Перегляд ризиків 11.11 — попередній; 08.12 — пропозиція PM.</p>
+<h2>Журнал проблем</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Проблема</th>
+<th>Тип</th>
+<th>Стан</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUG-01</td>
+<td>нативний календар перекривав діалог семестру</td>
+<td>UX</td>
+<td>закрито</td>
+</tr>
+<tr>
+<td>BUG-02</td>
+<td>ролі в адмінці стояли окремою колонкою</td>
+<td>UI</td>
+<td>закрито</td>
+</tr>
+<tr>
+<td>BUG-03</td>
+<td>студентська роль у списку персоналу</td>
+<td>логіка</td>
+<td>закрито</td>
+</tr>
+<tr>
+<td>BUG-04</td>
+<td>поле «Курс» дублювало назву групи</td>
+<td>UX</td>
+<td>закрито</td>
+</tr>
+<tr>
+<td>BUG-05</td>
+<td>кнопка видалення викладача відсутня</td>
+<td>CRUD</td>
+<td>закрито</td>
+</tr>
+<tr>
+<td>BUG-06</td>
+<td>кафедри не редагувалися</td>
+<td>CRUD</td>
+<td>закрито</td>
+</tr>
+<tr>
+<td>RV-01…RV-06</td>
+<td>помилки рев'ю 25.11: експорт потокових пар, кеш адмінки, разова заміна, підвищення ролі, пароль з кирилицею, формули в Excel</td>
+<td>різні</td>
+<td>виправлено (див. <a href="s4-09.html">s4-09</a>)</td>
+</tr>
+<tr>
+<td>AU-01</td>
+<td>зміни довідників і користувачів не потрапляли в журнал дій</td>
+<td>логіка (FR-13)</td>
+<td>виправлено 08.12 (див. <a href="s4-09.html">s4-09</a>)</td>
+</tr>
+<tr>
+<td>R-04</td>
+<td>переробка через зміни 25–26.11</td>
+<td>вимоги</td>
+<td>активний; зміни записано в журналі (CH-07…CH-16)</td>
+</tr>
+<tr>
+<td>R-07</td>
+<td>ручні сценарії не перепрогнано після 25–26.11</td>
+<td>якість</td>
+<td>контроль</td>
+</tr>
+<tr>
+<td>R-09</td>
+<td>відсутня Jira-історія</td>
+<td>процес</td>
+<td>прийнято</td>
+</tr>
+<tr>
+<td>R-11</td>
+<td>незакомічена робота 25–26.11</td>
+<td>процес</td>
+<td>активний; закомітити в гілку з PR</td>
+</tr>
+</tbody>
+</table>
+<h2>Запити на зміни</h2>
+<p>Журнал змін (<a href="../risk-change.html#changes">ризики та зміни, розд. 2</a>, <a href="s4-12.html">s4-12</a>):</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Дата</th>
+<th>Зміна</th>
+<th>Причина</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CH-01</td>
+<td>23.09</td>
+<td>публічний розклад без входу</td>
+<td>сценарій «5 секунд»</td>
+</tr>
+<tr>
+<td>CH-02</td>
+<td>14.10</td>
+<td>модульний моноліт замість мікросервісів</td>
+<td>швидкість MVP</td>
+</tr>
+<tr>
+<td>CH-03</td>
+<td>04.11</td>
+<td>адмін-редактор — список, не календар</td>
+<td>швидший пошук і фільтри</td>
+</tr>
+<tr>
+<td>CH-04</td>
+<td>11.11</td>
+<td>курс групи береться з назви</td>
+<td>124 → 1, 224 → 2</td>
+</tr>
+<tr>
+<td>CH-05</td>
+<td>11.11</td>
+<td>дати семестру день/місяць/рік</td>
+<td>нативний календар незручний</td>
+</tr>
+<tr>
+<td>CH-06</td>
+<td>18.11</td>
+<td>студентські акаунти приховані з адмінки</td>
+<td>розділ для персоналу</td>
+</tr>
+<tr>
+<td>CH-07</td>
+<td>25.11</td>
+<td>Excel як на паперовому розкладі</td>
+<td>друкований вигляд, RV-01</td>
+</tr>
+<tr>
+<td>CH-08</td>
+<td>25–26.11</td>
+<td>індекси БД і версійний кеш</td>
+<td>швидкість, NFR-01</td>
+</tr>
+<tr>
+<td>CH-09</td>
+<td>25–26.11</td>
+<td>безпека: <code>token_version</code>, bcrypt, захист від формул Excel, rate limit, CSP</td>
+<td>RV-04, RV-05, RV-06</td>
+</tr>
+<tr>
+<td>CH-10</td>
+<td>25.11</td>
+<td>ієрархія адміністраторів з областю дії</td>
+<td>RV-04</td>
+</tr>
+<tr>
+<td>CH-11</td>
+<td>25.11</td>
+<td>попередження з наслідками перед видаленням</td>
+<td>безпечне видалення, BUG-05</td>
+</tr>
+<tr>
+<td>CH-12</td>
+<td>25.11</td>
+<td>кілька змін заняття на одну дату</td>
+<td>RV-03</td>
+</tr>
+<tr>
+<td>CH-13</td>
+<td>26.11</td>
+<td>пошук у фільтрах адмінки і фільтр за факультетом</td>
+<td>швидший пошук (CH-03)</td>
+</tr>
+<tr>
+<td>CH-14</td>
+<td>25–26.11</td>
+<td>розширені демо-дані</td>
+<td>причина не зафіксована</td>
+</tr>
+<tr>
+<td>CH-15</td>
+<td>08.12</td>
+<td>автоаудит довідників і користувачів</td>
+<td>дефект AU-01 (FR-13)</td>
+</tr>
+<tr>
+<td>CH-16</td>
+<td>08.12</td>
+<td>вкладка «Зміни на дату» в адмінці</td>
+<td>US-08 з інтерфейсу</td>
+</tr>
+</tbody>
+</table>
+<p>Погодження змін із замовником або ментором не зафіксовано.</p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-09.html" rel="prev" title="Виконання спринту: записи Daily, журнал перешкод, PR з code review, виконані…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Виконання спринту: записи Daily, журнал перешкод, PR з code review, виконані…</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-10" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-11.html" rel="next" title="Sprint Review і ретроспектива: протокол Review, дошка ретро, 2–3 дії, реєстр засвоєних…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Sprint Review і ретроспектива: протокол Review, дошка ретро, 2–3 дії, реєстр засвоєних…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні… · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-23" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 23 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Jira / трекер</p>
+    <h1>Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні…</h1>
+    <p class="ip-task">Завдання Лаби 5: Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні вимоги (User Stories with Acceptance Criteria) до потрібних історій користувача (“тікетів”) в Jira - PM, BA</p>
+    <div class="ip-meta"><span class="ip-status ip-status--todo">Не виконано</span><span>PM, BA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Стан</h2>
+<p>Простір Confluence не створено. Документи вже є у вигляді сайту (<code>docs/site</code>), але в Confluence їх ще немає. Нижче — план створення простору і відповідність кожної його сторінки артефакту сайту.</p>
+<h2>Структура простору</h2>
+<p>Структуру описано в <code>jira.md</code>, розділ 6:</p>
+<pre><code class="language-text">Rozklad CHNU
+├── 00 Огляд проєкту
+├── 01 Вимоги та межі
+├── 02 Архітектура
+├── 03 Дизайн
+├── 04 Беклог і оцінки
+├── 05 Тестування
+├── 06 Ризики та зміни
+└── 07 Демо та захист
+</code></pre>
+<h2>Відповідність сторінок Confluence і сторінок сайту</h2>
+<table>
+<thead>
+<tr>
+<th>Сторінка Confluence</th>
+<th>Сторінки сайту, що її наповнюють</th>
+<th>Що скопіювати</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>00 Огляд проєкту</td>
+<td><a href="../project-charter.html">project-charter.html</a>, <a href="../koncepciya-produktu.html">koncepciya-produktu.html</a></td>
+<td>статут, концепція продукту</td>
+</tr>
+<tr>
+<td>01 Вимоги та межі</td>
+<td><a href="../requirements.html">requirements.html</a>, <a href="../product-vision.html">product-vision.html</a>, <a href="../personas.html">personas.html</a></td>
+<td>Vision &amp; Scope, FR, NFR, BR, UC, персони</td>
+</tr>
+<tr>
+<td>02 Архітектура</td>
+<td><a href="../modeling.html">modeling.html</a>, <a href="../technical-base.html">technical-base.html</a>, <a href="../schedule-view.html">schedule-view.html</a>, <a href="../public-api.html">public-api.html</a></td>
+<td>діаграми, ER, контракти API</td>
+</tr>
+<tr>
+<td>03 Дизайн</td>
+<td><a href="../design.html">design.html</a>, <a href="../design-system.html">design-system.html</a></td>
+<td>вайрфрейми, UI kit, токени</td>
+</tr>
+<tr>
+<td>04 Беклог і оцінки</td>
+<td><a href="../backlog.html">backlog.html</a></td>
+<td>історії, DoR, DoD, оцінки O/N/P, релізи</td>
+</tr>
+<tr>
+<td>05 Тестування</td>
+<td><a href="../quality.html">quality.html</a>, <a href="../testing.html">testing.html</a></td>
+<td>тест-план, RTM, тест-кейси, чек-листи</td>
+</tr>
+<tr>
+<td>06 Ризики та зміни</td>
+<td><a href="../risk-change.html">risk-change.html</a>, <a href="../communication.html">communication.html</a></td>
+<td>реєстр ризиків, журнал змін, RACI, журнал рішень</td>
+</tr>
+<tr>
+<td>07 Демо та захист</td>
+<td><a href="../deployment.html">deployment.html</a>, <a href="../report-5.html">report-5.html</a></td>
+<td>сценарій демо, розгортання, звіт</td>
+</tr>
+</tbody>
+</table>
+<p>Кожна сторінка Confluence посилається на відповідний HTML-артефакт сайту (<code>jira.md</code>, розділ 6). Відповідності для початку взято з реєстру артефактів (<a href="s3-32.html"><code>s3-32</code></a>).</p>
+<h2>Що буде в Confluence</h2>
+<ul>
+<li>8 верхніх розділів і підсторінки за артефактами;</li>
+<li>посилання на сайт у кожній сторінці;</li>
+<li>Remote Link з історій Jira на сторінки вимог (після створення проєкту, <code>s3-21</code>).</li>
+</ul>
+<h2>Що зробити руками</h2>
+<ol>
+<li>Створити простір Confluence з такою структурою.</li>
+<li>Скопіювати в сторінки зміст документів. Зміст позначається поточною датою редагування.</li>
+<li>Прив'язати вимоги (історії з критеріями приймання) до задач у Jira через Remote Link або посилання в описі. Прив'язку робити зараз.</li>
+</ol>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-22.html" rel="prev" title="Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії…</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-23" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-24.html" rel="next" title="Зпроектувати, запланувати та запустити 1–2 спринти в JIRA"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Зпроектувати, запланувати та запустити 1–2 спринти в JIRA</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

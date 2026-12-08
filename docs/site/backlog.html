@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Беклог, DoR/DoD, оцінки · Документація проєкту</title>
+<meta name="description" content="Беклог, DoR/DoD, оцінки — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group" open><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html" class="is-active">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Беклог, DoR/DoD, оцінки</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 3 · Вимоги</p>
+<h1>Беклог, DoR/DoD, оцінки</h1>
+<p class="page-head__lead">Епіки, історії, оцінки O/P/N, roadmap і план спринтів.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Спринт 3–4 · PM + БА + QA · версія 1.2 · 11.11.2026</strong></p>
+<p>Оцінки нижче — <strong>робочі</strong>, у story points та годинах; це не бухгалтерський
+облік. Формули PERT використано для демонстрації підходу, а не для
+«точного» прогнозу.</p>
+<h2>1. Епіки</h2>
+<table>
+<thead>
+<tr>
+<th>Епік</th>
+<th>Зміст</th>
+<th>Реліз</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01</td>
+<td>Довідники та структура університету</td>
+<td>MVP-1</td>
+</tr>
+<tr>
+<td>E-02</td>
+<td>Академічний календар і тижні</td>
+<td>MVP-2</td>
+</tr>
+<tr>
+<td>E-03</td>
+<td>Ядро розкладу</td>
+<td>MVP-3</td>
+</tr>
+<tr>
+<td>E-04</td>
+<td>Конфлікти, override, аудит</td>
+<td>MVP-4</td>
+</tr>
+<tr>
+<td>E-05</td>
+<td>Публічний перегляд і мобільний</td>
+<td>MVP-3/5</td>
+</tr>
+<tr>
+<td>E-06</td>
+<td>Excel-експорт</td>
+<td>MVP-6</td>
+</tr>
+<tr>
+<td>E-07</td>
+<td>Адміністрування та безпека</td>
+<td>MVP-1/4</td>
+</tr>
+</tbody>
+</table>
+<p><a id="stories"></a></p>
+<h2>2. Історії користувача</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Історія</th>
+<th>Епік</th>
+<th>Пріоритет</th>
+<th>SP</th>
+<th>Спринт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>Як адміністратор, я хочу керувати факультетами й кафедрами, щоб структура була актуальною</td>
+<td>E-01</td>
+<td>Must</td>
+<td>5</td>
+<td>2</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>Як адміністратор, я хочу додавати викладачів і прив'язувати їх до кафедр, щоб коректно ставити пари</td>
+<td>E-01</td>
+<td>Must</td>
+<td>5</td>
+<td>2</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>Як диспетчер, я хочу створювати групи й підгрупи, щоб розрізняти потоки й лабораторні</td>
+<td>E-01</td>
+<td>Must</td>
+<td>3</td>
+<td>2</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>Як адміністратор, я хочу задати семестр і парність першого тижня, щоб тижні рахувалися правильно</td>
+<td>E-02</td>
+<td>Must</td>
+<td>5</td>
+<td>2</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-05</td>
+<td>Як диспетчер, я хочу створити заняття з кількома аудиторіями й викладачами, щоб не дублювати пари</td>
+<td>E-03</td>
+<td>Must</td>
+<td>8</td>
+<td>3</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td>Як диспетчер, я хочу бачити конфлікт до збереження, щоб не ламати розклад</td>
+<td>E-04</td>
+<td>Must</td>
+<td>8</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-07</td>
+<td>Як диспетчер із правом, я хочу зберегти пару попри конфлікт із причиною, щоб обробити виняток</td>
+<td>E-04</td>
+<td>Must</td>
+<td>5</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-08</td>
+<td>Як диспетчер, я хочу перенести/скасувати/замінити пару на дату, щоб не змінювати весь семестр</td>
+<td>E-04</td>
+<td>Must</td>
+<td>8</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-09</td>
+<td>Як студент, я хочу бачити розклад групи без входу, щоб швидко дізнатися пари</td>
+<td>E-05</td>
+<td>Must</td>
+<td>8</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-10</td>
+<td>Як студент, я хочу бачити «Сьогодні» на телефоні, щоб не скролити таблицю</td>
+<td>E-05</td>
+<td>Should</td>
+<td>5</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-11</td>
+<td>Як викладач, я хочу бачити особистий розклад і заміни, щоб знати, де я</td>
+<td>E-05</td>
+<td>Must</td>
+<td>5</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-12</td>
+<td>Як диспетчер, я хочу експортувати Excel для друку, щоб повісити розклад на дошку</td>
+<td>E-06</td>
+<td>Must</td>
+<td>8</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-13</td>
+<td>Як адміністратор, я хочу керувати користувачами й ролями, щоб обмежити доступ</td>
+<td>E-07</td>
+<td>Must</td>
+<td>5</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-14</td>
+<td>Як адміністратор, я хочу бачити журнал дій, щоб розуміти, хто змінив розклад</td>
+<td>E-07</td>
+<td>Must</td>
+<td>5</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>US-15</td>
+<td>Як QA, я хочу тести й RTM, щоб перевіряти вимоги, а не «на око»</td>
+<td>E-07</td>
+<td>Should</td>
+<td>8</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+</tbody>
+</table>
+<p><a id="dor"></a></p>
+<h2>3. Definition of Ready (DoR)</h2>
+<p>Історія готова до спринту, якщо:</p>
+<ul>
+<li>[x] має бізнес-цінність і актора;</li>
+<li>[x] має acceptance criteria (мінімум 2);</li>
+<li>[x] залежності й дані визначені;</li>
+<li>[x] оцінка погоджена (SP);</li>
+<li>[x] зрозуміло, як перевірити (тест або ручний сценарій);</li>
+<li>[x] немає відкритих блокерів.</li>
+</ul>
+<p><a id="dod"></a></p>
+<h2>4. Definition of Done (DoD)</h2>
+<ul>
+<li>[x] код у репозиторії, проходить build/lint;</li>
+<li>[x] автотести green (backend/frontend);</li>
+<li>[x] acceptance criteria виконані;</li>
+<li>[x] оновлена документація/README;</li>
+<li>[x] немає відомих критичних дефектів;</li>
+<li>[x] перевірено на демо-даних і mobile;</li>
+<li>[x] зміна не ламає існуючі сценарії.</li>
+</ul>
+<p><a id="estimation"></a></p>
+<h2>5. Оцінювання O / N / P</h2>
+<p>Формула PERT: <code>E = (O + 4N + P) / 6</code>, відхилення <code>σ = (P − O) / 6</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Історія</th>
+<th style="text-align: right;">O</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">P</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">σ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-05 Заняття з кількома ресурсами</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12.7</td>
+<td style="text-align: right;">2.0</td>
+</tr>
+<tr>
+<td>US-06 Конфлікти</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">2.3</td>
+</tr>
+<tr>
+<td>US-08 Точкові зміни</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">1.7</td>
+</tr>
+<tr>
+<td>US-09 Публічний розклад</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">1.3</td>
+</tr>
+<tr>
+<td>US-12 Excel</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">14.3</td>
+<td style="text-align: right;">2.3</td>
+</tr>
+</tbody>
+</table>
+<p>Сесія естимації: relative ranking (silent estimation) → planning poker.
+Оцінки записані в <a href="#stories">таблицю беклогу</a>; для Jira — у
+<a href="jira.html#mapping">Jira-мапінгу</a>.</p>
+<p><a id="roadmap"></a></p>
+<h2>6. Дорожня карта та релізи</h2>
+<table>
+<thead>
+<tr>
+<th>Реліз</th>
+<th>Зміст</th>
+<th>Спринт</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MVP-1</td>
+<td>довідники, RBAC, каркас</td>
+<td>2</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-2</td>
+<td>календар, тижні, парність</td>
+<td>2–3</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-3</td>
+<td>ядро розкладу, публічний перегляд</td>
+<td>3–4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-4</td>
+<td>конфлікти, override, аудит</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-5</td>
+<td>Redis, мобільний «Сьогодні»</td>
+<td>4</td>
+<td>Готово</td>
+</tr>
+<tr>
+<td>MVP-6</td>
+<td>Excel, фінальна адмінка</td>
+<td>4–5</td>
+<td>Готово</td>
+</tr>
+</tbody>
+</table>
+<p><a id="planning"></a></p>
+<h2>7. План спринтів</h2>
+<table>
+<thead>
+<tr>
+<th>Спринт</th>
+<th>Sprint goal</th>
+<th>Ключові історії</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>каркас + вимоги + дизайн</td>
+<td>US-01…US-04</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>3</td>
+<td>ядро розкладу + беклог</td>
+<td>US-05, US-09</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>4</td>
+<td>конфлікти, зміни, Excel, тести</td>
+<td>US-06…US-15</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>5</td>
+<td>регресія, демо, захист</td>
+<td>фіналізація</td>
+<td>у роботі</td>
+</tr>
+</tbody>
+</table>
+<p><a id="grooming"></a></p>
+<h2>8. Грумінг</h2>
+<ul>
+<li>Історії розбиті на задачі ≤ 1 день.</li>
+<li>NFR додані окремими елементами (безпека, продуктивність, доступність).</li>
+<li>Дослідницькі задачі (Jira, UI kit) оцінені окремо.</li>
+<li>Великі історії (US-09) розбиті на «день», «тиждень», «мобільний».</li>
+<li>Беклог переглядається після кожного демо.</li>
+</ul>
+<h2>9. Що не входить у MVP</h2>
+<p>Telegram/push, автогенерація, SSO/LDAP, мобільний застосунок, LMS,
+імпорт Excel. Вони залишаються в roadmap як «Post-MVP» і не впливають на
+оцінку поточного релізу.</p>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

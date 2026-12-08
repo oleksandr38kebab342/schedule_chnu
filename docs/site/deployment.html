@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розгортання та демо-дані · Документація проєкту</title>
+<meta name="description" content="Розгортання та демо-дані — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group" open><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html" class="is-active">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Розгортання та демо-дані</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 5 · Постачання</p>
+<h1>Розгортання та демо-дані</h1>
+<p class="page-head__lead">Docker Compose, Nginx, міграції, demo seed.</p>
+</div>
+<div class="prose">
+<p class="source-note">Артефакт: <code>docs/sprint-5/02_rozghortannia_i_demo_dani.md</code>. Конвертовано у HTML 18.11.2026; зміст спринту збережено, актуальні уточнення — у пізніших сторінках.</p><p><strong>Спринт 5</strong> · DevOps + backend. Джерела: розділи 108–109 ТЗ.</p>
+<h2>Склад системи</h2>
+<table>
+<thead>
+<tr>
+<th>Контейнер</th>
+<th>Образ / збірка</th>
+<th>Порт</th>
+<th>Роль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>db</code></td>
+<td>postgres:17-alpine</td>
+<td>5432 (внутрішній)</td>
+<td>основна БД</td>
+</tr>
+<tr>
+<td><code>cache</code></td>
+<td>redis:7-alpine</td>
+<td>6379 (внутрішній)</td>
+<td>кеш розкладів</td>
+</tr>
+<tr>
+<td><code>api</code></td>
+<td><code>./backend</code> (FastAPI + uvicorn)</td>
+<td>8000</td>
+<td>API та бізнес-логіка</td>
+</tr>
+<tr>
+<td><code>web</code></td>
+<td><code>./frontend</code> (Vite build → Nginx)</td>
+<td>5180 → 80</td>
+<td>статика SPA + проксі <code>/api</code></td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-bash">docker compose up -d --build             # зібрати й підняти весь стек
+docker compose ps                        # усі сервіси healthy
+docker compose logs -f api               # міграції та старт
+</code></pre>
+<p><code>entrypoint.sh</code> контейнера <code>api</code> сам чекає PostgreSQL, виконує
+<code>alembic upgrade head</code> і синхронізує права/ролі. Демо-дані створюються лише
+коли в базі немає груп, тому рестарт не перезаписує правки. Дані лежать у
+томі <code>rozklad_pgdata</code>; <code>docker compose down</code> його не видаляє. Усі сервіси
+мають <code>restart: unless-stopped</code>, тож закриття термінала чи агента їх не
+зупиняє.</p>
+<p>Після старту розклад відкривається на <code>http://localhost:5180</code>, документація
+API — на <code>http://localhost:8000/docs</code>.</p>
+<h2>Чому Nginx проксює API</h2>
+<p>Фронтенд звертається за відносним <code>/api/v1</code>, а Nginx перенаправляє запити на
+контейнер <code>api</code>. Тому в браузер не потрапляє адреса бекенду, не потрібен CORS
+у продакшні, і той самий образ працює під будь-яким доменом. У розробці те
+саме робить проксі дев-сервера Vite.</p>
+<h2>Демонстраційні дані (<code>scripts/seed_demo.py</code>)</h2>
+<p>Скрипт ідемпотентний: довідники оновлюються за натуральними ключами, заняття
+демонстраційного семестру перезаписуються, демо-користувачі створюються один
+раз.</p>
+<ul>
+<li>ЧНУ, 4 кафедри, 10 викладачів, 15 дисциплін, 4 типи занять.</li>
+<li>4 корпуси, 9 аудиторій (зокрема компʼютерні класи й спортзал) із синонімами
+  написання номера.</li>
+<li>9 груп із підгрупами, потік <strong>КН-3</strong> із трьох груп; додано групи 121, 122,
+  125 і 126 зі сканованого аркуша.</li>
+<li>8 пар за часом від 08:20 до 20:40 і 45 занять на тиждень, зокрема пари
+  на 5–7 місцях, щоб у демо було видно всю сітку дзвінків.</li>
+<li>Для групи <strong>121</strong> зібрано тестовий тиждень за мотивами фото: криптографія,
+  компʼютерні мережі, математичний аналіз, програмування, бази даних,
+  англійська, безпека ПС, веб-технології; викладачі Шпатар, Костюк,
+  Мартинюк та аудиторія 9.410. Точна привʼязка до днів у фото відсутня —
+  ліва частина таблиці обрізана, тому це тестовий, а не буквальний перенос.</li>
+<li>Точкові зміни: заміна викладача в середу, перенесення на робочу суботу,
+  скасування в пʼятницю; свято 14 жовтня.</li>
+</ul>
+<p><strong>Навчальний рік рахується від поточної дати</strong> (з 1 липня починається
+наступний), тому демо завжди показує «живий» семестр, а не минулорічний.</p>
+<h2>Облікові записи демо</h2>
+<table>
+<thead>
+<tr>
+<th>Email</th>
+<th>Роль</th>
+<th>Пароль</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>admin@chnu.edu.ua</code></td>
+<td>суперадміністратор</td>
+<td><code>SEED_ADMIN_PASSWORD</code>, типово <code>admin12345</code></td>
+</tr>
+<tr>
+<td><code>dispatcher@chnu.edu.ua</code></td>
+<td>диспетчер розкладу</td>
+<td><code>DEMO_PASSWORD</code>, типово <code>demo12345</code></td>
+</tr>
+<tr>
+<td><code>teacher@chnu.edu.ua</code></td>
+<td>викладач</td>
+<td>те саме</td>
+</tr>
+<tr>
+<td><code>student@chnu.edu.ua</code></td>
+<td>студент</td>
+<td>те саме</td>
+</tr>
+</tbody>
+</table>
+<p>Паролі придатні лише для демонстрації: перед будь-яким реальним розгортанням
+їх треба змінити, а <code>JWT_SECRET</code> замінити на <code>openssl rand -hex 32</code>.</p>
+<h2>Конфігурація</h2>
+<table>
+<thead>
+<tr>
+<th>Змінна</th>
+<th>Типово</th>
+<th>Де діє</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DATABASE_URL</code></td>
+<td>postgres у docker</td>
+<td>backend</td>
+</tr>
+<tr>
+<td><code>REDIS_URL</code></td>
+<td>redis у docker</td>
+<td>backend</td>
+</tr>
+<tr>
+<td><code>JWT_SECRET</code>, <code>ACCESS_TOKEN_TTL_MINUTES</code></td>
+<td>dev-значення, 480 хв</td>
+<td>backend</td>
+</tr>
+<tr>
+<td><code>PUBLIC_SCHEDULE_ENABLED</code></td>
+<td><code>true</code></td>
+<td>вмикач публічного перегляду</td>
+</tr>
+<tr>
+<td><code>CORS_ORIGINS</code></td>
+<td>localhost:5180, 4173, 8080</td>
+<td>backend</td>
+</tr>
+<tr>
+<td><code>VITE_API_URL</code>, <code>VITE_API_PROXY</code></td>
+<td><code>/api/v1</code>, <code>localhost:8000</code></td>
+<td>frontend</td>
+</tr>
+</tbody>
+</table>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

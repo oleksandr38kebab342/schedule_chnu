@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Follow-up інтерв’ю · Спринт 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-1.html#s1-12" data-back>← Спринт 1</a>
+  <span class="ip-pos">Пункт 12 з 20</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 1 · Шаблон / таблиця</p>
+    <h1>Follow-up інтерв’ю</h1>
+    <p class="ip-task">Завдання лаби 2:Follow-up інтерв’ю - PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Follow-up фіксує, як кожне питання інтерв'ю закрито, як це вплинуло на вимоги і хто відповідає за подальші кроки (<a href="s1-02.html">протокол інтерв'ю</a>). Колонка «Відповідь» заповнена з <strong>ТЗ</strong> або з журналу рішень проєкту (<code>_src/communication.md</code>, розділ 4). Кожен рядок позначено джерелом, а статус «за ТЗ» означає, що вимогу закладено в проєкт і її треба підтвердити із замовником.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Питання / тема</th>
+<th>Відповідь (джерело)</th>
+<th>Вплив на вимоги і код</th>
+<th>Відповідальний</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Обсяг даних на старті</td>
+<td>Припущення: демо з 4 кафедр, 10 викладачів, 9 груп, 4 типів занять (<code>communication.md</code>)</td>
+<td>Демо-набір <code>backend/scripts/seed_demo.py</code>; пізніше розширено (2 факультети, 12 груп, 60 занять)</td>
+<td>БА</td>
+<td>за припущенням, підтвердження — відкрито</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Зразок реального розкладу</td>
+<td>Зразка немає; використано синтетичні дані</td>
+<td>Тестові набори для крайніх випадків; ТЗ, розділ 113: система має працювати з неідеальними даними</td>
+<td>БА</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Час і кількість пар</td>
+<td>За ТЗ (розділи 22, 24): 6 пар, стандартні інтервали; нестандартні часи підтримуються</td>
+<td>Довідник «час пар» (<code>times</code>), нормалізація часу</td>
+<td>БА</td>
+<td>за ТЗ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Правила початку семестру</td>
+<td>За ТЗ (розділи 17–19, 103): тижні від дати старту; ІІ семестр з тижня 1</td>
+<td><code>backend/app/services/calendar.py</code>, <code>test_calendar_service.py</code></td>
+<td>БА</td>
+<td>за ТЗ</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Формати назв аудиторій</td>
+<td>За ТЗ (розділ 15): <code>А.203А</code>, <code>А203А</code>, <code>А-203А</code> зводяться до одного вигляду</td>
+<td>Таблиця <code>room_aliases</code>, нормалізація назв</td>
+<td>БА</td>
+<td>за ТЗ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Хто може override</td>
+<td>За ТЗ (розділи 33–34): лише з правом <code>schedule.override_conflict</code> і причиною; запис в аудит</td>
+<td><code>services/conflicts.py</code>, журнал <code>audit_logs</code></td>
+<td>БА + PM</td>
+<td>за ТЗ</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Потрібні ролі</td>
+<td>За ТЗ (розділ 3): ролі з ТЗ; студентські акаунти в адмінці не керуються</td>
+<td><code>core/permissions.py</code>, <code>core/scope.py</code></td>
+<td>БА</td>
+<td>за ТЗ</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Обсяг Excel-експорту</td>
+<td>За ТЗ (розділи 43, 45): одна або кілька груп, Landscape, дворядкова сітка</td>
+<td><code>services/excel_export.py</code>, вибір груп</td>
+<td>БА</td>
+<td>за ТЗ; максимум груп відкрито</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Сповіщення в MVP</td>
+<td>За ТЗ (розділ 107) і журналом: Telegram / push поза MVP</td>
+<td>Беклог: «Поза MVP»</td>
+<td>PM</td>
+<td>за ТЗ</td>
+</tr>
+<tr>
+<td>10</td>
+<td>SSO / LDAP, хостинг</td>
+<td>За ТЗ (розділи 107–108): поза MVP; Docker Compose</td>
+<td><code>docker-compose.yml</code></td>
+<td>Тімліди</td>
+<td>за ТЗ</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Приймання й критерії</td>
+<td>За ТЗ (розділи 102–104): критерії приймання для Excel, календаря, конфліктів; DoD команди</td>
+<td>Критерії приймання в беклозі (<code>s3-12</code>) і <code>jira-backlog.csv</code></td>
+<td>PM</td>
+<td>за ТЗ; приймання замовником відкрито</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дії після інтерв'ю (з плану):</strong> надіслати замовнику підсумок домовленостей протягом 1 доби; оновити User Roles, Story Map і SMART-цілі.</p>
+<h2>Статус follow-up</h2>
+<ul>
+<li>За ТЗ або журналом рішень: 9 питань (№ 3–11). У № 8 відкритим лишається максимум груп в Excel.</li>
+<li>За припущенням команди: 1 питання (№ 1).</li>
+<li>Відкрито: 1 питання (№ 2, зразок реального розкладу).</li>
+</ul>
+<p>Шаблон для ведення follow-up (порожній, з колонками):</p>
+<p><a class="tpl-download" href="../templates/interview-follow-up.csv">Завантажити шаблон (CSV)</a></p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s1-11.html" rel="prev" title="Agenda інтерв’ю"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Agenda інтерв’ю</span></a>
+  <a class="ip-list" href="../sprint-1.html#s1-12" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s1-13.html" rel="next" title="Business Objectives and Success Criteria (SMART)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Business Objectives and Success Criteria (SMART)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

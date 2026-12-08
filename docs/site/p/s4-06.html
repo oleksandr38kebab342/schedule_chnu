@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Готова матриця відповідності вимог (RTM) · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-06" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 6 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Шаблон / таблиця</p>
+    <h1>Готова матриця відповідності вимог (RTM)</h1>
+    <p class="ip-task">Завдання Лаби 5: готова матриця відповідності вимог (Requirement Traceability Matrix) QA, PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>QA, PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Матриця відповідності вимог (RTM)</h2>
+<p>Кожна функціональна вимога з <code>requirements.md</code> (розділ 2) прив'язана до тестів, які реально є в репозиторії. У таблиці <code>quality.md</code> (18.11) були три назви файлів, яких немає; їх виправлено в колонці «Примітка».</p>
+<table>
+<thead>
+<tr>
+<th>Вимога</th>
+<th>Опис</th>
+<th>Пріоритет</th>
+<th>Тест або доказ</th>
+<th>Покриття</th>
+<th>Примітка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01</td>
+<td>CRUD факультетів, кафедр, викладачів, груп, підгруп, потоків</td>
+<td>Must</td>
+<td><code>test_reference_api.py</code> (54)</td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-02</td>
+<td>Дисципліни, типи занять, корпуси, аудиторії, час пар</td>
+<td>Must</td>
+<td><code>test_reference_api.py</code>, <code>test_public_api.py</code></td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-03</td>
+<td>Академічні роки, семестри, генерація тижнів</td>
+<td>Must</td>
+<td><code>test_calendar_service.py</code> (6)</td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-04</td>
+<td>Заняття з кількома аудиторіями</td>
+<td>Must</td>
+<td><code>test_schedule_api.py</code> (12)</td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-05</td>
+<td>Конфлікти групи, викладача, аудиторії, підгрупи</td>
+<td>Must</td>
+<td><code>test_conflicts_service.py</code> (22)</td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-06</td>
+<td>Override лише з правом і причиною, запис в audit</td>
+<td>Must</td>
+<td><code>test_schedule_changes_api.py</code> (35)</td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-07</td>
+<td>Точкові зміни: скасування, перенесення, заміна</td>
+<td>Must</td>
+<td><code>test_schedule_changes_api.py</code>, <code>test_schedule_view.py</code></td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-08</td>
+<td>Публічний розклад без входу</td>
+<td>Must</td>
+<td><code>test_public_api.py</code> (9), <code>test_public_cache.py</code></td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-09</td>
+<td>Мобільний перегляд «Сьогодні»</td>
+<td>Should</td>
+<td><code>SchedulePage.test.tsx</code> (4) + ручний прогін 390×844</td>
+<td>часткове</td>
+<td>візуальна частина лише вручну</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>Excel-експорт групи / груп</td>
+<td>Must</td>
+<td><code>test_excel_service.py</code> (44), <code>test_export_api.py</code> (14)</td>
+<td>повне</td>
+<td>у <code>quality.md</code> було <code>test_excel_export.py</code>, такого файлу немає</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>Redis-кеш з інвалідацією</td>
+<td>Should</td>
+<td><code>test_cache.py</code> (14), <code>test_schedule_cache.py</code> (12), <code>test_public_cache.py</code> (33)</td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>RBAC і перевірка прав на backend</td>
+<td>Must</td>
+<td><code>test_scope.py</code> (32), <code>test_scope_routes.py</code> (39), <code>test_users_api.py</code> (76), <code>test_auth.py</code> (25)</td>
+<td>повне</td>
+<td>у <code>quality.md</code> було <code>test_permissions.py</code>, такого файлу немає</td>
+</tr>
+<tr>
+<td>FR-13</td>
+<td>Журнал дій зі старими і новими значеннями</td>
+<td>Must</td>
+<td><code>test_schedule_changes_api.py</code> (<code>test_changes_are_written_to_audit_log</code>, <code>test_audit_endpoint_needs_permission</code>), <code>test_auto_audit.py</code></td>
+<td>повне</td>
+<td>у <code>quality.md</code> було <code>test_audit_api.py</code>, такого файлу немає; журнал довідників і користувачів — з 08.12.2026 (AU-01, <a href="s4-09.html">s4-09</a>)</td>
+</tr>
+<tr>
+<td>FR-14</td>
+<td>Нормалізація назв аудиторій, природне сортування груп</td>
+<td>Must</td>
+<td><code>test_reference_api.py</code> (<code>test_normalize_room_code_collapses_separators</code>, <code>test_natural_key_sorts_groups_numerically</code>)</td>
+<td>повне</td>
+<td></td>
+</tr>
+<tr>
+<td>FR-15</td>
+<td>Docker-розгортання з міграціями й demo seed</td>
+<td>Must</td>
+<td>ручний <code>docker compose ps</code></td>
+<td>повне</td>
+<td>автоматичного тесту немає</td>
+</tr>
+</tbody>
+</table>
+<p>Кількості в дужках — число тестів у файлі на 08.12 (збір <code>pytest --collect-only</code>).</p>
+<p>Виправлено в джерелах (08.12.2026): у <code>quality.md</code> (розділ 3) і <code>requirements.md</code> (розділ 2) три назви неіснуючих файлів (<code>test_excel_export.py</code>, <code>test_permissions.py</code>, <code>test_audit_api.py</code>) замінено на наведені в таблиці; для FR-13 додано <code>test_auto_audit.py</code>. Статус FR-09 — «часткове» (візуальна частина лише вручну), FR-15 — «повне» лише за ручною перевіркою <code>docker compose ps</code>, автотесту немає. Це позначено в таблиці.</p>
+<p><a class="tpl-download" href="../templates/rtm.csv">Завантажити шаблон (CSV)</a></p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-05.html" rel="prev" title="Готовий тест-план"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Готовий тест-план</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-06" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-07.html" rel="next" title="Всі тест-кейси для MVP"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Всі тест-кейси для MVP</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

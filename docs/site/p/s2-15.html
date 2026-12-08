@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ER-діаграми, діаграми баз даних для всіх мікросервісів · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-15" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 15 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Діаграма</p>
+    <h1>ER-діаграми, діаграми баз даних для всіх мікросервісів</h1>
+    <p class="ip-task">Завдання лаби 3: ER-діаграми, діаграми баз даних для всіх мікросервісів  -тімлід, команда розробки</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>тімлід, команда розробки</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>ERD побудовано за фактичними моделями SQLAlchemy (<code>backend/app/models</code>), а не за попередньою схемою в <code>modeling.md</code>. Система має одну базу даних PostgreSQL для всіх модулів (модульний моноліт), тому окремих схем «для кожного мікросервісу» немає. Основні таблиці показано з ключовими полями; повний перелік — 35 таблиць, включно з <code>role_permissions</code>.</p>
+<pre class="mermaid">erDiagram
+    academic_years ||--o{ semesters : &quot;містить&quot;
+    semesters ||--o{ academic_weeks : &quot;має тижні&quot;
+    semesters ||--o{ calendar_exceptions : &quot;винятки дат&quot;
+    faculties ||--o{ departments : &quot;містить&quot;
+    departments ||--o{ departments : &quot;parent_id&quot;
+    departments ||--o{ groups : &quot;department_id&quot;
+    groups ||--o{ subgroups : &quot;має підгрупи&quot;
+    streams }o--o{ groups : &quot;stream_groups&quot;
+    teachers }o--o{ departments : &quot;teacher_departments&quot;
+    subjects }o--o{ departments : &quot;subject_departments&quot;
+    buildings ||--o{ rooms : &quot;корпус&quot;
+    rooms ||--o{ room_aliases : &quot;аліаси&quot;
+    users ||--o{ user_roles : &quot;ролі&quot;
+    roles ||--o{ user_roles : &quot;призначення&quot;
+    roles }o--o{ permissions : &quot;role_permissions&quot;
+    semesters ||--o{ schedule_entries : &quot;семестр&quot;
+    subjects ||--o{ schedule_entries : &quot;дисципліна&quot;
+    lesson_types ||--o{ schedule_entries : &quot;тип&quot;
+    times ||--o{ schedule_entries : &quot;пара&quot;
+    users ||--o{ schedule_entries : &quot;created_by, updated_by&quot;
+    schedule_entries ||--o{ schedule_groups : &quot;для груп&quot;
+    groups ||--o{ schedule_groups : &quot;група&quot;
+    schedule_entries ||--o{ schedule_subgroups : &quot;для підгруп&quot;
+    subgroups ||--o{ schedule_subgroups : &quot;підгрупа&quot;
+    schedule_entries ||--o{ schedule_streams : &quot;для потоків&quot;
+    streams ||--o{ schedule_streams : &quot;потік&quot;
+    schedule_entries ||--o{ schedule_teachers : &quot;викладачі&quot;
+    teachers ||--o{ schedule_teachers : &quot;викладач&quot;
+    schedule_entries ||--o{ schedule_rooms : &quot;аудиторії&quot;
+    rooms ||--o{ schedule_rooms : &quot;аудиторія&quot;
+    schedule_entries ||--o{ schedule_exceptions : &quot;зміна на дату&quot;
+    schedule_entries ||--o{ schedule_conflicts : &quot;конфлікт&quot;
+    schedule_conflicts ||--o{ schedule_conflict_overrides : &quot;override з причиною&quot;
+    users ||--o{ audit_logs : &quot;дія користувача&quot;
+
+    schedule_entries {
+        int id PK
+        int semester_id FK
+        int subject_id FK
+        int lesson_type_id FK
+        int pair_time_id FK
+        int day_of_week
+        enum week_parity
+        string note
+        int created_by FK
+        int updated_by FK
+    }
+    schedule_exceptions {
+        int id PK
+        int entry_id FK
+        enum action
+        date on_date
+        date new_date
+        int new_pair_time_id FK
+        int new_room_id FK
+        int new_teacher_id FK
+        string reason
+        int created_by FK
+    }
+    schedule_conflicts {
+        int id PK
+        int entry_id FK
+        int other_entry_id FK
+        enum kind
+        enum severity
+        int resource_id
+        text details
+    }
+    schedule_conflict_overrides {
+        int id PK
+        int conflict_id FK
+        string reason
+        int created_by FK
+    }
+    semesters {
+        int id PK
+        int academic_year_id FK
+        int ordinal
+        string name
+        date start_date
+        date end_date
+        enum first_week_parity
+    }
+    academic_weeks {
+        int id PK
+        int semester_id FK
+        int number
+        enum parity
+        date starts_on
+        date ends_on
+    }
+    groups {
+        int id PK
+        int department_id FK
+        string name
+        int course
+        int students_count
+        bool is_active
+    }
+    teachers {
+        int id PK
+        string first_name
+        string last_name
+        string short_name
+        string position
+        bool is_active
+    }
+    rooms {
+        int id PK
+        int building_id FK
+        string number
+        string normalized
+        int capacity
+        bool is_active
+    }
+    users {
+        int id PK
+        string email
+        string full_name
+        string password_hash
+        bool is_active
+        int token_version
+    }
+    audit_logs {
+        int id PK
+        int user_id FK
+        string action
+        string entity_type
+        int entity_id
+        json old_value
+        json new_value
+        string reason
+    }
+</pre>
+<p>Зв'язки, яких немає у попередній схемі <code>modeling.md</code>: <code>audit_logs</code> не має зовнішнього ключа на заняття. Журнал посилається на сутність через пару <code>entity_type</code> і <code>entity_id</code> (поліморфне посилання), тому видалення заняття не видаляє його історію. Вигляд <code>schedule_entries</code> до <code>audit_logs</code> через FK у <code>modeling.md</code> не відповідає коду.</p>
+<p>Винятки <code>schedule_exceptions</code> мають дві частини: <code>action</code> (<code>ADD</code>, <code>MOVE</code>, <code>CANCEL</code>, <code>REPLACE</code>) і нові значення (<code>new_date</code>, <code>new_room_id</code>, <code>new_teacher_id</code>, <code>new_pair_time_id</code>). Часткові унікальні індекси не дають двом змінам одного основного заняття на одну дату.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-14.html" rel="prev" title="Діаграма розгортання"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Діаграма розгортання</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-15" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-16.html" rel="next" title="Sitemap"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Sitemap</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>

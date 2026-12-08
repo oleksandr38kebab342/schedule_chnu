@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Деталізовані вайрфрейми MVP: Розклад ЧНУ</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1f2933;--mut:#6b7785;--line:#b9c2cc;--bg:#f4f6f8;--g1:#e9edf1;--g2:#d5dbe2;--ac:#2f5d8f;--acl:#e3edf8;--warn:#b4492f;--warnl:#fbebe6}
+html{scroll-behavior:smooth}
+body{margin:0;font:14px/1.45 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:var(--ac)}
+header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);padding:8px 24px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+header.top b{font-size:14px;margin-right:6px}
+header.top a{font-size:12px;text-decoration:none;padding:3px 8px;border-radius:12px;border:1px solid var(--line);color:var(--ink)}
+header.top a:hover{background:var(--acl);border-color:var(--ac)}
+main{max-width:1180px;margin:0 auto;padding:24px}
+h1{font-size:24px;margin:0 0 6px}
+h2{font-size:18px;margin:0 0 4px}
+.lead{color:var(--mut);max-width:880px;margin:0 0 16px}
+section.scr{background:#fff;border:1px solid var(--line);border-radius:8px;padding:20px;margin:0 0 28px;scroll-margin-top:60px}
+section.scr:target{outline:3px solid var(--ac)}
+.meta{color:var(--mut);font-size:12px;margin:0 0 14px}
+.cols{display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap}
+.cols>.wf{flex:1 1 560px;min-width:0}
+.cols>.notes{flex:0 1 330px;font-size:13px}
+.notes h3{font-size:13px;margin:0 0 6px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.notes ol{margin:0;padding:0;list-style:none}
+.notes li{display:flex;gap:8px;margin:0 0 7px}
+.notes li>span:first-child,.n{flex:none;display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--warn);color:#fff;font:700 11px/1 Arial;font-style:normal;vertical-align:middle}
+.n{margin-left:4px;position:relative;top:-1px}
+.frame{border:2px solid #4a5560;border-radius:6px;background:#fff;overflow:hidden}
+.frame.m{width:300px;max-width:100%;margin:0 auto}
+.nav{display:flex;gap:6px;align-items:center;background:var(--g1);border-bottom:1px solid var(--line);padding:7px 10px;font-size:12px;flex-wrap:wrap}
+.nav .logo{width:22px;height:22px;background:var(--g2);border-radius:5px}
+.nav a,.tabs a{padding:3px 8px;border-radius:4px;text-decoration:none;color:var(--ink)}
+.nav a.on{background:#fff;border:1px solid var(--ink);font-weight:700}
+.nav a:hover,.tabs a:hover{background:var(--acl)}
+.nav .sp{flex:1}
+.tabs{display:flex;gap:4px;padding:6px 10px;border-bottom:1px solid var(--g2);font-size:12px;flex-wrap:wrap}
+.tabs a.on{background:var(--acl);font-weight:700}
+.body{padding:12px}
+.t{font-weight:700;font-size:16px;margin:0 0 2px}
+.sub{height:8px;background:var(--g1);border-radius:4px;width:60%;margin:6px 0 10px}
+.box{display:inline-block;border:1.5px solid #6b7785;background:#f7f8fa;padding:4px 9px;font-size:12px;border-radius:4px;margin:0 4px 5px 0;color:#39424c}
+.box.sel{background:#fff}
+.btn{display:inline-block;border:1.5px solid var(--ink);background:var(--g2);padding:4px 11px;font-size:12px;font-weight:700;border-radius:4px;margin:0 4px 5px 0;color:var(--ink);text-decoration:none;cursor:pointer;font-family:inherit}
+.btn.p{background:#4a5560;color:#fff}
+.btn.d{border-color:var(--warn);color:var(--warn);background:#fff}
+.btn.dis{opacity:.45}
+.chip{display:inline-block;border:1px solid #6b7785;border-radius:10px;padding:1px 8px;font-size:11px;background:var(--g1);margin:0 3px 3px 0;text-decoration:none;color:var(--ink)}
+.chip.on{background:#4a5560;color:#fff;border-color:#4a5560}
+.chip.w{background:#fff3d6;border-color:#c9a23d}
+.chip.g{background:#e3f1e8;border-color:#5a9a70}
+.days{display:flex;gap:6px;margin:6px 0 10px}
+.days a{flex:1;border:1.5px solid #6b7785;border-radius:5px;text-align:center;padding:4px 0;font-size:12px;text-decoration:none;color:var(--ink);background:#fff}
+.days a.on{background:#4a5560;color:#fff;border-color:#4a5560}
+.pair{display:flex;border:1.5px solid #4a5560;border-radius:5px;margin:0 0 8px;font-size:12px;background:#fff}
+.pair .no{width:50px;background:var(--g1);text-align:center;padding:8px 0;font-weight:700;border-right:1px solid var(--line);flex:none}
+.pair .c{padding:7px 10px;flex:1}
+.pair .c b{display:block}
+.pair.cx{border-style:dashed;border-color:var(--warn);background:var(--warnl)}
+.pair.cx b{text-decoration:line-through}
+.row{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:5px;padding:7px 10px;margin:0 0 6px;font-size:12px;background:#fff}
+.row .av{width:26px;height:26px;border-radius:50%;background:var(--g2);flex:none}
+.row .grow{flex:1;min-width:0}
+.row small{color:var(--mut);display:block}
+.row .ac{display:flex;gap:10px;color:var(--ac);font-weight:700;flex:none}
+.row .ac .x{color:var(--warn)}
+.row .ac a{text-decoration:none}
+table.g{border-collapse:collapse;width:100%;font-size:11px}
+table.g th,table.g td{border:1px solid var(--line);padding:5px 6px;text-align:left}
+table.g th{background:var(--g1);font-size:10px;text-transform:uppercase;letter-spacing:.03em}
+table.g td.l{background:#eaf0f7}
+.warnbox{border:2px dashed var(--warn);background:var(--warnl);padding:9px 11px;font-size:12px;border-radius:5px;margin:8px 0}
+.form{border:1.5px solid #6b7785;background:#f7f8fa;padding:9px 11px;font-size:12px;border-radius:5px;margin:8px 0}
+.modal-bg{background:rgba(31,41,51,.18);padding:16px;margin:8px -12px -12px}
+.modal{background:#fff;border:2px solid #4a5560;border-radius:8px;padding:14px;max-width:520px;margin:0 auto;font-size:12px}
+.opts{display:flex;gap:6px;margin:8px 0}
+.opts label{flex:1;border:1.5px solid #6b7785;border-radius:5px;padding:7px;cursor:pointer;display:block}
+.opts input{display:none}
+.opts label:has(input:checked){background:var(--acl);border-color:var(--ac);font-weight:700}
+.opts small{display:block;color:var(--mut);margin-top:2px;font-weight:400}
+.fld{height:26px;border:1.5px solid #6b7785;border-radius:4px;background:#f7f8fa;margin:3px 0 8px;padding:4px 8px;font-size:11px;color:var(--mut)}
+.cb{display:inline-block;width:13px;height:13px;border:1.5px solid #39424c;vertical-align:middle;margin-right:5px;background:#fff}
+.cb.on{background:#4a5560}
+.grid2{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
+.grid2 .row{margin:0;display:block}
+.hidden{display:none}
+.diff{width:100%;border-collapse:collapse;font-size:13px}
+.diff th,.diff td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.diff th{background:var(--g1)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:0 0 14px;align-items:center}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin:0 0 24px}
+.toc a{display:block;background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 10px;text-decoration:none;color:var(--ink);font-size:13px}
+.toc a:hover{border-color:var(--ac);background:var(--acl)}
+.toc small{display:block;color:var(--mut)}
+.back{font-size:12px;float:right}
+@media(max-width:700px){main{padding:12px}.cols>.notes{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <b>Вайрфрейми MVP</b>
+  <a href="#public">Розклад</a><a href="#public-mobile">Телефон</a><a href="#login">Вхід</a><a href="#lessons">Заняття</a><a href="#changes">Зміни на дату</a><a href="#data">Дані</a><a href="#groups">Групи</a><a href="#departments">Кафедри</a><a href="#users">Користувачі</a><a href="#semester">Семестр</a><a href="#export">Експорт</a><a href="#audit">Журнал</a><a href="#diff">Що змінилося</a>
+</header>
+<main>
+<h1>Деталізовані вайрфрейми MVP: «Розклад занять ЧНУ»</h1>
+<p class="lead">Спринт 2 · UI/UX + БА (уточнення вайрфреймів Спринту 1). Середня деталізація: сірі блоки, підписи елементів, нумеровані виноски з поведінкою. Усі екрани є в застосунку; порядок і склад відповідають меню (Розклад · Керування · Експорт · Журнал дій). Вкладки, пункти меню й кнопки-посилання ведуть до відповідних екранів. Працюють також перемикач «День / Тиждень» на публічному розкладі, діалог зміни на дату, вкладки «Дані», вибір груп в експорті, фільтри журналу.</p>
+<div class="legend"><span><i class="n" style="margin:0">1</i> виноска з поведінкою</span><span><span class="chip on">активний</span> <span class="chip">неактивний</span></span><span><span class="box">Поле ▾</span> випадаючий список</span><span><span class="btn">Кнопка</span> <span class="btn p">Головна дія</span> <span class="btn d">Небезпечна</span></span></div>
+
+<div class="toc">
+  <a href="#public"><b>1. Публічний розклад</b><small>день / тиждень, десктоп</small></a>
+  <a href="#public-mobile"><b>2. Публічний розклад: телефон</b><small>картки, вертикальний список</small></a>
+  <a href="#login"><b>3. Вхід</b><small>лише для персоналу</small></a>
+  <a href="#lessons"><b>4. Керування → Розклад</b><small>список занять, фільтри</small></a>
+  <a href="#changes"><b>5. Зміни на дату</b><small>смуга днів, діалог</small></a>
+  <a href="#data"><b>6. Дані</b><small>викладачі, дзвінки</small></a>
+  <a href="#groups"><b>7. Групи</b><small>курс з назви</small></a>
+  <a href="#departments"><b>8. Кафедри і факультети</b><small>каскадне видалення</small></a>
+  <a href="#users"><b>9. Користувачі</b><small>ролі з областю</small></a>
+  <a href="#semester"><b>10. Семестр</b><small>дати, парність</small></a>
+  <a href="#export"><b>11. Експорт Excel</b><small>вибір груп</small></a>
+  <a href="#audit"><b>12. Журнал дій</b><small>фільтри, пошук</small></a>
+</div>
+
+<section class="scr" id="public">
+<a class="back" href="#top">↑ угору</a>
+<h2>1. Публічний розклад (десктоп)</h2>
+<p class="meta">Маршрут <code>/</code> · без входу · користувач: студент, викладач · історія US-09</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a class="on" href="#public">Розклад</a><span class="sp"></span><span class="chip">Вівторок, 8 груд. · 15-й тижд.</span><a href="#login" class="btn" style="margin:0">Увійти</a><span class="chip">☾</span></div>
+  <div class="body">
+    <span class="box sel" style="min-width:170px">Група: КН-321 ▾</span><i class="n">1</i>
+    <span class="box">Підгрупа: <span class="chip on">Вся</span><span class="chip">1</span><span class="chip">2</span></span><i class="n">2</i>
+    <span class="box" style="float:right">Тиждень: <span class="chip on">I Непарний</span><span class="chip">II Парний</span></span><i class="n">3</i>
+    <div class="days"><a href="#public">Пн 7</a><a class="on" href="#public">Вт 8</a><a href="#public">Ср 9</a><a href="#public">Чт 10</a><a href="#public">Пт 11</a></div><i class="n">4</i>
+    <div class="cols" style="gap:14px;flex-wrap:nowrap">
+      <div style="flex:1;min-width:0">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><div><div class="t">Вівторок, 8 грудня</div><span class="chip">КН-321</span><span class="chip">I Непарний</span></div><span style="flex:1"></span>
+          <span class="box" style="margin:0"><a href="#public" class="chip on" id="bDay" onclick="setView('day');return false">День</a><a href="#public" class="chip" id="bWeek" onclick="setView('week');return false">Тиждень</a></span><i class="n">5</i><span class="btn" style="margin:0">‹</span><span class="btn" style="margin:0">›</span><span class="btn" style="margin:0">Сьогодні</span></div>
+        <div id="viewDay">
+          <div class="pair"><div class="no">2<br>пара</div><div class="c"><span class="chip g">Лекція</span> 09:50–11:10<b>Операційні системи</b>доц. Коваленко О. М. · ауд. А.402, Головний корпус · <span class="chip">Потік КН-3</span></div></div>
+          <div class="pair"><div class="no">3<br>пара</div><div class="c"><span class="chip g">Практика</span> 11:30–12:50<b>Англійська мова за проф. спрямуванням</b>доц. Гриценко Н. С. · А.203А · <span class="chip w">1-а підгрупа</span></div></div>
+          <div class="pair cx"><div class="no">4<br>пара</div><div class="c"><span class="chip">Скасовано</span><b>Дисципліна (приклад)</b>причина: «лікарняний» <i class="n">6</i></div></div>
+          <div class="pair"><div class="no">5<br>пара</div><div class="c"><span class="chip g">Практика</span> 14:40–16:00<b>Архітектура ПЗ</b>проф. Мельник В. П. · А.402</div></div>
+        </div>
+        <div id="viewWeek" class="hidden">
+          <table class="g"><tr><th>Пара</th><th>Пн</th><th>Вт</th><th>Ср</th><th>Чт</th><th>Пт</th></tr>
+          <tr><th>1</th><td class="l">Мат. аналіз</td><td></td><td class="l">Фізика</td><td></td><td></td></tr>
+          <tr><th>2</th><td></td><td class="l">Операц. системи</td><td></td><td class="l">Бази даних</td><td class="l">Хімія</td></tr>
+          <tr><th>3</th><td class="l">Програм.</td><td class="l">Англ. мова</td><td></td><td></td><td></td></tr></table>
+          <p class="meta" style="margin:6px 0 0">Сітка тижня: клік по клітинці відкриває день.</p>
+        </div>
+      </div>
+      <div style="flex:0 0 150px">
+        <div class="row" style="display:block"><small>НАВЧАЛЬНИЙ ТИЖДЕНЬ</small><b style="font-size:20px">15</b> I Непарний<small>I семестр</small></div>
+        <div class="row" style="display:block"><small>ТИПИ ЗАНЯТЬ</small>● Лекція<br>● Лабораторна<br>● Практика<br>● Факультатив<i class="n">7</i></div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Вибір групи зі списку з пошуком; остання група запам'ятовується в браузері.</span></li>
+<li><span>2</span><span>Підгрупа фільтрує пари: «Вся» показує пари всієї групи й обох підгруп.</span></li>
+<li><span>3</span><span>Парність тижня: початково береться за датою семестру; перемикач дає переглянути інший тиждень.</span></li>
+<li><span>4</span><span>Смуга днів: у кожного дня кількість пар; сьогодні позначено крапкою.</span></li>
+<li><span>5</span><span>Перемикач «День / Тиждень» (клікніть); стрілки зсувають на день чи тиждень, «Сьогодні» повертає до поточної дати.</span></li>
+<li><span>6</span><span>Скасована пара лишається в списку закресленою з причиною; заміна позначена жовтим.</span></li>
+<li><span>7</span><span>Права колонка: номер навчального тижня та легенда типів занять (колір = тип).</span></li>
+</ol><p><a href="#public-mobile">→ на телефоні</a></p></div></div>
+</section>
+
+<section class="scr" id="public-mobile">
+<a class="back" href="#top">↑ угору</a>
+<h2>2. Публічний розклад (телефон)</h2>
+<p class="meta">Ті самі дані, вертикальний список · історія US-10</p>
+<div class="cols"><div class="wf">
+<div class="frame m">
+  <div class="nav"><span class="logo"></span><b>Розклад ЧНУ</b><span class="sp"></span><span class="btn" style="margin:0">☰</span></div>
+  <div class="body">
+    <span class="box sel" style="display:block">Група: КН-321 ▾<i class="n">1</i></span>
+    <span class="chip on">Вся</span><span class="chip">1</span><span class="chip">2</span> <span class="chip on">I Непарний</span><span class="chip">II</span>
+    <div class="days"><a href="#public-mobile">Пн<br>7</a><a class="on" href="#public-mobile">Вт<br>8</a><a href="#public-mobile">Ср<br>9</a><a href="#public-mobile">Чт<br>10</a><a href="#public-mobile">Пт<br>11</a></div>
+    <div class="t">Вівторок, 8 грудня <i class="n">2</i></div>
+    <div style="margin:4px 0 8px"><span class="chip on">День</span><span class="chip">Тиждень</span> <span class="btn" style="padding:1px 8px">‹</span><span class="btn" style="padding:1px 8px">›</span><span class="btn" style="padding:1px 8px">Сьогодні</span></div>
+    <div class="pair"><div class="no">2</div><div class="c"><span class="chip g">Лекція</span> 09:50–11:10<b>Операційні системи</b>доц. Коваленко О. М.<br>А.402 · 4 поверх<br><span class="chip">Потік КН-3</span><i class="n">3</i></div></div>
+    <div class="pair"><div class="no">3</div><div class="c"><span class="chip g">Практика</span> 11:30–12:50<b>Англійська мова</b>доц. Гриценко Н. С.<br>А.203А · <span class="chip w">1-а підгрупа</span></div></div>
+    <div class="pair"><div class="no">4</div><div class="c"><span class="chip g">Практика</span> 13:00–14:20<b>Англійська мова</b>А.203А · <span class="chip w">2-а підгрупа</span></div></div>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Селектор групи на всю ширину з великою тап-зоною; перемикачі підгрупи й парності компактно під ним.</span></li>
+<li><span>2</span><span>Смуга днів горизонтально; змах пальцем теж міняє день.</span></li>
+<li><span>3</span><span>Картка замість таблиці: час, тип, дисципліна, викладач, аудиторія і поверх, мітка потоку чи підгрупи. Пара, що йде зараз, підсвічується.</span></li>
+</ol><p><a href="#public">← десктоп</a></p></div></div>
+</section>
+
+<section class="scr" id="login">
+<a class="back" href="#top">↑ угору</a>
+<h2>3. Вхід</h2>
+<p class="meta">Маршрут <code>/login</code> · персонал · історія US-13</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><span class="sp"></span><span class="chip">☾</span></div>
+  <div class="body" style="padding:30px 12px"><div style="max-width:320px;margin:0 auto;border:1.5px solid #6b7785;border-radius:8px;padding:16px">
+    <span class="chip">Лише для адміністраторів</span>
+    <div class="t" style="font-size:19px;margin-top:6px">Вхід до системи</div><div class="sub"></div>
+    <small>Email</small><div class="fld">name@chnu.edu.ua <i class="n">1</i></div>
+    <small>Пароль</small><div class="fld">•••••••• <span style="float:right">👁 <i class="n">2</i></span></div>
+    <a class="btn p" href="#lessons" style="display:block;text-align:center">Увійти → <i class="n">3</i></a>
+    <hr style="border:0;border-top:1px solid var(--g2)">
+    <a href="#public">‹ Переглянути розклад без входу</a>
+  </div></div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Помилкові дані: загальне повідомлення «Невірний email чи пароль», без підказки, що саме не так.</span></li>
+<li><span>2</span><span>Значок ока показує пароль; після кількох невдалих спроб діє обмеження частоти запитів.</span></li>
+<li><span>3</span><span>Успіх: перехід на «Керування» (клік по кнопці веде туди). Студентських акаунтів немає, вхід лише для персоналу.</span></li>
+</ol></div></div>
+</section>
+
+<section class="scr" id="lessons">
+<a class="back" href="#top">↑ угору</a>
+<h2>4. Керування → Розклад (список занять)</h2>
+<p class="meta">Маршрут <code>/admin</code> · диспетчер і вище · історії US-05, US-06</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><a class="on" href="#lessons">Керування</a><a href="#export">Експорт</a><a href="#audit">Журнал дій</a><span class="sp"></span><span class="chip">СУ Суперадміністратор ▾</span></div>
+  <div class="tabs"><a class="on" href="#lessons">Розклад</a><a href="#changes">Зміни на дату</a><a href="#data">Дані</a><a href="#groups">Групи</a><a href="#departments">Кафедри</a><a href="#users">Користувачі</a><a href="#semester">Семестр</a></div>
+  <div class="body">
+    <div class="t">Заняття</div><div class="sub"></div>
+    <span class="box">Семестр: I семестр (2026) · поточний ▾</span><a class="btn p" style="float:right" href="#lessons" onclick="document.getElementById('lForm').classList.toggle('hidden');return false">+ Заняття <i class="n">1</i></a>
+    <div style="border:1px solid var(--line);border-radius:6px;padding:8px;margin:6px 0;clear:both">
+      <span class="box" style="width:55%">🔍 Дисципліна, викладач, група…</span><i class="n">2</i><br>
+      <span class="box">Факультет ▾</span><span class="box">День ▾</span><span class="box">Група ▾</span><span class="box">Викладач ▾</span><span class="box">Тип ▾</span><span class="box">Тиждень ▾</span><span class="box">Аудиторія ▾</span><i class="n">3</i><br>
+      <small style="color:var(--mut)">Знайдено 60 із 60 · сторінка 1/3 · <u>Скинути фільтри</u></small>
+    </div>
+    <div id="lForm" class="form hidden"><b>Нове заняття</b> (клік по «+ Заняття»)<div class="fld">Дисципліна ▾ · Тип ▾ · Парність ▾</div><div class="fld">Аудиторія ▾</div><div class="fld">Викладачі: <span class="chip on">доц. Ткаченко ✕</span> + пошук</div><div class="fld">Групи: <span class="chip on">КН-321 ✕</span> + пошук</div>
+    <div class="warnbox">⚠ Конфлікт: аудиторія Б.215 уже зайнята. <span class="btn">Скасувати</span><span class="btn">Зберегти попри конфлікт → причина</span><i class="n">7</i></div></div>
+    <table class="g"><tr><th>Коли</th><th>Дисципліна</th><th>Тип</th><th>Викладач</th><th>Ауд.</th><th>Кого</th><th>Тиждень</th><th></th></tr>
+    <tr><td>Пн<br>1 пара 08:20</td><td>Алгоритми та структури даних</td><td><span class="chip g">Практика</span></td><td>доц. Ткаченко А. І.</td><td>Б.101</td><td>КН-321</td><td><span class="chip">I Непарний</span></td><td>⋯ Дії</td></tr>
+    <tr><td>Пн<br>3 пара 11:30</td><td>Бази даних</td><td><span class="chip w">Лаб.</span></td><td>асист. Бондар П. О.</td><td>Б.215</td><td>КН-321 · 1 підгр.</td><td><span class="chip">I Непарний</span></td><td>⋯ Дії</td></tr>
+    <tr><td>Пн<br>3 пара 11:30</td><td>Бази даних</td><td><span class="chip w">Лаб.</span></td><td>асист. Бондар П. О.</td><td>Б.215</td><td>КН-321 · 2 підгр.</td><td><span class="chip w">II Парний</span></td><td>⋯ Дії</td></tr></table><i class="n">4</i>
+    <div style="margin-top:8px"><span class="btn dis">← Попередня</span><span class="btn" style="float:right">Наступна →</span></div><i class="n">5</i>
+    <div class="row" style="margin-top:10px;display:block"><b>Меню «Дії» в рядку:</b> <a href="#changes">Заміна / перенесення</a> · Редагувати · Видалити <i class="n">6</i></div>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Семестр у списку, поточний вибрано. «+ Заняття» відкриває форму (клікніть): дисципліна, тип, аудиторія, викладачі й групи чипами з пошуком.</span></li>
+<li><span>2</span><span>Пошук працює локально по завантаженому списку, запит на сервер не йде на кожну літеру.</span></li>
+<li><span>3</span><span>Фільтри з вибором зі списку; «Скинути фільтри» очищає всі.</span></li>
+<li><span>4</span><span>Одне заняття = один рядок; парність і підгрупа видно в рядку. Календарної сітки в адмінці немає.</span></li>
+<li><span>5</span><span>Пагінація; лічильник «Знайдено N із M».</span></li>
+<li><span>6</span><span>Дії залежать від ролі: пункти без прав не показуються, а сервер перевіряє права ще раз.</span></li>
+<li><span>7</span><span>Конфлікт аудиторії, викладача чи групи блокує збереження; зберегти можна лише з причиною, її видно в журналі.</span></li>
+</ol></div></div>
+</section>
+
+<section class="scr" id="changes">
+<a class="back" href="#top">↑ угору</a>
+<h2>5. Керування → Зміни на дату</h2>
+<p class="meta">Маршрут <code>/changes</code> · історія US-08 · натисніть «Дії» на першій картці, щоб відкрити діалог</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><a class="on" href="#lessons">Керування</a><a href="#export">Експорт</a><a href="#audit">Журнал дій</a></div>
+  <div class="tabs"><a href="#lessons">Розклад</a><a class="on" href="#changes">Зміни на дату</a><a href="#data">Дані</a><a href="#groups">Групи</a><a href="#departments">Кафедри</a><a href="#users">Користувачі</a><a href="#semester">Семестр</a></div>
+  <div class="body">
+    <span class="box">Семестр ▾</span><span class="box sel">Група: КН-321 ▾</span><i class="n">1</i><span style="float:right"><a class="btn" href="#export">Excel</a><a class="btn" href="#audit">Журнал</a><a class="btn p" href="#lessons">+ Заняття</a></span>
+    <div class="days"><a href="#changes">Пн 7</a><a class="on" href="#changes">Вт 8</a><a href="#changes">Ср 9</a><a href="#changes">Чт 10</a><a href="#changes">Пт 11</a><a href="#changes">Сб 12</a></div><i class="n">2</i>
+    <div class="t">Вівторок, 8 грудня</div><span class="chip">15-й тиждень</span><span class="chip">I Непарний</span><span class="chip on">Режим редагування</span><div style="height:8px"></div>
+    <div class="pair"><div class="no">2<br>пара</div><div class="c"><span class="chip g">Лекція</span> 09:50–11:10<b>Операційні системи</b>доц. Коваленко О. М. · А.402 · <span class="chip">Потік КН-3</span>
+      <div style="text-align:right"><a href="#" class="btn" onclick="openDlg();return false">⋯ Дії ▸ Заміна / перенесення</a><i class="n">3</i></div></div></div>
+    <div class="pair"><div class="no">3<br>пара</div><div class="c"><span class="chip g">Практика</span> 11:30–12:50<b>Англійська мова за проф. спрямуванням</b>доц. Гриценко Н. С. · А.203А · <span class="chip w">1-а підгрупа</span><div style="text-align:right"><span class="btn">⋯ Дії</span></div></div></div>
+    <div id="dlg" class="modal-bg hidden"><div class="modal">
+      <div style="display:flex"><b style="font-size:15px;flex:1">Зміна: Операційні системи</b><a href="#" onclick="closeDlg();return false" class="btn" style="margin:0">✕</a></div>
+      <small style="color:var(--mut)">Вівторок, 8 грудня · 2 пара · Лекція</small>
+      <div style="margin-top:8px"><b>Що робимо</b> <i class="n">4</i></div>
+      <div class="opts">
+        <label><input type="radio" name="act" value="c" checked onchange="act()">✕ Скасувати<small>Пара не відбудеться лише цього дня, шаблон не зміниться.</small></label>
+        <label><input type="radio" name="act" value="r" onchange="act()">⇄ Заміна<small>Інший викладач, аудиторія або час у цей день.</small></label>
+        <label><input type="radio" name="act" value="m" onchange="act()">→ Перенести<small>Пара відбудеться іншого дня або в інший час.</small></label>
+      </div>
+      <div id="extraR" class="hidden"><small>Викладач</small><div class="fld">доц. Коваленко О. М. ▾</div><small>Аудиторія</small><div class="fld">А.402 ▾</div></div>
+      <div id="extraM" class="hidden"><small>Нова дата й пара</small><div class="fld">09.12.2026 · 3 пара ▾</div></div>
+      <small>Причина <i class="n">5</i></small><div class="fld">Напр. «лікарняний», «відрядження», «святковий день»</div>
+      <small style="color:var(--mut)">Причина зберігається в журналі аудиту й показується студентам.</small>
+      <div style="text-align:right;margin-top:8px"><a href="#" class="btn" onclick="closeDlg();return false">Скасувати</a><a href="#" class="btn p" onclick="closeDlg();return false">✓ Зберегти зміну</a><i class="n">6</i></div>
+    </div></div>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Вибір семестру й групи; кнопки «Excel» і «Журнал» ведуть на відповідні екрани.</span></li>
+<li><span>2</span><span>Смуга днів тижня замість календарної сітки: обрано день, нижче картки його пар.</span></li>
+<li><span>3</span><span>«Дії» на картці → «Заміна / перенесення». Для основного заняття на дату допустима одна зміна, додаткових пар може бути кілька.</span></li>
+<li><span>4</span><span>Три варіанти: скасувати, заміна, перенести. Вибір змінює поля нижче (спробуйте).</span></li>
+<li><span>5</span><span>Причина необов'язкова; потрапляє в журнал і на публічний розклад.</span></li>
+<li><span>6</span><span>Збереження перевіряє конфлікти; студенти бачать зміну одразу (кеш публічних запитів скидається).</span></li>
+</ol></div></div>
+</section>
+
+<section class="scr" id="data">
+<a class="back" href="#top">↑ угору</a>
+<h2>6. Керування → Дані (довідники)</h2>
+<p class="meta">Маршрут <code>/admin/data</code> · викладачі, дзвінки · історії US-01, US-02</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><a class="on" href="#lessons">Керування</a><a href="#export">Експорт</a><a href="#audit">Журнал дій</a></div>
+  <div class="tabs"><a href="#lessons">Розклад</a><a href="#changes">Зміни на дату</a><a class="on" href="#data">Дані</a><a href="#groups">Групи</a><a href="#departments">Кафедри</a><a href="#users">Користувачі</a><a href="#semester">Семестр</a></div>
+  <div class="body">
+    <div class="t">Дані</div><div class="sub"></div>
+    <a href="#data" class="chip on" id="tTeach" onclick="tab('t');return false">Викладачі</a><a href="#data" class="chip" id="tBell" onclick="tab('b');return false">Дзвінки</a> <small>Викладачів: 12</small><i class="n">1</i>
+    <div id="pTeach" style="margin-top:8px">
+      <span class="box" style="width:50%">🔍 Ім'я, кафедра, посада…</span><i class="n">2</i><a class="btn p" style="float:right" href="#data">+ Додати викладача</a>
+      <div class="row" style="clear:both"><span class="av"></span><span class="grow"><b>Бондар Петро Олексійович</b><small>асистент</small></span><span class="grow">Кафедра комп'ютерних наук</span><span class="ac"><span>✎ Редагувати</span><span class="x">🗑</span></span></div>
+      <div class="row"><span class="av"></span><span class="grow"><b>Гриценко Наталія Степанівна</b><small>доцент · канд. філол. наук</small></span><span class="grow">Кафедра іноземних мов</span><span class="ac"><span>✎ Редагувати</span><span class="x">🗑</span></span></div>
+    </div>
+    <div id="pBell" class="hidden" style="margin-top:8px">
+      <table class="g"><tr><th>Пара</th><th>Початок</th><th>Кінець</th></tr><tr><td>1</td><td>08:20</td><td>09:40</td></tr><tr><td>2</td><td>09:50</td><td>11:10</td></tr><tr><td>3</td><td>11:30</td><td>12:50</td></tr><tr><td>4</td><td>13:00</td><td>14:20</td></tr><tr><td>5</td><td>14:40</td><td>16:00</td></tr></table><i class="n">3</i>
+    </div>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Вкладки «Викладачі» та «Дзвінки» (клікніть, щоб перемкнути). Кількість записів поруч.</span></li>
+<li><span>2</span><span>Пошук фільтрує вже завантажений список; «Додати» відкриває діалог: ПІБ, посада, науковий ступінь, кафедра.</span></li>
+<li><span>3</span><span>Розклад дзвінків визначає час пар на всіх екранах.</span></li>
+</ol><p><a href="#departments">→ Кафедри</a></p></div></div>
+</section>
+
+<section class="scr" id="groups">
+<a class="back" href="#top">↑ угору</a>
+<h2>7. Керування → Групи</h2>
+<p class="meta">Маршрут <code>/admin/groups</code> · історія US-03 · натисніть «+ Додати групу»</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><a class="on" href="#lessons">Керування</a><a href="#export">Експорт</a><a href="#audit">Журнал дій</a></div>
+  <div class="tabs"><a href="#lessons">Розклад</a><a href="#changes">Зміни на дату</a><a href="#data">Дані</a><a class="on" href="#groups">Групи</a><a href="#departments">Кафедри</a><a href="#users">Користувачі</a><a href="#semester">Семестр</a></div>
+  <div class="body">
+    <div class="t">Групи</div><div class="sub"></div>
+    <span class="box" style="width:50%">🔍 Назва групи, курс або кафедра…</span><small> Показано 12 із 12</small><a class="btn p" style="float:right" href="#groups" onclick="document.getElementById('gForm').classList.toggle('hidden');return false">+ Додати групу</a>
+    <div id="gForm" class="form hidden" style="clear:both"><b>Нова група</b><div class="fld">Назва: 124</div><div class="fld">Кафедра ▾</div><div class="fld">Кількість студентів</div><small>Курс: <b>1</b> (визначено з назви)</small><i class="n">2</i></div>
+    <div class="row" style="clear:both"><span class="av"></span><span class="grow"><b>121</b><small>1 курс · 25 студентів</small></span><span class="grow">Кафедра комп'ютерних наук</span><span class="ac"><span>✎ Редагувати</span><span class="x">🗑</span></span></div>
+    <div class="row"><span class="av"></span><span class="grow"><b>КН-321</b><small>3 курс · 26 студентів</small></span><span class="grow">Кафедра комп'ютерних наук</span><span class="ac"><span>✎ Редагувати</span><span class="x">🗑</span></span></div>
+    <div class="row"><span class="av"></span><span class="grow"><b>ШІ-41</b><small>4 курс · 15 студентів</small></span><span class="grow">Лабораторія штучного інтелекту</span><span class="ac"><span>✎ Редагувати</span><span class="x">🗑</span></span></div><i class="n">1</i>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Рядок: назва, курс і кількість студентів, кафедра. Група відразу з'являється у формі заняття й публічному розкладі.</span></li>
+<li><span>2</span><span>Курс не вводиться вручну: його визначає назва (124 → 1 курс, 224 → 2 курс).</span></li>
+</ol></div></div>
+</section>
+
+<section class="scr" id="departments">
+<a class="back" href="#top">↑ угору</a>
+<h2>8. Керування → Кафедри і факультети</h2>
+<p class="meta">Маршрут <code>/admin/departments</code> · історія US-02 · натисніть 🗑 у першому рядку, щоб побачити попередження</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><a class="on" href="#lessons">Керування</a><a href="#export">Експорт</a><a href="#audit">Журнал дій</a></div>
+  <div class="tabs"><a href="#lessons">Розклад</a><a href="#changes">Зміни на дату</a><a href="#data">Дані</a><a href="#groups">Групи</a><a class="on" href="#departments">Кафедри</a><a href="#users">Користувачі</a><a href="#semester">Семестр</a></div>
+  <div class="body">
+    <div class="t">Факультети та кафедри</div><div class="sub"></div>
+    <span class="box" style="width:45%">🔍 Назва, код або факультет…</span><a class="btn p" style="float:right" href="#departments">+ Додати кафедру</a>
+    <div class="row" style="clear:both"><span class="av"></span><span class="grow"><b>Кафедра загальної фізики</b><small>PHYS</small></span><span class="grow">Фізико-технічний факультет</span><span class="ac"><span>✎ Редагувати</span><a href="#" onclick="document.getElementById('delDlg').classList.remove('hidden');return false" class="x">🗑</a></span></div>
+    <div class="row"><span class="av"></span><span class="grow"><b>Кафедра комп'ютерних наук</b><small>CS</small></span><span class="grow">Факультет математики та інформатики</span><span class="ac"><span>✎ Редагувати</span><span class="x">🗑</span></span></div><i class="n">1</i>
+    <div style="margin-top:10px;overflow:hidden"><small>Усього факультетів: 2</small><a class="btn p" style="float:right" href="#departments">+ Додати факультет</a></div>
+    <div class="row"><span class="av"></span><span class="grow"><b>Факультет математики та інформатики</b><small>FMI · ФМІ</small></span><span class="ac"><span>✎ Редагувати</span><span class="x">🗑</span></span></div><i class="n">2</i>
+    <div id="delDlg" class="hidden"><div class="modal-bg"><div class="modal">
+      <b style="font-size:15px">Видалити кафедру «Кафедра загальної фізики»?</b>
+      <div class="warnbox">⚠ Буде видалено також: <b>2 групи</b> (ФЗ-121, ФЗ-122), <b>1 викладача</b>, <b>9 занять</b> розкладу. Дію не можна скасувати.<i class="n">3</i></div>
+      <div style="text-align:right"><a href="#" class="btn" onclick="document.getElementById('delDlg').classList.add('hidden');return false">Скасувати</a><a href="#" class="btn d" onclick="document.getElementById('delDlg').classList.add('hidden');return false">Видалити разом із залежними</a><i class="n">4</i></div>
+    </div></div></div>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Кафедри з назвою, кодом і факультетом; пошук локальний.</span></li>
+<li><span>2</span><span>Нижче блок факультетів: кількість, додавання, редагування, видалення.</span></li>
+<li><span>3</span><span>Перед видаленням застосунок показує наслідки: пов'язані групи, викладачів, заняття (сервер повертає перелік до підтвердження).</span></li>
+<li><span>4</span><span>Небезпечна кнопка підписана наслідком і відрізняється кольором; видалення пишеться в журнал дій.</span></li>
+</ol></div></div>
+</section>
+
+<section class="scr" id="users">
+<a class="back" href="#top">↑ угору</a>
+<h2>9. Керування → Користувачі</h2>
+<p class="meta">Маршрут <code>/admin/users</code> · історія US-13 · натисніть «Редагувати» в першому рядку</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><a class="on" href="#lessons">Керування</a><a href="#export">Експорт</a><a href="#audit">Журнал дій</a></div>
+  <div class="tabs"><a href="#lessons">Розклад</a><a href="#changes">Зміни на дату</a><a href="#data">Дані</a><a href="#groups">Групи</a><a href="#departments">Кафедри</a><a class="on" href="#users">Користувачі</a><a href="#semester">Семестр</a></div>
+  <div class="body">
+    <div class="t">Користувачі</div><small style="color:var(--mut)">Лише персонал; студентські акаунти не показуються. Видно тих, ким можна керувати.</small><div style="height:6px"></div>
+    <span class="box" style="width:45%">🔍 Ім'я, email або роль…</span><small> Показано 9 із 9</small><a class="btn p" style="float:right" href="#users">+ Додати користувача</a><i class="n">1</i>
+    <div class="row" style="clear:both"><span class="av"></span><span class="grow"><b>Адмін ФМІ</b><small>fmi.admin@chnu.edu.ua</small><span class="chip">Адміністратор факультету · Факультет математики та інформатики</span><i class="n">2</i></span><span class="ac"><a href="#" onclick="document.getElementById('uEdit').classList.toggle('hidden');return false">✎ Редагувати</a><span class="x">🗑</span></span></div>
+    <div id="uEdit" class="form hidden"><b>Ролі користувача</b><br>
+      <span class="chip on">Адміністратор факультету ✕</span> <span class="chip">+ додати роль ▾</span><i class="n">3</i>
+      <div class="fld">Область: Факультет математики та інформатики ▾ <i class="n">4</i></div>
+      <span class="btn">Скасувати</span><span class="btn p">Зберегти</span></div>
+    <div class="row"><span class="av"></span><span class="grow"><b>Марина Диспетчер</b><small>dispatcher@chnu.edu.ua</small><span class="chip">Диспетчер розкладу</span></span><span class="ac"><span>✎ Редагувати</span><span class="x">🗑</span></span></div>
+    <div class="row"><span class="av"></span><span class="grow"><b>Суперадміністратор</b> <span class="chip w">Це ви</span><small>admin@chnu.edu.ua</small><span class="chip">Суперадміністратор</span><i class="n">5</i></span><span class="ac"><span>✎ Редагувати</span></span></div>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Список обмежується тими, ким може керувати поточний користувач.</span></li>
+<li><span>2</span><span>Ролі показано під email чипами з областю дії (факультет, кафедра), а не окремою колонкою.</span></li>
+<li><span>3</span><span>Ролі додаються і знімаються чипами; незмінені призначення не відправляються на сервер.</span></li>
+<li><span>4</span><span>Для ролей факультету і кафедри обов'язкова область. Ієрархія: суперадмін 100 &gt; головний 80 &gt; адмін факультету 60 &gt; адмін кафедри / диспетчер 40 &gt; викладач 10; призначати можна лише нижчу роль у своїй області.</span></li>
+<li><span>5</span><span>Себе видалити не можна (позначка «Це ви»); студентську роль не пропонують.</span></li>
+</ol></div></div>
+</section>
+
+<section class="scr" id="semester">
+<a class="back" href="#top">↑ угору</a>
+<h2>10. Керування → Семестр</h2>
+<p class="meta">Маршрут <code>/admin/semester</code> · історія US-04 · натисніть «Змінити дати»</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><a class="on" href="#lessons">Керування</a><a href="#export">Експорт</a><a href="#audit">Журнал дій</a></div>
+  <div class="tabs"><a href="#lessons">Розклад</a><a href="#changes">Зміни на дату</a><a href="#data">Дані</a><a href="#groups">Групи</a><a href="#departments">Кафедри</a><a href="#users">Користувачі</a><a class="on" href="#semester">Семестр</a></div>
+  <div class="body">
+    <div class="t">Семестр</div><a class="btn p" style="float:right" href="#semester">+ Додати семестр</a><div class="sub"></div>
+    <div class="cols" style="gap:12px;clear:both">
+      <div class="row" style="display:block;flex:1;border:2px solid #4a5560"><small>2026/2027</small><span class="chip on" style="float:right;margin-top:-14px">Поточний</span><div class="t">I семестр</div><small>Початок</small>Вівторок, 1 вересня<br><small>Кінець</small>Неділя, 10 січня<br><small>Перший тиждень</small>I Непарний<div style="text-align:right"><a href="#" onclick="document.getElementById('sEdit').classList.toggle('hidden');return false" class="btn">✎ Змінити дати</a><i class="n">1</i></div></div>
+      <div class="row" style="display:block;flex:1"><small>2026/2027</small><div class="t">II семестр</div><small>Початок</small>Понеділок, 22 лютого<br><small>Кінець</small>Понеділок, 31 травня<br><small>Перший тиждень</small>I Непарний<div style="text-align:right"><span class="btn">✎ Змінити дати</span></div></div>
+    </div>
+    <div id="sEdit" class="form hidden"><b>Дати семестру</b><br><span class="box">01 ▾</span><span class="box">вересня ▾</span><span class="box">2026 ▾</span> — <span class="box">10 ▾</span><span class="box">січня ▾</span><span class="box">2027 ▾</span><i class="n">2</i><br>Перший тиждень: <span class="chip on">I Непарний</span><span class="chip">II Парний</span><br><span class="btn">Скасувати</span><span class="btn p">Зберегти</span></div>
+    <small style="color:var(--mut)">Після зміни дати початку тижні перегенеровуються автоматично; далі парність чергується.</small><i class="n">3</i>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Картка на семестр; поточний виділено рамкою й чипом. «Змінити дати» відкриває форму.</span></li>
+<li><span>2</span><span>Дата вводиться трьома списками «день / місяць / рік» замість нативного календаря (він обрізав поля).</span></li>
+<li><span>3</span><span>Від дати початку залежить, який тиждень непарний; номери тижнів і парність у розкладі перераховуються, кеш публічних запитів скидається.</span></li>
+</ol></div></div>
+</section>
+
+<section class="scr" id="export">
+<a class="back" href="#top">↑ угору</a>
+<h2>11. Експорт у Excel</h2>
+<p class="meta">Маршрут <code>/export</code> · історія US-12 · клікайте по групах, щоб вибрати</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><a href="#lessons">Керування</a><a class="on" href="#export">Експорт</a><a href="#audit">Журнал дій</a></div>
+  <div class="body">
+    <small style="color:var(--warn);font-weight:700">ДРУК І АРХІВИ</small><div class="t">Експорт розкладу</div><a href="#lessons" style="float:right;margin-top:-22px">‹ До керування</a>
+    <small style="color:var(--mut)">Дворядкова сітка «непарний / парний тиждень», об'єднані клітинки, Landscape, аркуш на групу.</small>
+    <div class="cols" style="gap:14px;margin-top:10px;flex-wrap:nowrap"><div style="flex:1;min-width:0">
+      <span class="box">Семестр: II семестр (2027) ▾</span><span class="box" style="width:45%">🔍 Пошук групи, напр. КН-3</span><i class="n">1</i><br>
+      <a href="#export" class="btn" onclick="selAll(true);return false">Обрати всі</a><a href="#export" class="btn" onclick="selAll(false);return false">Зняти вибір</a><small style="display:inline"> Показано 12 із 12</small><i class="n">2</i><br>
+      <small><b>1 КУРС</b></small>
+      <div class="grid2">
+        <div class="row g"><span class="cb"></span>121<small>Каф. комп'ютерних наук</small></div>
+        <div class="row g"><span class="cb"></span>122<small>Каф. комп'ютерних наук</small></div>
+        <div class="row g"><span class="cb"></span>ФЗ-121<small>Каф. загальної фізики</small></div>
+      </div>
+      <small><b>3 КУРС</b></small>
+      <div class="grid2">
+        <div class="row g"><span class="cb"></span>КН-321<small>Каф. комп'ютерних наук</small></div>
+        <div class="row g"><span class="cb"></span>КН-322<small>Каф. комп'ютерних наук</small></div>
+        <div class="row g"><span class="cb"></span>ПЗ-321<small>Каф. ПЗ</small></div>
+      </div><i class="n">3</i>
+    </div>
+    <div style="flex:0 0 190px" class="row"><div><small>ФАЙЛ</small><b id="cnt" style="font-size:20px">0</b> груп обрано<br><small>Позначте групи — на кожну буде окремий аркуш.</small><span class="btn p dis" id="xbtn" style="margin-top:6px">⭳ Експортувати .xlsx</span><i class="n">4</i><br><small>Файл не зберігається на сервері.</small></div></div></div>
+    <div class="warnbox">Якщо занять немає: «Для вибраних груп немає занять для експорту.»<i class="n">5</i></div>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Семестр і пошук групи; список згруповано за курсами.</span></li>
+<li><span>2</span><span>«Обрати всі» й «Зняти вибір» діють на видимий (відфільтрований) список.</span></li>
+<li><span>3</span><span>Група вибирається кліком по картці; у підписі кафедра й факультет.</span></li>
+<li><span>4</span><span>Кнопка неактивна, поки нічого не вибрано. У файлі верхня клітинка пари — непарний тиждень, нижня — парний; щотижневі й потокові пари об'єднано; формули з тексту екрануються.</span></li>
+<li><span>5</span><span>Порожній результат не віддає порожній файл, а показує повідомлення. Експорт записується в журнал дій.</span></li>
+</ol></div></div>
+</section>
+
+<section class="scr" id="audit">
+<a class="back" href="#top">↑ угору</a>
+<h2>12. Журнал дій</h2>
+<p class="meta">Маршрут <code>/audit</code> · історія US-14 · натисніть чип-фільтр, щоб відфільтрувати події</p>
+<div class="cols"><div class="wf">
+<div class="frame">
+  <div class="nav"><span class="logo"></span><b>Розклад занять ЧНУ</b><a href="#public">Розклад</a><a href="#lessons">Керування</a><a href="#export">Експорт</a><a class="on" href="#audit">Журнал дій</a></div>
+  <div class="body">
+    <small style="color:var(--warn);font-weight:700">ПРОЗОРІСТЬ ЗМІН</small><div class="t">Журнал дій</div><span style="float:right;margin-top:-22px"><span class="btn">⟳ Оновити</span><a href="#lessons">‹ До керування</a></span>
+    <small style="color:var(--mut)">Хто, коли і що змінив у розкладі: з причиною та об'єктом зміни.</small><div style="height:8px"></div>
+    <span id="fl"><a href="#audit" class="chip on" data-k="all" onclick="flt(this);return false">Усі події</a><a href="#audit" class="chip" data-k="Створення" onclick="flt(this);return false">Створення</a><a href="#audit" class="chip" data-k="Редагування" onclick="flt(this);return false">Редагування</a><a href="#audit" class="chip" data-k="Видалення" onclick="flt(this);return false">Видалення</a><a href="#audit" class="chip" data-k="Зміни" onclick="flt(this);return false">Зміни на дату</a><a href="#audit" class="chip" data-k="Експорт" onclick="flt(this);return false">Експорт</a></span><span class="box" style="float:right;width:30%">🔍 Email, причина, дія…</span><i class="n">1</i>
+    <div style="margin:10px 0 6px;clear:both"><small><b>8 грудня 2026 р.</b></small><i class="n">2</i></div>
+    <div class="row ev" data-k="Зміни"><span class="av"></span><span class="grow"><b>Зміна на дату: скасовано</b><small>Операційні системи · причина: «лікарняний»</small>fmi.admin@chnu.edu.ua</span><small>10:14</small></div>
+    <div class="row ev" data-k="Редагування"><span class="av"></span><span class="grow"><b>Редагування заняття</b><small>КН-321 · Бази даних</small>dispatcher@chnu.edu.ua</span><small>09:02</small></div>
+    <div class="row ev" data-k="Створення"><span class="av"></span><span class="grow"><b>Створення групи</b><small>124</small>admin@chnu.edu.ua</span><small>08:40</small></div>
+    <div class="row ev" data-k="Видалення"><span class="av"></span><span class="grow"><b>Видалення кафедри</b><small>з наслідками: 2 групи, 9 занять</small>admin@chnu.edu.ua</span><small>08:31</small></div>
+    <div class="row ev" data-k="Експорт"><span class="av"></span><span class="grow"><b>Експорт у Excel</b><small>Розклад</small>admin@chnu.edu.ua</span><small>00:13</small></div><i class="n">3</i>
+  </div>
+</div>
+</div>
+<div class="notes"><h3>Поведінка</h3><ol>
+<li><span>1</span><span>Фільтри за типом події й пошук за email, причиною чи дією.</span></li>
+<li><span>2</span><span>Події згруповано за днями; у заголовку дня кількість подій.</span></li>
+<li><span>3</span><span>Записи створюються автоматично для змін довідників, календаря, користувачів і ролей, змін на дату й експорту; журнал не редагується.</span></li>
+</ol></div></div>
+</section>
+
+<section class="scr" id="diff">
+<a class="back" href="#top">↑ угору</a>
+<h2>Що змінилося порівняно з вайрфреймами спринту 1</h2>
+<p class="meta">Порівняння з <a href="../sprint-1/06_wireframes.html">sprint-1/06_wireframes.html</a> (три схематичні екрани: диспетчер, мобільний «Сьогодні», експорт)</p>
+<table class="diff"><tr><th style="width:16%">Екран</th><th>Спринт 1</th><th>MVP (цей документ)</th><th style="width:22%">Причина</th></tr>
+<tr><td>Робота диспетчера</td><td>Календарна сітка пар × дні з drag &amp; drop</td><td>Список занять із фільтрами і пошуком (екран 4); точкові зміни на дату через смугу днів і діалог (екран 5)</td><td>швидший пошук і редагування; безпечніше за перетягування</td></tr>
+<tr><td>Конфлікти</td><td>Підсвічена клітинка і банер</td><td>Блокування збереження, дозвіл «попри конфлікт» лише з причиною в журналі</td><td>відстежуваність рішень</td></tr>
+<tr><td>Публічний розклад</td><td>Лише мобільний «Сьогодні»</td><td>Десктоп і телефон, перемикач День / Тиждень, смуга днів, підгрупа, парність</td><td>розклад потрібен студентам без входу на будь-якому пристрої</td></tr>
+<tr><td>Скасування й заміни</td><td>Не було</td><td>Діалог на три дії з причиною, яку бачать студенти</td><td>US-08</td></tr>
+<tr><td>Експорт</td><td>Режим Odd/Even шаблон, період, список груп</td><td>Групи за курсами, одна кнопка; формат фіксований: два рядки «непарний / парний», аркуш на групу</td><td>відтворює паперовий розклад</td></tr>
+<tr><td>Користувачі</td><td>Не було</td><td>Список із ролями під email, область дії, ієрархія, без студентів</td><td>US-13</td></tr>
+<tr><td>Довідники</td><td>Не було</td><td>Дані, Групи, Кафедри з попередженням про каскадне видалення; курс групи з назви</td><td>US-01…US-03; захист від випадкової втрати даних</td></tr>
+<tr><td>Семестр</td><td>Не було</td><td>Картки семестрів; дати «день / місяць / рік»; парність першого тижня</td><td>US-04; нативний календар обрізав поля</td></tr>
+<tr><td>Вхід, журнал дій</td><td>Не було</td><td>Окремі екрани входу (лише персонал) і журналу з фільтрами</td><td>US-13, US-14</td></tr>
+<tr><td>Навігація</td><td>Одна сторінка</td><td>Меню «Розклад · Керування · Експорт · Журнал» і вкладки розділу «Керування»</td><td>відокремлено публічну й службову частини</td></tr></table>
+</section>
+</main>
+<script>
+function setView(v){document.getElementById('viewDay').classList.toggle('hidden',v!=='day');document.getElementById('viewWeek').classList.toggle('hidden',v!=='week');document.getElementById('bDay').classList.toggle('on',v==='day');document.getElementById('bWeek').classList.toggle('on',v==='week')}
+function openDlg(){document.getElementById('dlg').classList.remove('hidden')}
+function closeDlg(){document.getElementById('dlg').classList.add('hidden')}
+function act(){var v=document.querySelector('input[name=act]:checked').value;document.getElementById('extraR').classList.toggle('hidden',v!=='r');document.getElementById('extraM').classList.toggle('hidden',v!=='m')}
+function tab(t){document.getElementById('pTeach').classList.toggle('hidden',t!=='t');document.getElementById('pBell').classList.toggle('hidden',t!=='b');document.getElementById('tTeach').classList.toggle('on',t==='t');document.getElementById('tBell').classList.toggle('on',t==='b')}
+function flt(el){var k=el.dataset.k;document.querySelectorAll('#fl .chip').forEach(function(c){c.classList.toggle('on',c===el)});document.querySelectorAll('.ev').forEach(function(r){r.classList.toggle('hidden',k!=='all'&&r.dataset.k!==k)})}
+function upd(){var n=document.querySelectorAll('#export .cb.on').length;document.getElementById('cnt').textContent=n;document.getElementById('xbtn').classList.toggle('dis',n===0)}
+function selAll(on){document.querySelectorAll('#export .cb').forEach(function(c){c.classList.toggle('on',on)});upd()}
+document.querySelectorAll('#export .row.g').forEach(function(l){l.style.cursor='pointer';l.addEventListener('click',function(){l.querySelector('.cb').classList.toggle('on');upd()})});
+</script>
+</body>
+</html>

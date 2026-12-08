@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Workshop: User story format and Acceptance criteria (усі історії MVP) · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-02" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 2 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Зустріч / протокол</p>
+    <h1>Workshop: User story format and Acceptance criteria (усі історії MVP)</h1>
+    <p class="ip-task">Завдання лаби 4: Workshop: User story format and Acceptance criteria (описати специфікації історій користувача і Acceptance criteria для всіх Product Backlog items for MVP). Обов’язково використовуйте  Index Card Generator Template (Google Sheets) — BA, QA, PM, Team Lead with developers. В Workshop бере участь вся команда</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>BA, QA, PM, Team Lead, вся команда</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Протокол воркшопу: формат історій і критерії приймання (усі 15 історій MVP)</h2>
+<p><em>Протокол складено за результатами сесії та артефактами проєкту.</em></p>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Формат</td>
+<td>воркшоп з форматом історій і критеріями приймання (AC); таблиця — Index Card Generator Template (Google Sheets) за описом лаби</td>
+</tr>
+<tr>
+<td>Дата</td>
+<td>28.10.2026: «Грумінг + planning poker» (<code>communication.md</code>, сесія 8). Перший варіант AC для історій Спринтів 2–4 записано 21.10 (<a href="s3-04.html">s3-04</a>)</td>
+</tr>
+<tr>
+<td>Учасники</td>
+<td>Team 5: Загул Іван (Team Lead, Backend), Катриніна Наталія (UI/UX), Кісель Наталія (BA, план тестування), Новицький Олександр (Full-Stack)</td>
+</tr>
+<tr>
+<td>Мета</td>
+<td>описати специфікації історій і AC для всіх 15 історій MVP, щоб кожна мала перевірку до початку розробки</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Агенда:</strong></p>
+<ol>
+<li>Формат історії: «Як &lt;роль&gt;, я хочу… щоб…».</li>
+<li>Формат і мінімум AC для DoR.</li>
+<li>Розбір історій по епіках E-01…E-07.</li>
+<li>Перевірка, що кожен AC можна перевірити тестом або ручним сценарієм.</li>
+<li>Дії й відкриті питання.</li>
+</ol>
+<h2>Хід обговорення</h2>
+<p><strong>1. Формат історії.</strong> Розглядали два варіанти: вільний опис і шаблон «Як &lt;роль&gt;, я хочу… щоб…». Обрали шаблон, бо він один для беклогу в <code>backlog.md</code> і для майбутнього імпорту в Jira (<code>jira.md</code>, розділ 3). Ролі беруть з <code>requirements.md</code>, розділ 1.3.</p>
+<p><strong>2. Формат AC.</strong> Варіант «одна фраза на історію» відхилили: тоді не видно, що саме перевіряти. Обрали список перевірюваних умов, мінімум два на історію (умова DoR, <code>backlog.md</code>, розділ 3). Аргумент: RTM прив'язує тест до окремої умови (FR-01…FR-15), тому чим конкретніший AC, тим простіше доказати його виконання. Результат: від 2 до 4 AC на історію (US-03 — 2, US-12 — 4).</p>
+<p><strong>3. Розбір по епіках.</strong></p>
+<ul>
+<li><em>E-01 Довідники (US-01, US-02, US-03).</em> AC на CRUD, унікальність коду і відмову 409 при видаленні використаного запису. Перша чернетка не вимагала перевірки наслідків при видаленні викладача. AC уточнили так, щоб видалення використаного викладача давало 409 (пізніше це підтвердив дефект BUG-05).</li>
+<li><em>E-02 Календар (US-04).</em> Дати мають бути валідні; тижні перегенеровуються при зміні старту; другий семестр починає з тижня 1. Це правила BR-04 і BR-05.</li>
+<li><em>E-03 Ядро розкладу (US-05).</em> Кілька груп, викладачів і аудиторій в одному занятті; перевірка конфліктів; запис в audit.</li>
+<li><em>E-04 Конфлікти (US-06, US-07, US-08).</em> ERROR блокує збереження, WARNING лише попереджає (BR-01, BR-02). Збереження попри конфлікт — лише з правом і причиною. Для перенесення, скасування й заміни AC фіксують статуси <code>MOVED_OUT</code>, <code>MOVED_IN</code>, <code>CANCELLED</code>, <code>REPLACED</code> і те, що базовий розклад не змінюється. Рішення про override узгоджено ще 30.09 (<code>communication.md</code>, журнал рішень).</li>
+<li><em>E-05 Публічний перегляд (US-09, US-10, US-11).</em> Публічний роутер лише GET, день і тиждень, назви замість id. Мобільний екран: 390 px без горизонтального скролу, поточна пара підсвічена.</li>
+<li><em>E-06 Excel (US-12).</em> Альбомна орієнтація, дворядкова сітка ODD/EVEN, кілька груп, повторювана шапка.</li>
+<li><em>E-07 Адміністрування (US-13, US-14, US-15).</em> Права перевіряються на backend. Журнал дій має автора, дію і старі та нові значення. Для QA AC — наявність RTM з доказами.</li>
+</ul>
+<p><strong>4. Тестованість.</strong> Перевірили кожен AC: має бути тест (автотест або ручний сценарій з TC-01…TC-12). Усі AC, що стосуються поведінки, мають пару в RTM (<a href="s4-06.html">s4-06</a>). AC для US-10 і US-12 пов'язані з ручною перевіркою (390 px, відкриття файлу), тому їх позначено як ручні.</p>
+<p><strong>5. Ризик відповідей замовника.</strong> Відповідей замовника в репозиторії немає (<a href="s1-02.html">s1-02</a>). AC спираються на ТЗ і статут. Ризик R-02 лишився активним; це зафіксовано в <a href="s4-11.html">реєстрі ризиків</a>.</p>
+<h2>Результат: AC для 15 історій</h2>
+<p>Тексти AC — з поля Acceptance Criteria у <a href="../assets/jira-backlog.csv">jira-backlog.csv</a>. Колонка «Доказ» вказує на тести з RTM.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Історія</th>
+<th>Acceptance criteria</th>
+<th>Доказ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>Факультети й кафедри</td>
+<td>CRUD; унікальність коду; 409 при видаленні кафедри з викладачами або групами</td>
+<td><code>test_reference_api.py</code>, <code>test_scope_routes.py</code>, TC-02</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>Викладачі й кафедри</td>
+<td>форма містить ПІБ, кафедру, посаду; скорочене ім'я генерується; видалення використаного викладача — 409</td>
+<td><code>test_reference_api.py</code>, <code>test_scope_routes.py</code> (<code>test_teacher_delete_needs_all_departments_in_scope</code>)</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>Групи, підгрупи</td>
+<td>курс визначається з назви (124 → 1, 224 → 2); підгрупи прив'язані до групи</td>
+<td><code>test_reference_api.py</code> (природне сортування, курс)</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>Семестр і парність</td>
+<td>дати валідні; тижні перегенеровуються; ІІ семестр з 1</td>
+<td><code>test_calendar_service.py</code> (6)</td>
+</tr>
+<tr>
+<td>US-05</td>
+<td>Заняття з кількома ресурсами</td>
+<td>кілька груп, викладачів і аудиторій; перевірка конфліктів; запис в audit</td>
+<td><code>test_schedule_api.py</code> (12), <code>test_conflicts_service.py</code> (22), TC-03</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td>Конфлікти до збереження</td>
+<td>ERROR блокує; WARNING показує попередження; текст конфлікту зрозумілий</td>
+<td><code>test_conflicts_service.py</code>, TC-04</td>
+</tr>
+<tr>
+<td>US-07</td>
+<td>Збереження попри конфлікт</td>
+<td>кнопка активна лише з правом і причиною; audit містить причину</td>
+<td><code>test_schedule_changes_api.py</code> (35), TC-05, TC-10</td>
+</tr>
+<tr>
+<td>US-08</td>
+<td>Перенос, скасування, заміна</td>
+<td>статуси MOVED_OUT, MOVED_IN, CANCELLED, REPLACED; базовий розклад не змінюється</td>
+<td><code>test_schedule_changes_api.py</code>, <code>test_schedule_view.py</code> (28), TC-06, TC-07</td>
+</tr>
+<tr>
+<td>US-09</td>
+<td>Публічний розклад групи</td>
+<td>публічний роутер лише GET; день і тиждень; назви замість id</td>
+<td><code>test_public_api.py</code> (9), TC-08</td>
+</tr>
+<tr>
+<td>US-10</td>
+<td>«Сьогодні» на телефоні</td>
+<td>390 px: картки без горизонтального скролу; поточна пара підсвічена</td>
+<td><code>SchedulePage.test.tsx</code> (4), TC-12 (вручну)</td>
+</tr>
+<tr>
+<td>US-11</td>
+<td>Особистий розклад викладача</td>
+<td>розклад викладача; заміна показує замісника; без редагування</td>
+<td><code>test_schedule_view.py</code>, ручна перевірка</td>
+</tr>
+<tr>
+<td>US-12</td>
+<td>Excel для друку</td>
+<td>XLSX відкривається; альбомна орієнтація; ODD/EVEN; кілька груп</td>
+<td><code>test_excel_service.py</code> (44), <code>test_export_api.py</code> (14), TC-09</td>
+</tr>
+<tr>
+<td>US-13</td>
+<td>Користувачі й ролі</td>
+<td>CRUD користувачів; рольові права; захист адміністратора від підвищення до суперадміністратора</td>
+<td><code>test_users_api.py</code> (76), <code>test_scope_routes.py</code> (39)</td>
+</tr>
+<tr>
+<td>US-14</td>
+<td>Журнал дій</td>
+<td>audit з автором, дією, старими і новими значеннями; доступ за правом</td>
+<td><code>test_schedule_changes_api.py</code> (<code>test_audit_endpoint_needs_permission</code>), <code>test_auto_audit.py</code> (4)</td>
+</tr>
+<tr>
+<td>US-15</td>
+<td>Тести й RTM</td>
+<td>RTM покриває Must; ручні сценарії; тести прогоняються</td>
+<td>RTM (<a href="s4-06.html">s4-06</a>); 535 backend і 85 frontend (08.12)</td>
+</tr>
+</tbody>
+</table>
+<p>Примітка до AC US-15: у CSV для імпорту в Jira (<code>jira-backlog.csv</code>) 08.12 замінено цифри 18.11 (109 і 24) на 535 і 85 (<a href="s4-08.html">s4-08</a>).</p>
+<h2>Рішення</h2>
+<table>
+<thead>
+<tr>
+<th>Рішення</th>
+<th>Обґрунтування</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Формат «Як &lt;роль&gt;, я хочу… щоб…» для всіх 15 історій</td>
+<td>єдиний формат для беклогу й Jira</td>
+</tr>
+<tr>
+<td>Від 2 до 4 AC на історію, кожен перевірюваний</td>
+<td>умова DoR; прив'язка до RTM</td>
+</tr>
+<tr>
+<td>Збереження попри конфлікт — лише з правом і причиною</td>
+<td>BR-01, рішення 30.09</td>
+</tr>
+<tr>
+<td>AC на видалення використаних довідників — 409</td>
+<td>захист цілісності даних</td>
+</tr>
+<tr>
+<td>Для UI-AC (390 px, Excel) — ручна перевірка</td>
+<td>неможливо повністю автоматизувати без E2E</td>
+</tr>
+</tbody>
+</table>
+<h2>Дії</h2>
+<table>
+<thead>
+<tr>
+<th>Хто</th>
+<th>Що</th>
+<th>До коли</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Кісель Наталія (BA)</td>
+<td>звести AC у карток Index Card і внести в беклог</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>Загул Іван (Team Lead)</td>
+<td>перевірити AC на технічну здійсненність, особливо конфлікти й парність</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>Кісель Наталія (BA) і Новицький Олександр (Full-Stack)</td>
+<td>прив'язати тести до AC у RTM</td>
+<td>11.11.2026</td>
+</tr>
+</tbody>
+</table>
+<h2>Проблеми</h2>
+<ul>
+<li>Таблиця Index Card Generator, яку заповнювали на воркшопі, у репозиторії не збережена. У <code>templates/index-card.csv</code> лише заголовки.</li>
+<li>Відповіді замовника до AC немає: AC спираються на ТЗ (R-02).</li>
+</ul>
+<p><a class="tpl-download" href="../templates/index-card.csv">Завантажити шаблон (CSV)</a></p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-01.html" rel="prev" title="Описати вимоги використовуючи Use case specification (декілька use case для всіх…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Описати вимоги використовуючи Use case specification (декілька use case для всіх…</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-02" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-03.html" rel="next" title="Розрахунок часу виконання елементів беклогу та відхилень (O, P, N)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Розрахунок часу виконання елементів беклогу та відхилень (O, P, N)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development part: plan and start the next development sprint (user stories or Product… · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-33" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 33 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Розробка</p>
+    <h1>Development part: plan and start the next development sprint (user stories or Product…</h1>
+    <p class="ip-task">Development part: plan and start the next development sprint (user stories or Product Backlog items) - Developers and QA</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>Developers and QA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Розробка: план і початок наступного спринту</h2>
+<p><strong>Що планували:</strong> наступні спринти розробки з історій беклогу. План — <code>backlog.md</code>, розділ 7: Спринт 3 — ядро розкладу і беклог; Спринт 4 — конфлікти, зміни, Excel, тести; Спринт 5 — регресія, демо, захист.</p>
+<p><strong>Що реально зроблено (git):</strong> основна частина коду з'явилася в трьох комітах.</p>
+<table>
+<thead>
+<tr>
+<th>Дата коміту</th>
+<th>Коміт</th>
+<th>Що додано</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13.10.2026</td>
+<td><code>ca4ac82</code></td>
+<td>backend FastAPI (MVP 1–6): довідники, календар, розклад, конфлікти, Excel, RBAC, кеш, аудит; міграції 0001 і 0002</td>
+</tr>
+<tr>
+<td>13.10.2026</td>
+<td><code>4ab1782</code></td>
+<td>оновлення дорожньої карти</td>
+</tr>
+<tr>
+<td>19.10.2026</td>
+<td><code>d63dfce</code></td>
+<td>сервіс представлення розкладу, публічний API (лише GET), зміни на дату (MOVE, CANCEL, REPLACE, міграція 0003), журнал дій, демо-дані</td>
+</tr>
+<tr>
+<td>19.10.2026</td>
+<td><code>86093de</code></td>
+<td>React-фронтенд: публічний розклад і робоче місце диспетчера (46 файлів)</td>
+</tr>
+<tr>
+<td>19.10.2026</td>
+<td><code>aa0073e</code>, <code>e73d10e</code>, <code>9c4838a</code></td>
+<td>документація спринтів 4–5; виправлення двох попереджень lint; злиття PR #1</td>
+</tr>
+</tbody>
+</table>
+<h2>Зв'язок із історіями беклогу</h2>
+<table>
+<thead>
+<tr>
+<th>Історія</th>
+<th>Де в коді</th>
+<th>Тести</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-05 Заняття з кількома ресурсами</td>
+<td><code>routes/schedule.py</code>, <code>models/schedule.py</code>, <code>services/conflicts.py</code></td>
+<td><code>test_schedule_api.py</code>, <code>test_conflicts_service.py</code></td>
+</tr>
+<tr>
+<td>US-08 Перенесення, скасування, заміна</td>
+<td><code>routes/schedule.py</code>, міграція 0003</td>
+<td><code>test_schedule_changes_api.py</code></td>
+</tr>
+<tr>
+<td>US-09 Публічний розклад без входу</td>
+<td><code>services/schedule_view.py</code>, <code>routes/public.py</code></td>
+<td><code>test_public_api.py</code>, <code>test_schedule_view.py</code></td>
+</tr>
+<tr>
+<td>US-14 Журнал дій</td>
+<td><code>routes/audit.py</code></td>
+<td><code>test_schedule_changes_api.py</code> (аудит)</td>
+</tr>
+<tr>
+<td>US-06, US-07 Конфлікти і override</td>
+<td><code>services/conflicts.py</code>, <code>frontend/src/components/LessonForm.tsx</code></td>
+<td><code>test_conflicts_service.py</code>, <code>test_schedule_api.py</code></td>
+</tr>
+</tbody>
+</table>
+<p>Докладніше: <a href="../schedule-view.html">Сервіс представлення розкладу</a>, <a href="../public-api.html">Публічний API</a>, <a href="../dispatcher-cabinet.html">Керування розкладом</a>.</p>
+<h2>Проблеми і рішення</h2>
+<ul>
+<li><strong>Дати комітів передують старту спринту.</strong> Коміти з backend — 13.10, з фронтенд — 19.10. Спринт 3 за графіком — 22.10–04.11. Історію не переписуємо: у документах фіксуємо фактичні дати комітів, а розбіжність пояснюємо тут.</li>
+<li><strong>Розбіжність у віднесенні US-09.</strong> За розділом 7 беклогу — Спринт 3, за таблицею — Спринт 4 (див. <code>s3-08</code>).</li>
+<li><strong>Коміти не мають міток спринтів.</strong> Розподіл коду за спринтами зроблено за планом (<code>backlog.md</code>, розділ 7), а не за історією комітів.</li>
+</ul>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-32.html" rel="prev" title="Уточнення і підтримка всіх артефактів продукту"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Уточнення і підтримка всіх артефактів продукту</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-33" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-34.html" rel="next" title="Development part: deliver increment (result) of 1st development sprint"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Development part: deliver increment (result) of 1st development sprint</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

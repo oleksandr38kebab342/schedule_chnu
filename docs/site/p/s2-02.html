@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Діаграма BPMN або activity · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-02" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 2 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Діаграма</p>
+    <h1>Діаграма BPMN або activity</h1>
+    <p class="ip-task">Завдання лаби 2: діаграма BPMN або activity - роблять тестувальники і бізнес-аналітик</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>роблять тестувальники і бізнес-аналітик</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Діаграма показує логіку створення заняття так, як її виконує <code>create_entry</code> (<code>backend/app/api/routes/schedule.py</code>). Це activity-діаграма в нотації flowchart: вона фіксує рішення і гілки, а не пули BPMN.</p>
+<pre class="mermaid">flowchart TD
+    A([&quot;Диспетчер відкриває форму заняття&quot;]) --&gt; B[&quot;Обирає дисципліну, тип, пару, день, парність&quot;]
+    B --&gt; C[&quot;Додає групи, підгрупи, потоки&quot;]
+    C --&gt; D[&quot;Додає викладачів і аудиторії&quot;]
+    D --&gt; E{&quot;Перевірка конфліктів&quot;}
+    E -- &quot;немає конфліктів&quot; --&gt; F[&quot;Зберегти заняття&quot;]
+    E -- &quot;є WARNING&quot; --&gt; W[&quot;Показати попередження&quot;] --&gt; F
+    E -- &quot;є ERROR&quot; --&gt; G[&quot;Не зберігати, показати конфлікти&quot;]
+    G --&gt; H{&quot;Введено причину override?&quot;}
+    H -- &quot;ні&quot; --&gt; X([&quot;Збереження заблоковано&quot;])
+    H -- &quot;так&quot; --&gt; I{&quot;Є право schedule.override_conflict?&quot;}
+    I -- &quot;ні&quot; --&gt; Y([&quot;403: немає права&quot;])
+    I -- &quot;так&quot; --&gt; J[&quot;Записати конфлікти з причиною&quot;]
+    J --&gt; F
+    F --&gt; K[&quot;Запис в audit_logs&quot;]
+    K --&gt; L[&quot;Скидання ключів кешу розкладу&quot;]
+    L --&gt; Z([&quot;Заняття збережено&quot;])
+</pre>
+<p>Гілка з <code>ERROR</code> без причини нічого не зберігає і повертає список конфліктів. Гілка з причиною доступна лише користувачам із правом <code>schedule.override_conflict</code>; без права відповідь 403. Кожне збереження пише запис в аудит і скидає кеш розкладу.</p>
+<p>У попередній версії (<code>modeling.md</code>) гілка «без права» вела до скасування. У коді розділено два випадки: без причини — не зберігається, з причиною без права — 403.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-01.html" rel="prev" title="Бізнес-правила як окремий вид нефункціональних вимог"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Бізнес-правила як окремий вид нефункціональних вимог</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-02" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-03.html" rel="next" title="Діаграми state-chart"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Діаграми state-chart</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>

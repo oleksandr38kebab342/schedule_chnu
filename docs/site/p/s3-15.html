@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Таблиця для естімації (Template_3_points_estimate_var2) · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-15" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 15 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Шаблон / таблиця</p>
+    <h1>Таблиця для естімації (Template_3_points_estimate_var2)</h1>
+    <p class="ip-task">Завдання лаби 4: підготовка таблиці - для естімації на основі шаблону Template_3_points_estimate_var2</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Таблиця для естимації</h2>
+<p>Таблиця за структурою трьохточкової оцінки: оптимістична O, номінальна N, песимістична P. Формула PERT — <code>E = (O + 4N + P) / 6</code>, відхилення <code>σ = (P − O) / 6</code> (<code>backlog.md</code>, розділ 5). Значення для п'яти історій — із джерела; для десяти — похідні від SP (курсив; примітка в <code>s3-13</code>). Колонка SP — з таблиці історій.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Історія</th>
+<th style="text-align: right;">O</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">P</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">σ</th>
+<th style="text-align: right;">SP (planning poker)</th>
+<th>Ранг (silent)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>Керувати факультетами й кафедрами</td>
+<td style="text-align: right;"><em>5</em></td>
+<td style="text-align: right;"><em>8</em></td>
+<td style="text-align: right;"><em>12</em></td>
+<td style="text-align: right;"><em>8.2</em></td>
+<td style="text-align: right;"><em>1.2</em></td>
+<td style="text-align: right;">5</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>Додавати викладачів і прив'язувати до кафедр</td>
+<td style="text-align: right;"><em>5</em></td>
+<td style="text-align: right;"><em>8</em></td>
+<td style="text-align: right;"><em>12</em></td>
+<td style="text-align: right;"><em>8.2</em></td>
+<td style="text-align: right;"><em>1.2</em></td>
+<td style="text-align: right;">5</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>Створювати групи й підгрупи</td>
+<td style="text-align: right;"><em>3</em></td>
+<td style="text-align: right;"><em>5</em></td>
+<td style="text-align: right;"><em>7</em></td>
+<td style="text-align: right;"><em>5.0</em></td>
+<td style="text-align: right;"><em>0.7</em></td>
+<td style="text-align: right;">3</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>Задати семестр і парність першого тижня</td>
+<td style="text-align: right;"><em>5</em></td>
+<td style="text-align: right;"><em>8</em></td>
+<td style="text-align: right;"><em>12</em></td>
+<td style="text-align: right;"><em>8.2</em></td>
+<td style="text-align: right;"><em>1.2</em></td>
+<td style="text-align: right;">5</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-05</td>
+<td>Створити заняття з кількома ресурсами</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12.7</td>
+<td style="text-align: right;">2.0</td>
+<td style="text-align: right;">8</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td>Бачити конфлікт до збереження</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">15.0</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">8</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-07</td>
+<td>Зберегти пару попри конфлікт із причиною</td>
+<td style="text-align: right;"><em>5</em></td>
+<td style="text-align: right;"><em>8</em></td>
+<td style="text-align: right;"><em>12</em></td>
+<td style="text-align: right;"><em>8.2</em></td>
+<td style="text-align: right;"><em>1.2</em></td>
+<td style="text-align: right;">5</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-08</td>
+<td>Перенести, скасувати, замінити пару на дату</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">12.3</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">8</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-09</td>
+<td>Переглянути розклад групи без входу</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">12.0</td>
+<td style="text-align: right;">1.3</td>
+<td style="text-align: right;">8</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-10</td>
+<td>Мобільний екран «Сьогодні»</td>
+<td style="text-align: right;"><em>5</em></td>
+<td style="text-align: right;"><em>8</em></td>
+<td style="text-align: right;"><em>12</em></td>
+<td style="text-align: right;"><em>8.2</em></td>
+<td style="text-align: right;"><em>1.2</em></td>
+<td style="text-align: right;">5</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-11</td>
+<td>Особистий розклад викладача і заміни</td>
+<td style="text-align: right;"><em>5</em></td>
+<td style="text-align: right;"><em>8</em></td>
+<td style="text-align: right;"><em>12</em></td>
+<td style="text-align: right;"><em>8.2</em></td>
+<td style="text-align: right;"><em>1.2</em></td>
+<td style="text-align: right;">5</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-12</td>
+<td>Експортувати Excel для друку</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">14.3</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">8</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-13</td>
+<td>Керувати користувачами й ролями</td>
+<td style="text-align: right;"><em>5</em></td>
+<td style="text-align: right;"><em>8</em></td>
+<td style="text-align: right;"><em>12</em></td>
+<td style="text-align: right;"><em>8.2</em></td>
+<td style="text-align: right;"><em>1.2</em></td>
+<td style="text-align: right;">5</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-14</td>
+<td>Бачити журнал дій</td>
+<td style="text-align: right;"><em>5</em></td>
+<td style="text-align: right;"><em>8</em></td>
+<td style="text-align: right;"><em>12</em></td>
+<td style="text-align: right;"><em>8.2</em></td>
+<td style="text-align: right;"><em>1.2</em></td>
+<td style="text-align: right;">5</td>
+<td>немає даних</td>
+</tr>
+<tr>
+<td>US-15</td>
+<td>Тести й RTM для перевірки вимог</td>
+<td style="text-align: right;"><em>8</em></td>
+<td style="text-align: right;"><em>12</em></td>
+<td style="text-align: right;"><em>16</em></td>
+<td style="text-align: right;"><em>12.0</em></td>
+<td style="text-align: right;"><em>1.3</em></td>
+<td style="text-align: right;">8</td>
+<td>немає даних</td>
+</tr>
+</tbody>
+</table>
+<p>Колонка «Ранг (silent)» порожня: індивідуальних рангів у репозиторії немає (див. <code>s3-16</code>).</p>
+<p>Заготовка — <a href="../templates/3-points-estimate.csv">порожній шаблон</a> з колонками O, N, P, E, σ, SP і ранг silent estimation.</p>
+<p><a class="tpl-download" href="../templates/3-points-estimate.csv">Завантажити шаблон (CSV)</a></p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-14.html" rel="prev" title="Definition of Done у вигляді списку в Google Таблицях для всіх елементів беклогу один…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Definition of Done у вигляді списку в Google Таблицях для всіх елементів беклогу один…</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-15" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-16.html" rel="next" title="Початкова естимація методом відносного ранжування (silent estimation)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Початкова естимація методом відносного ранжування (silent estimation)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

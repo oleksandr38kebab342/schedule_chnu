@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Команда та ролі · Документація проєкту</title>
+<meta name="description" content="Команда та ролі — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group" open><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html" class="is-active">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Команда та ролі</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 0 · Discovery</p>
+<h1>Команда та ролі</h1>
+<p class="page-head__lead">Склад Team 5, розподіл ролей, робоча угода та ризики перетину.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Team 5 · Online Schedule Platform · оновлено 18.11.2026</strong></p>
+<h2>1. Склад команди</h2>
+<table>
+<thead>
+<tr>
+<th>Учасник</th>
+<th>Роль у команді</th>
+<th>Основна зона відповідальності</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Загул Іван Васильович</strong></td>
+<td>Team Lead, Backend Developer</td>
+<td>архітектура, backend, технічні рішення, координація, DevOps</td>
+</tr>
+<tr>
+<td><strong>Катриніна Наталія Олександрівна</strong></td>
+<td>UI/UX Designer</td>
+<td>дослідження, sitemap, user journey, вайрфрейми, UI kit, прототип, usability</td>
+</tr>
+<tr>
+<td><strong>Кісель Наталія Володимирівна</strong></td>
+<td>Business Analyst</td>
+<td>стейкголдери, вимоги, бізнес-правила, беклог, acceptance criteria, тест-план</td>
+</tr>
+<tr>
+<td><strong>Новицький Олександр Ростиславович</strong></td>
+<td>Full-Stack / RPA Developer</td>
+<td>frontend, інтеграція з API, автоматизація, тестування, RPA-сценарії</td>
+</tr>
+<tr>
+<td><strong>Зацерковний Іван Юрійович</strong></td>
+<td>Ментор проєкту / куратор</td>
+<td>рев'ю артефактів, архітектурні та процесні поради, приймання</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Email-адреси в документі не публікуються; вони є в командній таблиці курсу.
+Персональні дані використовуються лише для ідентифікації ролей у проєкті.</p>
+</blockquote>
+<h2>2. Розподіл ролей за артефактами</h2>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Хто виконує</th>
+<th>Ключові артефакти</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project Manager</td>
+<td>Загул Іван (Team Lead)</td>
+<td>план спринтів, ризики, RACI, приймання</td>
+</tr>
+<tr>
+<td>Business Analyst</td>
+<td>Кісель Наталія</td>
+<td>Vision &amp; Scope, requirements, backlog, use cases</td>
+</tr>
+<tr>
+<td>UI/UX Designer</td>
+<td>Катриніна Наталія</td>
+<td>design, wireframes, UI kit, прототип, usability</td>
+</tr>
+<tr>
+<td>Tech Lead / Architect</td>
+<td>Загул Іван</td>
+<td>architecture, ERD, API, технічні рішення</td>
+</tr>
+<tr>
+<td>Backend Developer</td>
+<td>Загул Іван</td>
+<td>FastAPI, SQLAlchemy, календар, конфлікти, Excel, RBAC</td>
+</tr>
+<tr>
+<td>Frontend / Full-Stack</td>
+<td>Новицький Олександр</td>
+<td>React/TS, публічний розклад, адмінка, інтеграція</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>Кісель Наталія + Новицький Олександр + Загул Іван</td>
+<td>тест-план, RTM, тест-кейси, чек-листи, дефекти</td>
+</tr>
+<tr>
+<td>DevOps</td>
+<td>Загул Іван + Новицький Олександр</td>
+<td>Docker, Nginx, Postgres, Redis, міграції, demo seed</td>
+</tr>
+<tr>
+<td>Ментор / рев'ю</td>
+<td>Зацерковний Іван</td>
+<td>незалежна перевірка, фідбек</td>
+</tr>
+</tbody>
+</table>
+<p><strong>QA не є окремою людиною в команді.</strong> Це свідоме рішення: тест-план і
+acceptance criteria веде БА, автоматизацію й ручні сценарії — Full-Stack,
+фінальну перевірку DoD — Team Lead. Перехресне тестування обов'язкове:
+кожен розробник перевіряє чужий інкремент.</p>
+<h2>3. Робоча угода</h2>
+<ol>
+<li><strong>Одне джерело правди для вимог</strong> — ТЗ і сторінки вимог; суперечності
+   фіксуються в журналі рішень.</li>
+<li><strong>Кожна зміна має артефакт</strong>: код, тест, документ або запис у журналі змін.</li>
+<li><strong>Definition of Done</strong> перевіряється до закриття задачі: код, тести,
+   документація, відсутність відомих блокерів.</li>
+<li><strong>Комунікація async-first</strong>: рішення записуються в документ, а не
+   залишаються в чаті. Синхронні сесії — лише для складних рішень.</li>
+<li><strong>Припущення</strong>: відповіді замовника, яких немає в джерелах, позначаються як
+   припущення до підтвердження.</li>
+</ol>
+<h2>4. Cadence</h2>
+<table>
+<thead>
+<tr>
+<th>Подія</th>
+<th>Коли</th>
+<th>Формат</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily / стендап</td>
+<td>щодня (робочі дні)</td>
+<td>15 хв, async або коротка сесія</td>
+<td>що зроблено, що далі, блокери</td>
+</tr>
+<tr>
+<td>Планування спринту</td>
+<td>на початку спринту</td>
+<td>робоча сесія + письмовий план</td>
+<td>sprint goal, задачі, оцінки</td>
+</tr>
+<tr>
+<td>Щотижневий review</td>
+<td>середина спринту</td>
+<td>async-звіт + за потреби сесія</td>
+<td>статус, ризики, рішення</td>
+</tr>
+<tr>
+<td>Демо / review</td>
+<td>наприкінці спринту</td>
+<td>показ інкременту + артефакти</td>
+<td>фідбек, оновлення беклогу</td>
+</tr>
+<tr>
+<td>Ретроспектива</td>
+<td>після review</td>
+<td>письмова</td>
+<td>1–2 покращення на наступний спринт</td>
+</tr>
+</tbody>
+</table>
+<h2>5. Обмеження та ризики розподілу</h2>
+<table>
+<thead>
+<tr>
+<th>Ризик</th>
+<th>Наслідок</th>
+<th>Пом'якшення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Немає окремого PM</td>
+<td>координація може просідати</td>
+<td>Team Lead веде план; BA — пріоритети</td>
+</tr>
+<tr>
+<td>Немає окремого QA</td>
+<td>дефекти можуть пройти</td>
+<td>перехресне тестування, RTM, чек-листи</td>
+</tr>
+<tr>
+<td>Ролі перетинаються</td>
+<td>розмита відповідальність</td>
+<td>RACI, явні owner-и задач</td>
+</tr>
+<tr>
+<td>Два розробники з різним фокусом</td>
+<td>інтеграційні ризики</td>
+<td>контракти API, code review, спільні демо</td>
+</tr>
+<tr>
+<td>Навчальний графік</td>
+<td>мало часу на буфер</td>
+<td>Must-пріоритети, спрощення MVP</td>
+</tr>
+</tbody>
+</table>
+<p>Детально — <a href="risk-change.html#raci">RACI</a> і <a href="risk-change.html#risks">реєстр ризиків</a>.</p>
+<h2>6. Пов'язані документи</h2>
+<ul>
+<li><a href="communication.html">Комунікації та робочі сесії</a></li>
+<li><a href="project-charter.html">Статут проєкту</a></li>
+<li><a href="jira.html">Jira та Scrum</a></li>
+<li><a href="koncepciya-produktu.html">Концепція продукту</a></li>
+</ul>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

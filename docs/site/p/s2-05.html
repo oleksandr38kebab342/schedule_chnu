@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розробити діаграму, яка потрібна окремій команді · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-05" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 5 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Діаграма</p>
+    <h1>Розробити діаграму, яка потрібна окремій команді</h1>
+    <p class="ip-task">Завдання лаби 2: розробити діаграму, яка потрібна окремій команді  - роблять тестувальники і бізнес-аналітик</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>роблять тестувальники і бізнес-аналітик</span></div>
+  </header>
+  <article class="ip-content prose">
+<p><strong>Адресат: команда фронтенду</strong> (React-застосунок: публічний розклад, кабінет диспетчера, адміністративні розділи). Діаграма потрібна їй, щоб бачити, які запити надсилає кожен екран і що стоїть за ними на бекенді; виконавці за завданням — тестування і бізнес-аналітик.</p>
+<pre class="mermaid">flowchart LR
+    subgraph FE[&quot;Frontend (React)&quot;]
+        P1[&quot;/ публічний розклад&quot;]
+        P2[&quot;/dispatcher заняття&quot;]
+        P5[&quot;/changes зміни на дату&quot;]
+        P3[&quot;/data, /groups, /departments, /users, /semester&quot;]
+        P4[&quot;/export, /audit&quot;]
+    end
+    subgraph API[&quot;FastAPI /api/v1&quot;]
+        E1[&quot;GET /public/schedule/group|teacher|room/{id}/day|week&quot;]
+        E2[&quot;POST і PUT /schedule, DELETE /schedule/{id}&quot;]
+        E3[&quot;POST /schedule/{id}/exceptions&quot;]
+        E4[&quot;довідники: /faculties, /departments, /teachers, /groups, /semesters, /users&quot;]
+        E5[&quot;POST /export, GET /audit&quot;]
+    end
+    subgraph SRV[&quot;Сервіси&quot;]
+        S1[&quot;schedule_view&quot;]
+        S2[&quot;conflicts&quot;]
+        S3[&quot;excel_export&quot;]
+        S4[&quot;audit і cache&quot;]
+    end
+    DB[(&quot;PostgreSQL 17&quot;)]
+    RD[(&quot;Redis 7&quot;)]
+    P1 --&gt; E1 --&gt; S1
+    P2 --&gt; E2 --&gt; S2
+    E2 --&gt; S4
+    P5 --&gt; E3 --&gt; S4
+    P3 --&gt; E4 --&gt; DB
+    P4 --&gt; E5 --&gt; S3
+    S1 --&gt; DB
+    S2 --&gt; DB
+    S3 --&gt; DB
+    S4 --&gt; DB
+    S1 --&gt; RD
+    S4 --&gt; RD
+</pre>
+<p>Карта показує, як екрани React-застосунку (ліворуч) викликають групи маршрутів FastAPI (<code>/api/v1</code>), а ті звертаються до сервісів і сховищ. Публічні маршрути <code>/public/...</code> не потребують входу і можуть бути вимкнені налаштуванням <code>public_schedule_enabled</code>; решта вимагає токен із правами. Карта відповідає маршрутам у <code>backend/app/api/routes/</code> і викликам у <code>frontend/src/api/endpoints.ts</code>.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-04.html" rel="prev" title="Діаграми use case"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Діаграми use case</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-05" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-06.html" rel="next" title="Презентація продукту"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Презентація продукту</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>
