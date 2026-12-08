@@ -17,8 +17,11 @@ import type {
 import { useAuth } from '../auth/AuthContext'
 import { conflictText, slotText } from '../lib/conflicts'
 import { DAY_NAMES } from '../lib/dates'
-import { Modal } from './Modal'
 import { subgroupLabel } from '../lib/lessons'
+import { Dialog } from './Dialog'
+import { Icon } from './Icon'
+import { MultiSelect } from './MultiSelect'
+import type { MultiOption } from './MultiSelect'
 
 export interface LessonFormRefs {
   subjects: SubjectOption[]
@@ -43,17 +46,9 @@ interface LessonFormProps {
 
 const PARITIES: { value: Parity; label: string }[] = [
   { value: 'BOTH', label: 'Щотижня' },
-  { value: 'ODD', label: 'Непарний' },
-  { value: 'EVEN', label: 'Парний' },
+  { value: 'ODD', label: 'I Непарний' },
+  { value: 'EVEN', label: 'II Парний' },
 ]
-
-function numbers(values: readonly string[]): number[] {
-  return values.map(Number).filter((value) => Number.isFinite(value) && value > 0)
-}
-
-function selected(event: React.ChangeEvent<HTMLSelectElement>): number[] {
-  return numbers([...event.target.selectedOptions].map((option) => option.value))
-}
 
 export function LessonForm({
   refs,
@@ -127,209 +122,204 @@ export function LessonForm({
     }
   }
 
+  const teacherOptions: MultiOption[] = refs.teachers.map((teacher) => ({
+    value: teacher.id,
+    label: teacher.short_name,
+    hint: teacher.department_names[0],
+  }))
+  const roomOptions: MultiOption[] = refs.rooms.map((room) => ({
+    value: room.id,
+    label: `${room.number}`,
+    hint: room.building_name,
+  }))
+  const groupOptions: MultiOption[] = refs.groups.map((group) => ({
+    value: group.id,
+    label: group.name,
+    hint: group.course ? `${group.course} курс` : undefined,
+  }))
+  const subgroupOptions: MultiOption[] = refs.subgroups.map((subgroup) => ({
+    value: subgroup.id,
+    label: subgroupLabel(subgroup.name),
+  }))
+  const streamOptions: MultiOption[] = refs.streams.map((stream) => ({
+    value: stream.id,
+    label: stream.name,
+  }))
+
+  const ready = refs.subjects.length > 0 && refs.times.length > 0 && refs.lessonTypes.length > 0
+  const submitBlocked = busy || !ready || (blocking.length > 0 && (!canOverride || !overrideReason.trim()))
+
   return (
-    <Modal title={entry ? 'Редагування заняття' : 'Нове заняття'} onClose={onClose}>
-      <form className="form" onSubmit={submit}>
-        <div className="form__grid">
-          <div className="form__row">
-            <label className="label" htmlFor="subject">
-              Дисципліна
-            </label>
-            <select
-              id="subject"
-              className="select"
-              value={form.subject_id}
-              onChange={(event) => patch({ subject_id: Number(event.target.value) })}
-            >
-              {refs.subjects.map((subject) => (
-                <option key={subject.id} value={subject.id}>
-                  {subject.name}
-                </option>
-              ))}
-            </select>
+    <Dialog
+      title={entry ? 'Редагування заняття' : 'Нове заняття'}
+      description={`${DAY_NAMES[form.day_of_week - 1] ?? ''} · ${
+        refs.times.find((time) => time.id === form.pair_time_id)?.number ?? '—'
+      } пара`}
+      onClose={onClose}
+      size="lg"
+      footer={
+        <>
+          <button type="button" className="btn" onClick={onClose}>
+            Скасувати
+          </button>
+          <button type="submit" form="lesson-form" className="btn btn--primary" disabled={submitBlocked}>
+            <Icon name={blocking.length > 0 ? 'shield' : 'check'} size={17} />
+            {blocking.length > 0 ? 'Зберегти попри конфлікт' : 'Зберегти'}
+          </button>
+        </>
+      }
+    >
+      <form id="lesson-form" className="form" onSubmit={submit}>
+        {!ready ? (
+          <div className="alert alert--warning" role="status">
+            <Icon name="alert" size={18} />
+            <span className="alert__text">
+              Довідники (дисципліни, пари, типи занять) ще не завантажені — спробуйте закрити й
+              відкрити форму знову.
+            </span>
           </div>
+        ) : null}
 
-          <div className="form__row">
-            <label className="label" htmlFor="lesson-type">
-              Тип заняття
+        <section className="form-section">
+          <h3 className="form-section__title">Що і коли</h3>
+          <div className="form__grid">
+            <label className="field field--wide" htmlFor="subject">
+              <span className="field__label">Дисципліна</span>
+              <select
+                id="subject"
+                className="select"
+                value={form.subject_id}
+                onChange={(event) => patch({ subject_id: Number(event.target.value) })}
+              >
+                {refs.subjects.map((subject) => (
+                  <option key={subject.id} value={subject.id}>
+                    {subject.name}
+                  </option>
+                ))}
+              </select>
             </label>
-            <select
-              id="lesson-type"
-              className="select"
-              value={form.lesson_type_id}
-              onChange={(event) => patch({ lesson_type_id: Number(event.target.value) })}
-            >
-              {refs.lessonTypes.map((type) => (
-                <option key={type.id} value={type.id}>
-                  {type.name}
-                </option>
-              ))}
-            </select>
-          </div>
 
-          <div className="form__row">
-            <label className="label" htmlFor="day">
-              День тижня
+            <label className="field" htmlFor="lesson-type">
+              <span className="field__label">Тип заняття</span>
+              <select
+                id="lesson-type"
+                className="select"
+                value={form.lesson_type_id}
+                onChange={(event) => patch({ lesson_type_id: Number(event.target.value) })}
+              >
+                {refs.lessonTypes.map((type) => (
+                  <option key={type.id} value={type.id}>
+                    {type.name}
+                  </option>
+                ))}
+              </select>
             </label>
-            <select
-              id="day"
-              className="select"
-              value={form.day_of_week}
-              onChange={(event) => patch({ day_of_week: Number(event.target.value) })}
-            >
-              {DAY_NAMES.map((name, index) => (
-                <option key={name} value={index + 1}>
-                  {name}
-                </option>
-              ))}
-            </select>
-          </div>
 
-          <div className="form__row">
-            <label className="label" htmlFor="pair">
-              Пара
+            <label className="field" htmlFor="day">
+              <span className="field__label">День тижня</span>
+              <select
+                id="day"
+                className="select"
+                value={form.day_of_week}
+                onChange={(event) => patch({ day_of_week: Number(event.target.value) })}
+              >
+                {DAY_NAMES.map((name, index) => (
+                  <option key={name} value={index + 1}>
+                    {name}
+                  </option>
+                ))}
+              </select>
             </label>
-            <select
-              id="pair"
-              className="select"
-              value={form.pair_time_id}
-              onChange={(event) => patch({ pair_time_id: Number(event.target.value) })}
-            >
-              {refs.times.map((time) => (
-                <option key={time.id} value={time.id}>
-                  {time.number} · {time.starts_at.slice(0, 5)}–{time.ends_at.slice(0, 5)}
-                </option>
-              ))}
-            </select>
-          </div>
 
-          <div className="form__row">
-            <label className="label" htmlFor="parity">
-              Тижні
+            <label className="field" htmlFor="pair">
+              <span className="field__label">Пара</span>
+              <select
+                id="pair"
+                className="select"
+                value={form.pair_time_id}
+                onChange={(event) => patch({ pair_time_id: Number(event.target.value) })}
+              >
+                {refs.times.map((time) => (
+                  <option key={time.id} value={time.id}>
+                    {time.number} · {time.starts_at.slice(0, 5)}–{time.ends_at.slice(0, 5)}
+                  </option>
+                ))}
+              </select>
             </label>
-            <select
-              id="parity"
-              className="select"
-              value={form.week_parity}
-              onChange={(event) => patch({ week_parity: event.target.value as Parity })}
-            >
-              {PARITIES.map((parity) => (
-                <option key={parity.value} value={parity.value}>
-                  {parity.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
 
-        <div className="form__grid">
-          <div className="form__row">
-            <label className="label" htmlFor="teachers">
-              Викладачі
+            <label className="field" htmlFor="parity">
+              <span className="field__label">Тижні</span>
+              <select
+                id="parity"
+                className="select"
+                value={form.week_parity}
+                onChange={(event) => patch({ week_parity: event.target.value as Parity })}
+              >
+                {PARITIES.map((parity) => (
+                  <option key={parity.value} value={parity.value}>
+                    {parity.label}
+                  </option>
+                ))}
+              </select>
             </label>
-            <select
-              id="teachers"
-              className="select"
-              multiple
-              size={4}
-              value={form.teacher_ids.map(String)}
-              onChange={(event) => patch({ teacher_ids: selected(event) })}
-            >
-              {refs.teachers.map((teacher) => (
-                <option key={teacher.id} value={teacher.id}>
-                  {teacher.short_name}
-                </option>
-              ))}
-            </select>
           </div>
+        </section>
 
-          <div className="form__row">
-            <label className="label" htmlFor="rooms">
-              Аудиторії
-            </label>
-            <select
-              id="rooms"
-              className="select"
-              multiple
-              size={4}
-              value={form.room_ids.map(String)}
-              onChange={(event) => patch({ room_ids: selected(event) })}
-            >
-              {refs.rooms.map((room) => (
-                <option key={room.id} value={room.id}>
-                  {room.number} · {room.building_name}
-                </option>
-              ))}
-            </select>
+        <section className="form-section">
+          <h3 className="form-section__title">Хто веде і де</h3>
+          <div className="form__grid form__grid--two">
+            <MultiSelect
+              label="Викладачі"
+              options={teacherOptions}
+              values={form.teacher_ids}
+              onChange={(values) => patch({ teacher_ids: values })}
+              placeholder="Обрати викладачів"
+              searchPlaceholder="Прізвище…"
+            />
+            <MultiSelect
+              label="Аудиторії"
+              options={roomOptions}
+              values={form.room_ids}
+              onChange={(values) => patch({ room_ids: values })}
+              placeholder="Обрати аудиторії"
+              searchPlaceholder="Номер або корпус…"
+            />
           </div>
-        </div>
+        </section>
 
-        <div className="form__grid">
-          <div className="form__row">
-            <label className="label" htmlFor="groups">
-              Групи
-            </label>
-            <select
-              id="groups"
-              className="select"
-              multiple
-              size={4}
-              value={form.group_ids.map(String)}
-              onChange={(event) => patch({ group_ids: selected(event) })}
-            >
-              {refs.groups.map((group) => (
-                <option key={group.id} value={group.id}>
-                  {group.name}
-                </option>
-              ))}
-            </select>
+        <section className="form-section">
+          <h3 className="form-section__title">Кого навчаємо</h3>
+          <div className="form__grid form__grid--three">
+            <MultiSelect
+              label="Групи"
+              options={groupOptions}
+              values={form.group_ids}
+              onChange={(values) => patch({ group_ids: values })}
+              placeholder="Обрати групи"
+              searchPlaceholder="Назва групи…"
+            />
+            <MultiSelect
+              label="Підгрупи"
+              options={subgroupOptions}
+              values={form.subgroup_ids}
+              onChange={(values) => patch({ subgroup_ids: values })}
+              placeholder="Уся група"
+              searchPlaceholder="Підгрупа…"
+              hint="Порожньо — пара для всієї групи"
+            />
+            <MultiSelect
+              label="Потоки"
+              options={streamOptions}
+              values={form.stream_ids}
+              onChange={(values) => patch({ stream_ids: values })}
+              placeholder="Без потоку"
+              searchPlaceholder="Назва потоку…"
+            />
           </div>
+        </section>
 
-          <div className="form__row">
-            <label className="label" htmlFor="subgroups">
-              Підгрупи
-            </label>
-            <select
-              id="subgroups"
-              className="select"
-              multiple
-              size={4}
-              value={form.subgroup_ids.map(String)}
-              onChange={(event) => patch({ subgroup_ids: selected(event) })}
-            >
-              {refs.subgroups.map((subgroup) => (
-                <option key={subgroup.id} value={subgroup.id}>
-                  {subgroupLabel(subgroup.name)}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="form__row">
-            <label className="label" htmlFor="streams">
-              Потоки
-            </label>
-            <select
-              id="streams"
-              className="select"
-              multiple
-              size={4}
-              value={form.stream_ids.map(String)}
-              onChange={(event) => patch({ stream_ids: selected(event) })}
-            >
-              {refs.streams.map((stream) => (
-                <option key={stream.id} value={stream.id}>
-                  {stream.name}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div className="form__row">
-          <label className="label" htmlFor="note">
-            Примітка
-          </label>
+        <label className="field" htmlFor="note">
+          <span className="field__label">Примітка</span>
           <input
             id="note"
             className="input"
@@ -337,20 +327,23 @@ export function LessonForm({
             onChange={(event) => patch({ note: event.target.value })}
             placeholder="Напр. «дистанційно» або «спільно з ПЗ-321»"
           />
-        </div>
+        </label>
 
         {conflicts.length > 0 ? (
           <div
             ref={conflictsRef}
-            className={blocking.length > 0 ? 'alert' : 'alert alert--warning'}
+            className={blocking.length > 0 ? 'conflict conflict--blocking' : 'conflict'}
             role="alert"
           >
-            <p style={{ marginBottom: '6px' }}>
-              {blocking.length > 0
-                ? `Конфлікти, які блокують збереження (${slot}):`
-                : `Попередження (${slot}):`}
-            </p>
-            <ul style={{ margin: 0, paddingLeft: '18px' }}>
+            <div className="conflict__head">
+              <Icon name="alert" size={18} />
+              <strong>
+                {blocking.length > 0
+                  ? `Конфлікти, які блокують збереження (${slot})`
+                  : `Попередження (${slot})`}
+              </strong>
+            </div>
+            <ul className="conflict__list">
               {conflicts.map((conflict, index) => (
                 <li key={`${conflict.other_entry_id}-${index}`}>
                   {conflictText(conflict, {
@@ -367,10 +360,8 @@ export function LessonForm({
 
         {blocking.length > 0 ? (
           canOverride ? (
-            <div className="form__row">
-              <label className="label" htmlFor="override">
-                Причина збереження попри конфлікт (обовʼязково)
-              </label>
+            <label className="field" htmlFor="override">
+              <span className="field__label">Причина збереження попри конфлікт (обовʼязково)</span>
               <input
                 id="override"
                 className="input"
@@ -378,34 +369,24 @@ export function LessonForm({
                 onChange={(event) => setOverrideReason(event.target.value)}
                 placeholder="Напр. «погоджено з деканатом, аудиторія ділиться»"
               />
-              <p className="hint">Причина потрапить у журнал аудиту разом з вашим обліковим записом.</p>
-            </div>
+              <span className="field__hint">
+                Причина потрапить у журнал аудиту разом з вашим обліковим записом.
+              </span>
+            </label>
           ) : (
-            <p className="hint">
+            <p className="field__hint">
               Щоб зберегти попри конфлікт, потрібне право schedule.override_conflict.
             </p>
           )
         ) : null}
 
         {error ? (
-          <p className="alert" role="alert">
-            {error}
-          </p>
+          <div className="alert alert--danger" role="alert">
+            <Icon name="alert" size={18} />
+            <span className="alert__text">{error}</span>
+          </div>
         ) : null}
-
-        <div className="modal__actions">
-          <button type="button" className="btn" onClick={onClose}>
-            Скасувати
-          </button>
-          <button
-            type="submit"
-            className="btn btn--primary"
-            disabled={busy || (blocking.length > 0 && (!canOverride || overrideReason.trim() === ''))}
-          >
-            {blocking.length > 0 ? 'Зберегти попри конфлікт' : 'Зберегти'}
-          </button>
-        </div>
       </form>
-    </Modal>
+    </Dialog>
   )
 }

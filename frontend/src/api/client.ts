@@ -31,7 +31,15 @@ export function setToken(token: string | null): void {
   }
 }
 
-type Query = Record<string, string | number | boolean | null | undefined>
+/** Подія для AuthContext: сервер відкликав токен (зміна пароля, ролей, деактивація). */
+export const SESSION_EXPIRED_EVENT = 'rozklad:session-expired'
+
+function dropSession(): void {
+  setToken(null)
+  window.dispatchEvent(new Event(SESSION_EXPIRED_EVENT))
+}
+
+type Query =Record<string, string | number | boolean | null | undefined>
 
 export function withQuery(path: string, query?: Query): string {
   if (!query) return path
@@ -81,7 +89,10 @@ export async function request<T>(path: string, options: RequestOptions = {}): Pr
     body: body === undefined ? undefined : JSON.stringify(body),
   })
 
-  if (!response.ok) throw new ApiError(response.status, await errorMessage(response))
+  if (!response.ok) {
+    if (auth && response.status === 401) dropSession()
+    throw new ApiError(response.status, await errorMessage(response))
+  }
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
 }
@@ -97,6 +108,9 @@ export async function download(path: string, body: unknown): Promise<Blob> {
     },
     body: JSON.stringify(body),
   })
-  if (!response.ok) throw new ApiError(response.status, await errorMessage(response))
+  if (!response.ok) {
+    if (response.status === 401) dropSession()
+    throw new ApiError(response.status, await errorMessage(response))
+  }
   return response.blob()
 }

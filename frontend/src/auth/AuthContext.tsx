@@ -1,9 +1,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import type { ReactNode } from 'react'
 
-import { getToken, setToken } from '../api/client'
+import { getToken, setToken, SESSION_EXPIRED_EVENT } from '../api/client'
 import { authApi } from '../api/endpoints'
 import type { CurrentUser } from '../api/types'
+import { isGlobalFor } from '../lib/scope'
 
 interface AuthState {
   user: CurrentUser | null
@@ -12,6 +13,8 @@ interface AuthState {
   logout: () => void
   /** Права перевіряються й на бекенді; тут — лише щоб не показувати зайвих кнопок. */
   can: (permission: string) => boolean
+  /** Право діє на весь університет (призначення без факультету й кафедри). */
+  isGlobal: (permission: string) => boolean
 }
 
 const AuthContext = createContext<AuthState | null>(null)
@@ -41,6 +44,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
+  // Токен відкликано на сервері — повертаємось до гостя замість «напівзалогіненого» UI.
+  useEffect(() => {
+    const onExpired = () => setUser(null)
+    window.addEventListener(SESSION_EXPIRED_EVENT, onExpired)
+    return () => window.removeEventListener(SESSION_EXPIRED_EVENT, onExpired)
+  }, [])
+
   const login = useCallback(async (email: string, password: string) => {
     const { access_token } = await authApi.login(email, password)
     setToken(access_token)
@@ -57,9 +67,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     [user],
   )
 
+  const isGlobal = useCallback((permission: string) => isGlobalFor(user, permission), [user])
+
   const value = useMemo<AuthState>(
-    () => ({ user, loading, login, logout, can }),
-    [user, loading, login, logout, can],
+    () => ({ user, loading, login, logout, can, isGlobal }),
+    [user, loading, login, logout, can, isGlobal],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
