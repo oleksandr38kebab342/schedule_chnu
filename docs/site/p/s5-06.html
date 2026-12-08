@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Модель оплати, грошовий потік, окупність · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-06" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 6 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Шаблон / таблиця</p>
+    <h1>Модель оплати, грошовий потік, окупність</h1>
+    <p class="ip-task">Завдання Лаби 7- Модель оплати, грошовий потік, окупність</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Модель оплати</h2>
+<ul>
+<li>Оплати від замовника немає: бюджет 0 грн (<a href="../project-charter.html">статут, розд. 7</a>). Ціни, ліцензії й підписки не застосовуються.</li>
+<li>Праця команди безоплатна (навчальний проєкт). Ставки з <a href="s5-04.html">s5-04</a> — облікові, для контролю.</li>
+<li>Експлуатація на локальному Docker. Хостингу немає, тому витрат 0 грн.</li>
+</ul>
+<h2>Грошовий потік</h2>
+<p>Фактичний потік — <strong>0 грн</strong> на всіх етапах, надходжень немає. Нижче — тіньовий відтік: планові облікові витрати за спринтами з <a href="s5-04.html">s5-04</a>, розподіл за графіком з <a href="s5-05.html">s5-05</a>. Спринт 5 показано за планом, не за фактом.</p>
+<p><a class="tpl-download" href="../templates/cashflow-payback.csv">Завантажити шаблон (CSV)</a></p>
+<table>
+<thead>
+<tr>
+<th>Спринт</th>
+<th>Дати</th>
+<th style="text-align: right;">Тіньовий відтік, грн</th>
+<th style="text-align: right;">Кумулятивно, грн</th>
+<th style="text-align: right;">Фактичний потік, грн</th>
+<th style="text-align: right;">Доходи, грн</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>09.09–23.09</td>
+<td style="text-align: right;">5 800</td>
+<td style="text-align: right;">5 800</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>23.09–07.10</td>
+<td style="text-align: right;">14 125</td>
+<td style="text-align: right;">19 925</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>08.10–21.10</td>
+<td style="text-align: right;">26 088</td>
+<td style="text-align: right;">46 013</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22.10–04.11</td>
+<td style="text-align: right;">20 075</td>
+<td style="text-align: right;">66 088</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>05.11–18.11</td>
+<td style="text-align: right;">65 238</td>
+<td style="text-align: right;">131 326</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>5</td>
+<td>19.11–02.12</td>
+<td style="text-align: right;">18 175</td>
+<td style="text-align: right;">149 501</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Округлення до гривні; сума стовпця може відрізнятися від 149 501 на 1 грн. Кумулятивне значення на кінець спринту 4 (131 326) збігається з PV на 18.11 у <a href="s5-05.html">s5-05</a>.</p>
+<h2>Окупність</h2>
+<ul>
+<li>Формула: окупність (міс.) = одноразові витрати / чистий місячний потік.</li>
+<li>Доходів немає, тому чистий місячний потік нульовий або від'ємний. Окупність <strong>не розраховується</strong>.</li>
+<li>Для порівняння: щоб окупити облікову вартість 164 451 грн (з резервом) за 12 місяців, потрібна чиста вигода 13 704 грн на місяць. Жодне джерело не містить такої вигоди. Розрахунок має сенс, лише якщо проєкт колись розглядатимуть як продукт для університету.</li>
+</ul>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-05.html" rel="prev" title="Контроль вартості: аналіз освоєного обсягу"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Контроль вартості: аналіз освоєного обсягу</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-06" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-07.html" rel="next" title="Середовище виконання: робочі процеси й автоматизація Jira, репозиторій і захист main,…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Середовище виконання: робочі процеси й автоматизація Jira, репозиторій і захист main,…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

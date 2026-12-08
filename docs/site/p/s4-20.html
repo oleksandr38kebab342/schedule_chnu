@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Development part: deliver increment (result) of current development sprint · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-20" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 20 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Розробка</p>
+    <h1>Development part: deliver increment (result) of current development sprint</h1>
+    <p class="ip-task">Development part: deliver increment (result) of current development sprint - Developers and QA</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>Developers and QA</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Що збудовано для інкременту спринту 4</h2>
+<table>
+<thead>
+<tr>
+<th>Функція</th>
+<th>Де в коді</th>
+<th>Тести (кількість у файлі)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Конфлікти з рівнями <code>ERROR</code> і <code>WARNING</code></td>
+<td><code>backend/app/services/conflicts.py</code></td>
+<td><code>test_conflicts_service.py</code> (22)</td>
+</tr>
+<tr>
+<td>Заняття з кількома ресурсами, точкові зміни (cancel, move, replace), журнал дій</td>
+<td><code>backend/app/api/routes/schedule.py</code>, <code>services/schedule_view.py</code>, <code>services/audit.py</code></td>
+<td><code>test_schedule_changes_api.py</code> (35), <code>test_schedule_view.py</code> (28)</td>
+</tr>
+<tr>
+<td>Публічний розклад без входу</td>
+<td><code>backend/app/api/routes/public.py</code>, <code>frontend/src</code></td>
+<td><code>test_public_api.py</code> (9), <code>SchedulePage.test.tsx</code> (4)</td>
+</tr>
+<tr>
+<td>Excel «як для друку»</td>
+<td><code>backend/app/services/excel_export.py</code></td>
+<td><code>test_excel_service.py</code> (44), <code>test_export_api.py</code> (14)</td>
+</tr>
+<tr>
+<td>RBAC і ієрархія адміністраторів</td>
+<td><code>backend/app/core/scope.py</code>, <code>core/permissions.py</code>, <code>api/routes/users.py</code></td>
+<td><code>test_scope.py</code> (32), <code>test_scope_routes.py</code> (39), <code>test_users_api.py</code> (76)</td>
+</tr>
+<tr>
+<td>Redis-кеш з інвалідацією</td>
+<td><code>backend/app/services/cache.py</code></td>
+<td><code>test_cache.py</code> (14), <code>test_public_cache.py</code> (33), <code>test_schedule_cache.py</code> (12)</td>
+</tr>
+<tr>
+<td>Адмінка: список занять, довідники, семестр, користувачі</td>
+<td><code>frontend/src/pages</code>, <code>frontend/src/components</code></td>
+<td><code>DepartmentsPage.test.tsx</code> (11), <code>UsersPage.test.tsx</code> (4)</td>
+</tr>
+<tr>
+<td>Docker-стек: web, api, db, cache</td>
+<td><code>docker-compose.yml</code>, <code>backend/entrypoint.sh</code></td>
+<td>ручна перевірка <code>docker compose ps</code> (18.11: 4 healthy)</td>
+</tr>
+</tbody>
+</table>
+<p>Сума тестів: 535 backend і 85 frontend, обидва набори пройшли на 08.12 (див. <a href="s4-08.html">s4-08</a>).</p>
+<h2>Перевірка на поточній збірці (08.12.2026)</h2>
+<p><code>docker compose ps</code>: усі чотири сервіси працюють і здорові — <code>web</code>, <code>api</code>, <code>db</code>, <code>cache</code> (healthy). Демо-прогін на цій збірці: публічний розклад групи, вхід адміністратора, список занять з фільтрами й пошуком, зміна на дату через «Зміни на дату», Excel-експорт — скріншоти знято з цієї збірки (<code>../assets/screens/</code>). Навантажувальний прогін публічного API — <a href="s3-31.html">s3-31</a>.</p>
+<ul>
+<li>Мобільний «Сьогодні» перевірено на 390×844 (TC-12, скріншот <code>public-mobile.png</code>).</li>
+<li>Частина робіт 25.11–08.12 ще не закомічена (див. <a href="s4-19.html">s4-19</a>).</li>
+</ul>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-19.html" rel="prev" title="Development part: plan and start the next development sprint (user stories or Product…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Development part: plan and start the next development sprint (user stories or Product…</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-20" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-21.html" rel="next" title="Лаба 4 вся"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Лаба 4 вся</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

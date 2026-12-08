@@ -1,0 +1,512 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест-план, RTM і тест-кейси · Документація проєкту</title>
+<meta name="description" content="Тест-план, RTM і тест-кейси — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group" open><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html" class="is-active">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Тест-план, RTM і тест-кейси</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 3 · Якість</p>
+<h1>Тест-план, RTM і тест-кейси</h1>
+<p class="page-head__lead">Стратегія, трасування, кейси, чек-листи, дефекти, результати.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Спринт 3–5 · QA + PM · версія 1.2 · 18.11.2026</strong></p>
+<h2>1. Стратегія</h2>
+<table>
+<thead>
+<tr>
+<th>Рівень</th>
+<th>Що перевіряємо</th>
+<th>Інструмент</th>
+<th>Обсяг</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Модульні backend</td>
+<td>календар, конфлікти, view-сервіс, права</td>
+<td>pytest</td>
+<td>535 тестів</td>
+</tr>
+<tr>
+<td>API / інтеграційні</td>
+<td>маршрути, схеми, помилки</td>
+<td>pytest + TestClient</td>
+<td>входить у 535</td>
+</tr>
+<tr>
+<td>Компонентні frontend</td>
+<td>картка, дати, сторінка</td>
+<td>vitest + Testing Library</td>
+<td>85 тестів</td>
+</tr>
+<tr>
+<td>Ручні E2E</td>
+<td>вхід, конфлікт, override, експорт, мобільний</td>
+<td>браузер</td>
+<td>8 сценаріїв</td>
+</tr>
+<tr>
+<td>Нефункціональні</td>
+<td>продуктивність, безпека, доступність</td>
+<td>ручний / огляд</td>
+<td>checklist</td>
+</tr>
+</tbody>
+</table>
+<p><a id="test-plan"></a></p>
+<h2>2. Тест-план</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Об'єкт</th>
+<th>Підхід</th>
+<th>Критерій виходу</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TP-01</td>
+<td>Автентифікація / RBAC</td>
+<td>unit + manual</td>
+<td>студент не редагує, викладач не скасовує</td>
+</tr>
+<tr>
+<td>TP-02</td>
+<td>Довідники</td>
+<td>API tests</td>
+<td>CRUD, унікальність, 409</td>
+</tr>
+<tr>
+<td>TP-03</td>
+<td>Календар</td>
+<td>unit</td>
+<td>тижні від старту, ІІ семестр з 1</td>
+</tr>
+<tr>
+<td>TP-04</td>
+<td>Ядро розкладу</td>
+<td>API tests</td>
+<td>кілька груп/викладачів/аудиторій</td>
+</tr>
+<tr>
+<td>TP-05</td>
+<td>Конфлікти</td>
+<td>unit + API</td>
+<td>ERROR блокує, WARNING попереджає</td>
+</tr>
+<tr>
+<td>TP-06</td>
+<td>Override / audit</td>
+<td>API</td>
+<td>причина обов'язкова, запис в audit</td>
+</tr>
+<tr>
+<td>TP-07</td>
+<td>Точкові зміни</td>
+<td>API + manual</td>
+<td>cancel/move/replace статуси</td>
+</tr>
+<tr>
+<td>TP-08</td>
+<td>Публічний API</td>
+<td>API tests</td>
+<td>лише GET, без входу</td>
+</tr>
+<tr>
+<td>TP-09</td>
+<td>Excel</td>
+<td>unit + manual</td>
+<td>файл відкривається, Landscape</td>
+</tr>
+<tr>
+<td>TP-10</td>
+<td>UI/UX</td>
+<td>component + manual</td>
+<td>mobile 360+, контраст, фокус</td>
+</tr>
+</tbody>
+</table>
+<p><a id="rtm"></a></p>
+<h2>3. Requirement Traceability Matrix</h2>
+<table>
+<thead>
+<tr>
+<th>Вимога</th>
+<th>Тест / доказ</th>
+<th>Покриття</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-01 довідники</td>
+<td><code>test_reference_api.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-02 аудиторії/час</td>
+<td><code>test_reference_api.py</code>, <code>test_public_api.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-03 календар</td>
+<td><code>test_calendar_service.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-04 заняття</td>
+<td><code>test_schedule_api.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-05 конфлікти</td>
+<td><code>test_conflicts_service.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-06 override/audit</td>
+<td><code>test_schedule_changes_api.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-07 точкові зміни</td>
+<td><code>test_schedule_changes_api.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-08 публічний API</td>
+<td><code>test_public_api.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-09 мобільний</td>
+<td><code>SchedulePage.test.tsx</code> + ручний</td>
+<td>часткове (візуальне)</td>
+</tr>
+<tr>
+<td>FR-10 Excel</td>
+<td><code>test_excel_service.py</code>, <code>test_export_api.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-11 Redis</td>
+<td><code>test_cache.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-12 RBAC</td>
+<td><code>test_scope_routes.py</code>, <code>test_users_api.py</code>, <code>test_auth.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-13 audit</td>
+<td><code>test_schedule_changes_api.py</code>, <code>test_scope_routes.py</code>, <code>test_auto_audit.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-14 нормалізація</td>
+<td><code>test_reference_api.py</code></td>
+<td>повне</td>
+</tr>
+<tr>
+<td>FR-15 Docker</td>
+<td>ручний <code>docker compose ps</code></td>
+<td>повне</td>
+</tr>
+</tbody>
+</table>
+<p><a id="cases"></a></p>
+<h2>4. Тест-кейси</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Сценарій</th>
+<th>Кроки</th>
+<th>Очікування</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TC-01</td>
+<td>Вхід</td>
+<td>email/пароль → submit</td>
+<td>JWT, перехід на розклад</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-02</td>
+<td>Невірний пароль</td>
+<td>submit</td>
+<td>401, повідомлення</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-03</td>
+<td>Створити заняття</td>
+<td>форма → зберегти</td>
+<td>заняття в списку</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-04</td>
+<td>Конфлікт аудиторії</td>
+<td>зайняти аудиторію → створити</td>
+<td>ERROR, не збережено</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-05</td>
+<td>Override</td>
+<td>конфлікт + причина + право</td>
+<td>збережено, audit</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-06</td>
+<td>Перенесення</td>
+<td>MOVE на дату</td>
+<td>MOVED_OUT / MOVED_IN</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-07</td>
+<td>Скасування</td>
+<td>CANCEL</td>
+<td>закреслена картка + причина</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-08</td>
+<td>Публічний перегляд</td>
+<td>відкрити без входу</td>
+<td>розклад групи</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-09</td>
+<td>Excel</td>
+<td>експорт групи</td>
+<td>.xlsx відкривається</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-10</td>
+<td>RBAC</td>
+<td>студент → редагування</td>
+<td>403 / приховано</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-11</td>
+<td>Підгрупа</td>
+<td>фільтр 1-ї підгрупи</td>
+<td>чужі пари приховані</td>
+<td>passed</td>
+</tr>
+<tr>
+<td>TC-12</td>
+<td>Мобільний</td>
+<td>390×844</td>
+<td>картки, без горизонтального скролу</td>
+<td>passed</td>
+</tr>
+</tbody>
+</table>
+<p><a id="checklists"></a></p>
+<h2>5. Чек-листи</h2>
+<h3>Функціональний</h3>
+<ul>
+<li>[x] CRUD довідників і занять</li>
+<li>[x] конфлікти та override</li>
+<li>[x] перенесення / скасування / заміна</li>
+<li>[x] публічний перегляд</li>
+<li>[x] Excel</li>
+<li>[x] журнал дій</li>
+</ul>
+<h3>UI / доступність</h3>
+<ul>
+<li>[x] контраст тексту</li>
+<li>[x] фокус і клавіатура</li>
+<li>[x] тап-зони ≥ 40 px</li>
+<li>[x] світла/темна тема</li>
+<li>[x] mobile 360–430 px</li>
+<li>[x] aria-label для іконок</li>
+</ul>
+<h3>Безпека</h3>
+<ul>
+<li>[x] паролі хешуються</li>
+<li>[x] JWT і RBAC на backend</li>
+<li>[x] немає запису через публічний роутер</li>
+<li>[x] SQL-ін'єкції — ORM</li>
+<li>[x] XSS — React escape</li>
+</ul>
+<p><a id="bugs"></a></p>
+<h2>6. Дефекти та покращення</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Опис</th>
+<th>Тип</th>
+<th>Статус</th>
+<th>Рішення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BUG-01</td>
+<td>Нативний календар перекривав діалог семестру</td>
+<td>UX</td>
+<td>closed</td>
+<td>день/місяць/рік + стандартні дати</td>
+</tr>
+<tr>
+<td>BUG-02</td>
+<td>Ролі в адмінці стояли окремою колоною «криво»</td>
+<td>UI</td>
+<td>closed</td>
+<td>ролі під email</td>
+</tr>
+<tr>
+<td>BUG-03</td>
+<td>Студентська роль у списку персоналу</td>
+<td>логіка</td>
+<td>closed</td>
+<td>фільтр ролей</td>
+</tr>
+<tr>
+<td>BUG-04</td>
+<td>Поле «Курс» дублювало назву групи</td>
+<td>UX</td>
+<td>closed</td>
+<td>курс з назви</td>
+</tr>
+<tr>
+<td>BUG-05</td>
+<td>Кнопка видалення викладача була відсутня</td>
+<td>CRUD</td>
+<td>closed</td>
+<td>delete + 409</td>
+</tr>
+<tr>
+<td>BUG-06</td>
+<td>Кафедри не редагувалися</td>
+<td>CRUD</td>
+<td>closed</td>
+<td><code>/departments</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="execution"></a></p>
+<h2>7. Результати</h2>
+<table>
+<thead>
+<tr>
+<th>Перевірка</th>
+<th>Команда</th>
+<th>Результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Backend</td>
+<td><code>pytest</code></td>
+<td><strong>535 passed</strong> (станом на 08.12.2026)</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td><code>npm test</code></td>
+<td><strong>85 passed</strong> (станом на 08.12.2026)</td>
+</tr>
+<tr>
+<td>Build</td>
+<td><code>npm run build</code></td>
+<td>passed</td>
+</tr>
+<tr>
+<td>Lint</td>
+<td><code>npm run lint</code></td>
+<td>0 errors (14 warnings)</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td><code>docker compose ps</code></td>
+<td>4 healthy</td>
+</tr>
+<tr>
+<td>Excel</td>
+<td>ручний</td>
+<td>відкривається</td>
+</tr>
+<tr>
+<td>Mobile</td>
+<td>390×844</td>
+<td>без горизонтального скролу</td>
+</tr>
+</tbody>
+</table>
+<p><a id="nfr"></a></p>
+<h2>8. NFR-тестування</h2>
+<ul>
+<li><strong>Продуктивність:</strong> кешовані відповіді; ціль ≤300 мс p95 (не вимірювалася
+  на проді, лише ручний прогін).</li>
+<li><strong>Безпека:</strong> RBAC перевіряється на кожному захищеному маршруті; публічний
+  роутер — лише GET.</li>
+<li><strong>Доступність:</strong> контраст, фокус, aria; повний аудит WCAG не проводився.</li>
+<li><strong>Сумісність:</strong> Chrome/Firefox/Safari (сучасні), mobile 360+.</li>
+</ul>
+<h2>9. Обмеження</h2>
+<ul>
+<li>Немає навантажувального тестування на реальному обсязі університету.</li>
+<li>Немає автоматизованого E2E (Playwright/Cypress); ручні сценарії.</li>
+<li>Реальні дані замовника не використовувалися; демо-набір.</li>
+</ul>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

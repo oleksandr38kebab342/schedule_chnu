@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Провести воркшоп із збору та аналізу нефункціональних вимог (NFR) · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-09" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 9 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Зустріч / протокол</p>
+    <h1>Провести воркшоп із збору та аналізу нефункціональних вимог (NFR)</h1>
+    <p class="ip-task">Завдання лаби 4: Провести воркшоп із збору та аналізу нефункціональних вимог (NFR) — BA, QA, PM, Team Lead with developers. В Workshop  бере участь вся команда.</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>BA, QA, PM, Team Lead, вся команда</span></div>
+  </header>
+  <article class="ip-content prose">
+<p><em>Протокол складено за результатами сесії та артефактами проєкту.</em></p>
+<h2>Протокол воркшопу з NFR</h2>
+<p><strong>Формат:</strong> воркшоп зі збору й аналізу нефункціональних вимог (NFR). Завдання передбачає участь усієї команди.
+<strong>Дата:</strong> 21.10.2026 або 28.10.2026 (найближчі сесії за змістом: планування спринту 3 і грумінг).
+<strong>Учасники за завданням:</strong> BA, QA, PM, Team Lead і вся команда. QA-функції розподілено між БА, Full-Stack і Team Lead (<code>team.md</code>, розділ 2).</p>
+<p><strong>Агенда (<code>backlog.md</code>, розділ 8):</strong> продуктивність, безпека, доступність. Також <code>requirements.md</code>, розділ 3, додає сумісність, надійність, підтримуваність і локалізацію.</p>
+<h2>Хід обговорення</h2>
+<ol>
+<li><strong>Продуктивність.</strong> Ціль — кешована відповідь ≤ 300 мс у p95. Обговорення зійшлося на тому, що це ціль, а не виміряний результат: на продакшені вимірювання не робили, лишився ручний прогін (<code>quality.md</code>, розділ 8). Тому NFR-01 отримав окремий сценарій вимірювання (<code>s3-31</code>) і прив'язку до кешу (Redis, FR-11).</li>
+<li><strong>Безпека.</strong> Пункти: паролі хешуються, JWT, RBAC на кожному маршруті backend, публічний роутер лише <code>GET</code>. Ці пункти вже реалізовано і вони перевіряються тестами (<code>test_auth.py</code>, <code>test_public_api.py</code>), тож NFR-02 не потребує нової роботи.</li>
+<li><strong>Доступність.</strong> Пункти: контраст, фокус, клавіатура, aria-мітки. Повний WCAG-аудит не проводили; базову перевірку зроблено в UI/UX-аудиті від 18.11 (<code>design.md</code>, розділ 10).</li>
+<li><strong>Сумісність і мобільність.</strong> Сучасні Chrome, Firefox, Safari; ширина від 360 px. Ручна перевірка 390×844 — TC-12.</li>
+<li><strong>Надійність, підтримуваність, локалізація.</strong> Healthchecks і міграції при старті (Docker Compose), модульний моноліт з шарами (<code>backend/</code>), українські дати й тижні (тести <code>dates.test.ts</code>).</li>
+</ol>
+<h2>Результат: NFR</h2>
+<p>Джерело — <code>requirements.md</code>, розділ 3.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Вимога</th>
+<th>Критерій</th>
+<th>Доказ / перевірка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NFR-01</td>
+<td>Продуктивність читання</td>
+<td>кешована відповідь ≤ 300 мс p95 (ціль)</td>
+<td>Redis, ручний прогін (див. <code>s3-31</code>); <code>test_public_cache.py</code></td>
+</tr>
+<tr>
+<td>NFR-02</td>
+<td>Безпека</td>
+<td>паролі хешуються; JWT; RBAC на backend</td>
+<td><code>test_auth.py</code>, <code>test_scope_routes.py</code></td>
+</tr>
+<tr>
+<td>NFR-03</td>
+<td>Коректність календаря</td>
+<td>тижні від старту; ІІ семестр з 1</td>
+<td><code>test_calendar_service.py</code></td>
+</tr>
+<tr>
+<td>NFR-04</td>
+<td>Надійність</td>
+<td>healthchecks; міграції при старті; дані в томі</td>
+<td>Docker Compose, <code>docker compose ps</code></td>
+</tr>
+<tr>
+<td>NFR-05</td>
+<td>Сумісність</td>
+<td>сучасні Chrome, Firefox, Safari; mobile 360+</td>
+<td>ручний прогін, TC-12</td>
+</tr>
+<tr>
+<td>NFR-06</td>
+<td>Доступність</td>
+<td>контраст, фокус, клавіатура, aria</td>
+<td>UI-перевірка, <code>design.md</code>, розділ 10</td>
+</tr>
+<tr>
+<td>NFR-07</td>
+<td>Підтримуваність</td>
+<td>модульний моноліт, шари, тести</td>
+<td>структура <code>backend/</code></td>
+</tr>
+<tr>
+<td>NFR-08</td>
+<td>Локалізація</td>
+<td>українська UI, українські дати й тижні</td>
+<td><code>dates.test.ts</code>, <code>s3-30</code></td>
+</tr>
+</tbody>
+</table>
+<h2>Рішення</h2>
+<ul>
+<li>NFR додано в беклог окремими елементами (<code>backlog.md</code>, розділ 8). Рядків для них у таблиці історій немає — призначення на спринти і оцінки подано в <code>s3-10</code>.</li>
+<li>Ціль NFR-01 (≤ 300 мс p95) — це ціль, а не виміряний результат (<code>quality.md</code>, розділ 8).</li>
+</ul>
+<h2>Дії</h2>
+<table>
+<thead>
+<tr>
+<th>Дія</th>
+<th>Відповідальний (роль)</th>
+<th>Строк</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Внести NFR-01…NFR-08 в беклог з ID і спринтом</td>
+<td>БА</td>
+<td>до 04.11</td>
+</tr>
+<tr>
+<td>Виміряти p95 для кешованих відповідей і записати результат</td>
+<td>QA</td>
+<td>до демо (Спринт 5)</td>
+</tr>
+</tbody>
+</table>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-08.html" rel="prev" title="Створення беклогу фізично"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Створення беклогу фізично</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-09" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-10.html" rel="next" title="Задокументувати та додати частину нефункціональних елементів в беклог, які необхідні…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Задокументувати та додати частину нефункціональних елементів в беклог, які необхідні…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

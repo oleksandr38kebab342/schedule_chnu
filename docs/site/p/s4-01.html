@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Описати вимоги використовуючи Use case specification (декілька use case для всіх… · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-01" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 1 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Документ</p>
+    <h1>Описати вимоги використовуючи Use case specification (декілька use case для всіх…</h1>
+    <p class="ip-task">Завдання лаби 4: описати вимоги використовуючи Use case specification (декілька use case для всіх Product Backlog items for MVP) - BA, QA, Team Lead with developers</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>BA, QA, Team Lead with developers</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Use case-и MVP і їх зв'язок з беклогом</h2>
+<p>Use case-и UC-01…UC-06 зведено в <code>requirements.md</code>, розділ 5. Для історій, яких там не було, специфікації дописано тут (UC-07…UC-14). Тепер кожна з 15 історій беклогу має use case. Специфікації стиснуті: основний сценарій, альтернативи, післяумова і перевірка (тест або ручний сценарій з <a href="s4-07.html">тест-кейсів</a>).</p>
+<table>
+<thead>
+<tr>
+<th>Історія</th>
+<th>Use case</th>
+<th>Актор</th>
+<th>Покриття (08.12)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01 Факультети й кафедри</td>
+<td>UC-07</td>
+<td>адміністратор</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-02 Викладачі й кафедри</td>
+<td>UC-08</td>
+<td>адміністратор</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-03 Групи, підгрупи</td>
+<td>UC-09</td>
+<td>диспетчер</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-04 Семестр і парність</td>
+<td>UC-10</td>
+<td>адміністратор</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-05 Заняття з кількома ресурсами</td>
+<td>UC-01</td>
+<td>диспетчер</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-06 Конфлікти до збереження</td>
+<td>UC-01, альтернативи A1–A2</td>
+<td>диспетчер</td>
+<td>повне (раніше був лише крок перевірки)</td>
+</tr>
+<tr>
+<td>US-07 Збереження пари попри конфлікт</td>
+<td>UC-02</td>
+<td>диспетчер з правом</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-08 Перенос, скасування, заміна</td>
+<td>UC-03 (MOVE, CANCEL, REPLACE)</td>
+<td>диспетчер</td>
+<td>повне (раніше описано лише перенесення)</td>
+</tr>
+<tr>
+<td>US-09 Публічний розклад групи</td>
+<td>UC-04</td>
+<td>студент</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-10 «Сьогодні» на телефоні</td>
+<td>UC-11</td>
+<td>студент</td>
+<td>повне (раніше екран не описано)</td>
+</tr>
+<tr>
+<td>US-11 Особистий розклад викладача</td>
+<td>UC-12</td>
+<td>викладач</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-12 Excel для друку</td>
+<td>UC-05</td>
+<td>диспетчер</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-13 Користувачі й ролі</td>
+<td>UC-06</td>
+<td>суперадміністратор</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-14 Журнал дій</td>
+<td>UC-13</td>
+<td>адміністратор з правом</td>
+<td>повне</td>
+</tr>
+<tr>
+<td>US-15 Тести й RTM</td>
+<td>UC-14</td>
+<td>QA</td>
+<td>повне</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Підсумок:</strong> use case є для 15 з 15 історій. Для US-06, US-08 і US-10 розширено наявні описи.</p>
+<h2>UC-01 — Створити заняття (US-05, US-06)</h2>
+<p><strong>Передумова:</strong> диспетчер увійшов; семестр і довідники завантажені.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Диспетчер відкриває «Заняття» → «+ Заняття».</li>
+<li>Обирає дисципліну, тип, пару, день, парність, аудиторію.</li>
+<li>Додає групи, підгрупи, потоки, викладачів, аудиторії.</li>
+<li>Натискає «Зберегти». Сервер перевіряє конфлікти до запису в базу (<code>POST /schedule</code>, <code>detect_conflicts</code>).</li>
+<li>Конфліктів немає, заняття зберігається.</li>
+</ol>
+<p><strong>Альтернативи:</strong></p>
+<ul>
+<li><strong>A1, ERROR (викладач або аудиторія зайняті).</strong> Збереження заблоковано. Система повертає список конфліктів із поясненням, заняття не створюється. Без причини override диспетчер бачить конфлікт і може змінити дані (TC-04).</li>
+<li><strong>A2, WARNING (група або підгрупа зайняті).</strong> Заняття зберігається з попередженням (BR-02).</li>
+<li><strong>A3, ERROR з причиною.</strong> Перехід до UC-02.</li>
+</ul>
+<p><strong>Післяумова:</strong> заняття в розкладі або конфлікт показано; кеш інвалідовано; у разі override є запис в audit.</p>
+<p><strong>Перевірка:</strong> <code>test_schedule_api.py</code>, <code>test_conflicts_service.py</code> (22), TC-03, TC-04.</p>
+<h2>UC-02 — Зберегти пару попри конфлікт (US-07)</h2>
+<p><strong>Передумова:</strong> диспетчер має право <code>schedule.override_conflict</code>; система показала ERROR з UC-01.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Диспетчер вводить причину override (обов'язкове поле).</li>
+<li>Натискає «Зберегти».</li>
+<li>Заняття зберігається, конфлікти записуються в журнал з причиною (<code>_record_conflicts</code>).</li>
+</ol>
+<p><strong>Альтернативи:</strong></p>
+<ul>
+<li><strong>Без права.</strong> Сервер відповідає 403: «Немає права зберігати попри конфлікт». Заняття не зберігається (TC-10).</li>
+<li><strong>Без причини.</strong> Збереження не відбувається, повертаються конфлікти (<code>saved = false</code>).</li>
+</ul>
+<p><strong>Післяумова:</strong> заняття збережено; audit містить причину і кількість конфліктів.</p>
+<p><strong>Перевірка:</strong> <code>test_schedule_changes_api.py</code> (35), TC-05.</p>
+<h2>UC-03 — Перенести, скасувати або замінити пару на дату (US-08)</h2>
+<p><strong>Передумова:</strong> існує базове заняття; диспетчер має відповідне право (<code>schedule.move</code>, <code>schedule.cancel</code>, заміна).</p>
+<p><strong>Основний сценарій (перенесення, MOVE):</strong></p>
+<ol>
+<li>Диспетчер обирає заняття і дату, на якій воно відбувається.</li>
+<li>Вказує нову дату і час.</li>
+<li>На старій даті пара має статус <code>MOVED_OUT</code>, на новій — <code>MOVED_IN</code>. Базовий розклад не змінюється (FR-07).</li>
+</ol>
+<p><strong>Скасування (CANCEL):</strong></p>
+<ol>
+<li>Диспетчер обирає дату і вказує причину.</li>
+<li>Пара на цій даті має статус <code>CANCELLED</code>: картка закреслена, причина видна (TC-07).</li>
+</ol>
+<p><strong>Заміна (REPLACE):</strong></p>
+<ol>
+<li>Диспетчер обирає дату і замінює викладача або аудиторію.</li>
+<li>Для регулярного заняття на одну дату можна зробити одну зміну. Другу зміну на ту саму дату база відхиляє (міграція 0006, RV-03).</li>
+</ol>
+<p><strong>Альтернативи:</strong> конфлікт на новій даті обробляється як у UC-01 (ERROR блокує, override — UC-02).</p>
+<p><strong>Післяумова:</strong> винятки на даті видно в розкладі; базовий розклад не змінено.</p>
+<p><strong>Перевірка:</strong> <code>test_schedule_changes_api.py</code>, <code>test_schedule_view.py</code> (28), TC-06, TC-07.</p>
+<h2>UC-04 — Переглянути розклад групи (US-09)</h2>
+<p><strong>Передумова:</strong> немає (публічний перегляд без входу).</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Студент відкриває публічну сторінку розкладу, обирає групу.</li>
+<li>Обирає день або тиждень.</li>
+<li>Бачить пари з назвами предметів, викладачів і аудиторій (не id). Пари чужої підгрупи приховані (BR-08).</li>
+</ol>
+<p><strong>Альтернативи:</strong> мобільний вигляд — див. UC-11.</p>
+<p><strong>Післяумова:</strong> дані відображено; сервер віддає лише GET (публічний роутер не змінює дані).</p>
+<p><strong>Перевірка:</strong> <code>test_public_api.py</code> (9), <code>test_public_cache.py</code> (33), TC-08, TC-11.</p>
+<h2>UC-05 — Експортувати розклад в Excel (US-12)</h2>
+<p><strong>Передумова:</strong> диспетчер має право <code>schedule.export</code>; обрано групу або кілька груп.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Диспетчер обирає групи й натискає «Експорт».</li>
+<li>Сервер формує <code>.xlsx</code> у альбомній орієнтації. Верхня клітинка пари — непарний тиждень, нижня — парний; щотижневі й потокові пари об'єднуються.</li>
+<li>Файл завантажується; відкривається й друкується.</li>
+</ol>
+<p><strong>Альтернативи:</strong> текст, що починається з <code>=</code>, <code>+</code>, <code>-</code> або <code>@</code>, виводиться як текст, а не формула (RV-06).</p>
+<p><strong>Післяумова:</strong> файл завантажено; подія експорту не змінює дані.</p>
+<p><strong>Перевірка:</strong> <code>test_excel_service.py</code> (44), <code>test_export_api.py</code> (14), TC-09.</p>
+<h2>UC-06 — Керувати користувачем (US-13)</h2>
+<p><strong>Передумова:</strong> адміністратор має право <code>users.manage</code>; рівень ролі визначає, кого він може змінювати.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Адміністратор відкриває «Користувачі», створює або редагує користувача.</li>
+<li>Призначає роль (суперадміністратор 100, головний адміністратор 80, адмін факультету 60, адмін кафедри або диспетчер 40, викладач 10). Пароль має бути до 72 байтів у UTF-8.</li>
+<li>Сервер перевіряє, що роль не вище за власний рівень.</li>
+</ol>
+<p><strong>Альтернативи:</strong></p>
+<ul>
+<li>Спроба створити або підвищити до <code>super_admin</code> нижчим рівнем — 403 (RV-04).</li>
+<li>Пароль довший за 72 байти — 4xx з поясненням (RV-05).</li>
+<li>Після зміни пароля або ролей <code>token_version</code> користувача збільшується: старі токени перестають працювати (<code>api/routes/users.py</code>).</li>
+</ul>
+<p><strong>Післяумова:</strong> роль і активність змінені; запис у журналі дій з автором (для пароля — лише «пароль змінено», без хешу).</p>
+<p><strong>Перевірка:</strong> <code>test_users_api.py</code> (76), <code>test_scope_routes.py</code> (39), <code>test_auth.py</code> (25), <code>test_auto_audit.py</code> (4; журнал змін користувачів і довідників — з 08.12.2026, дефект AU-01 у <a href="s4-09.html">s4-09</a>).</p>
+<h2>UC-07 — Керувати факультетами й кафедрами (US-01)</h2>
+<p><strong>Передумова:</strong> адміністратор має право <code>faculty.manage</code> або <code>department.manage</code> у своїй області.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Адміністратор створює факультет або кафедру. Код унікальний.</li>
+<li>Редагує назву або прив'язку кафедри до факультету (BUG-06: раніше кафедри не редагувалися).</li>
+<li>Видаляє підрозділ. Перед видаленням система показує попередження з наслідками: кількість груп, підгруп, викладачів і призначених ролей (<code>services/delete_impact.py</code>).</li>
+</ol>
+<p><strong>Альтернативи:</strong> видалення кафедри з викладачами або групами — 409 (AC з беклогу).</p>
+<p><strong>Післяумова:</strong> структура оновлена; видалення виконано лише після підтвердження.</p>
+<p><strong>Перевірка:</strong> <code>test_scope_routes.py</code>, <code>test_reference_api.py</code>, <code>DepartmentsPage.test.tsx</code> (11).</p>
+<h2>UC-08 — Додавати викладачів і прив'язувати до кафедр (US-02)</h2>
+<p><strong>Передумова:</strong> адміністратор має право <code>teacher.manage</code> у своїй області; існує кафедра.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Адміністратор заповнює ПІБ, кафедру, посаду.</li>
+<li>Скорочене ім'я генерується з ПІБ.</li>
+<li>Викладач зберігається і з'являється в списку викладачів кафедри.</li>
+</ol>
+<p><strong>Альтернативи:</strong> видалення викладача, який використаний у заняттях, — 409 (BUG-05: кнопки видалення спочатку не було, додано з перевіркою).</p>
+<p><strong>Післяумова:</strong> викладач доступний у формі занять.</p>
+<p><strong>Перевірка:</strong> <code>test_reference_api.py</code> (54), <code>test_scope_routes.py</code> (<code>test_teacher_delete_needs_all_departments_in_scope</code>).</p>
+<h2>UC-09 — Створити групи й підгрупи (US-03)</h2>
+<p><strong>Передумова:</strong> існує факультет (і кафедра, якщо потрібна).</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Диспетчер створює групу, вказує назву.</li>
+<li>Курс визначається з назви: «124» → 1 курс, «224» → 2 курс (CH-04). Окремого поля «Курс» немає.</li>
+<li>Створює підгрупи; кожна належить до однієї групи.</li>
+</ol>
+<p><strong>Альтернативи:</strong> окремих альтернативних сценаріїв у джерелах не описано. Поле «Курс» не редагується вручну (BUG-04).</p>
+<p><strong>Післяумова:</strong> група з підгрупами доступна в розкладі та експорті.</p>
+<p><strong>Перевірка:</strong> <code>test_reference_api.py</code> (<code>test_course_six_is_accepted</code>, <code>test_natural_key_sorts_groups_numerically</code>).</p>
+<h2>UC-10 — Задати семестр і парність (US-04)</h2>
+<p><strong>Передумова:</strong> існує навчальний рік.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Адміністратор задає дату початку семестру через компонент «день, місяць, рік» (CH-05).</li>
+<li>Вказує парність першого тижня (непарний або парний).</li>
+<li>Система генерує тижні від дати старту; другий семестр починає нумерацію з 1 (BR-04, BR-05).</li>
+</ol>
+<p><strong>Альтернативи:</strong> невалідна дата — помилка валідації; зміна дати старту перегенеровує тижні.</p>
+<p><strong>Післяумова:</strong> тижні семестру відповідають календарю; розклад рахує парність за ними.</p>
+<p><strong>Перевірка:</strong> <code>test_calendar_service.py</code> (6), <code>test_schedule_api.py</code> (парність і тижні під час створення занять).</p>
+<h2>UC-11 — Переглянути «Сьогодні» на телефоні (US-10)</h2>
+<p><strong>Передумова:</strong> студент відкрив публічний розклад групи (UC-04).</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Студент на телефоні відкриває вкладку «Сьогодні».</li>
+<li>Бачить картки пар поточного дня.</li>
+<li>Поточна пара підсвічена.</li>
+</ol>
+<p><strong>Альтернативи:</strong> немає пар — повідомлення замість порожнього списку.</p>
+<p><strong>Післяумова:</strong> горизонтального скролу немає (390 px).</p>
+<p><strong>Перевірка:</strong> <code>SchedulePage.test.tsx</code> (4), ручний прогін 390×844 (TC-12). Візуальна частина перевірялася лише вручну (FR-09).</p>
+<h2>UC-12 — Переглянути особистий розклад викладача (US-11)</h2>
+<p><strong>Передумова:</strong> відкрито публічний розклад; обрано викладача.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Користувач відкриває розклад викладача зі списку викладачів.</li>
+<li>Бачить розклад на день або тиждень, включно з винятками й заміною.</li>
+<li>Замісник показано на даті заміни.</li>
+</ol>
+<p><strong>Альтернативи:</strong> редагування недоступне: сторінка лише для читання.</p>
+<p><strong>Післяумова:</strong> дані відображено; нічого не змінено.</p>
+<p><strong>Перевірка:</strong> <code>test_schedule_view.py</code>, <code>test_public_api.py</code>.</p>
+<h2>UC-13 — Переглянути журнал дій (US-14)</h2>
+<p><strong>Передумова:</strong> користувач має право <code>audit.view</code>.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>Адміністратор відкриває «Журнал дій».</li>
+<li>Бачить записи: автор, дія, сутність, старі й нові значення — для змін розкладу, довідників, календаря, користувачів і ролей.</li>
+</ol>
+<p><strong>Альтернативи:</strong> без права <code>audit.view</code> — 403.</p>
+<p><strong>Післяумова:</strong> журнал не змінюється переглядом.</p>
+<p><strong>Перевірка:</strong> <code>test_schedule_changes_api.py</code> (<code>test_changes_are_written_to_audit_log</code>, <code>test_audit_endpoint_needs_permission</code>), <code>test_auto_audit.py</code>.</p>
+<h2>UC-14 — Перевірити вимоги тестами (US-15)</h2>
+<p><strong>Актор:</strong> QA.</p>
+<p><strong>Основний сценарій:</strong></p>
+<ol>
+<li>QA обирає вимогу з <code>requirements.md</code> (FR-01…FR-15).</li>
+<li>Знаходить тест або ручний сценарій, який її перевіряє.</li>
+<li>Запускає тести (<code>pytest</code>, <code>vitest</code>) і фіксує результат у <a href="s4-06.html">RTM</a>.</li>
+</ol>
+<p><strong>Альтернативи:</strong> немає тесту або сценарію — вимогу позначають «часткове» або «повне» лише після доказу, і додають тест.</p>
+<p><strong>Післяумова:</strong> RTM без порожніх рядків; статус кожної вимоги має доказ.</p>
+<p><strong>Перевірка:</strong> <a href="s4-06.html">RTM</a>, прогони 08.12: backend 535, frontend 85.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-37.html" rel="prev" title="Лаба 5 частина"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Лаба 5 частина</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-01" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-02.html" rel="next" title="Workshop: User story format and Acceptance criteria (усі історії MVP)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Workshop: User story format and Acceptance criteria (усі історії MVP)</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

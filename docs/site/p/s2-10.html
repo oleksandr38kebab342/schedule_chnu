@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Діаграма Ганта для Project Charter · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-10" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 10 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Діаграма</p>
+    <h1>Діаграма Ганта для Project Charter</h1>
+    <p class="ip-task">Завдання лаби 3: діаграма Ганта для Project Charter- PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Діаграма Ганта показує шість спринтів за датами зі статуту проєкту і контрольну точку захисту. Спринти тривають два тижні; межі дат узято з <a href="../project-charter.html">статуту</a>, заголовки спринтів — з <code>items.json</code>.</p>
+<pre class="mermaid">gantt
+    title Спринти проєкту «Розклад ЧНУ»
+    dateFormat YYYY-MM-DD
+    axisFormat %d.%m
+    section Спринти
+    Спринт 0 Ініціація        :s0, 2026-09-09, 2026-09-23
+    Спринт 1 Вимоги           :s1, 2026-09-23, 2026-10-07
+    Спринт 2 Статут і діаграми :s2, 2026-10-08, 2026-10-21
+    Спринт 3 Беклог           :s3, 2026-10-22, 2026-11-04
+    Спринт 4 Тести і ризики   :s4, 2026-11-05, 2026-11-18
+    Спринт 5 Фіналізація      :s5, 2026-11-19, 2026-12-02
+    section Контрольні точки
+    Kickoff                   :milestone, m0, 2026-09-09, 0d
+    Захист і демо             :milestone, m1, 2026-12-02, 0d
+</pre>
+<p>Спринт 5 у статуті завершується 02.12. У <code>items.json</code> для спринту 5 вказано 19.11 як «останнє практичне заняття» курсу; це дата занять, а не кінець спринту.</p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-09.html" rel="prev" title="Project Charter"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Project Charter</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-10" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-11.html" rel="next" title="Технічні вимоги в документі Requirements"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Технічні вимоги в документі Requirements</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>

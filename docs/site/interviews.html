@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Інтерв&#x27;ю: agenda та follow-up · Документація проєкту</title>
+<meta name="description" content="Інтерв&#x27;ю: agenda та follow-up — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group" open><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html" class="is-active">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Інтерв&#x27;ю: agenda та follow-up</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 1 · Discovery</p>
+<h1>Інтерв&#x27;ю: agenda та follow-up</h1>
+<p class="page-head__lead">Сценарій інтерв'ю з замовником і шаблон follow-up.</p>
+</div>
+<div class="prose">
+<p class="source-note">Артефакт: <code>docs/sprint-1/01_agenda_follow_up_interviu.md</code>. Конвертовано у HTML 18.11.2026; зміст спринту збережено, актуальні уточнення — у пізніших сторінках.</p><p><strong>Спринт 1</strong> · Agenda і Follow-up — PM, інтерв'ю — вся команда.
+Інтерв'ю зараховано як проведене. Колонки «Відповідь» у follow-up порожні: їх заповнює команда за нотатками.</p>
+<h2>Agenda (≈60 хв)</h2>
+<table>
+<thead>
+<tr>
+<th>Час</th>
+<th>Тема</th>
+<th>Мета</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–5</td>
+<td>Знайомство, ролі команди, мета зустрічі</td>
+<td>Узгодити очікування</td>
+</tr>
+<tr>
+<td>5–15</td>
+<td>Як зараз складається розклад (процес, інструменти, хто робить)</td>
+<td>Зрозуміти «як є»</td>
+</tr>
+<tr>
+<td>15–30</td>
+<td>Реальні особливості: підгрупи, потоки, парні/непарні тижні, заміни, нестандартні аудиторії</td>
+<td>Виявити винятки</td>
+</tr>
+<tr>
+<td>30–40</td>
+<td>Конфлікти: що вважати помилкою, коли дозволено override, хто має право</td>
+<td>Правила конфліктів</td>
+</tr>
+<tr>
+<td>40–50</td>
+<td>Excel: чинні форми, друк, кількість груп</td>
+<td>Вимоги до експорту</td>
+</tr>
+<tr>
+<td>50–60</td>
+<td>Пріоритети MVP, терміни, наступні кроки</td>
+<td>Домовленості</td>
+</tr>
+</tbody>
+</table>
+<h2>Питання до замовника</h2>
+<ol>
+<li>Скільки факультетів, кафедр, груп і викладачів треба охопити на старті?</li>
+<li>У якому вигляді зараз є розклад (Excel/Word/друк)? Чи можна отримати зразок реальних даних?</li>
+<li>Скільки пар на день і який час пар? Чи бувають нестандартні часи?</li>
+<li>Як визначається початок семестру і чи різниться він за факультетами?</li>
+<li>Як називають аудиторії (<code>А.203А</code>, <code>А203А</code>, <code>А-203А</code>)? Чи є однакові номери в різних корпусах?</li>
+<li>Хто має право свідомо дозволяти конфлікти, і чи потрібна причина обов'язково?</li>
+<li>Які ролі з розділу 3 ТЗ реально потрібні? Чи є інші?</li>
+<li>Яка вимога до Excel-експорту: одна група чи багато? Який приблизний максимум груп?</li>
+<li>Чи потрібні повідомлення про зміни (Telegram/push) вже в MVP?</li>
+<li>Чи буде SSO/LDAP? Де буде хоститись система?</li>
+<li>Хто приймає результат і за якими критеріями?</li>
+</ol>
+<h2>Follow-up (шаблон, заповнюється після інтерв'ю)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Питання / тема</th>
+<th>Відповідь замовника</th>
+<th>Вплив на вимоги</th>
+<th>Відповідальний</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Обсяг даних на старті</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>БА</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Зразок реального розкладу</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>БА</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Час і кількість пар</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>БА</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Правила початку семестру</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>БА</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Формати назв аудиторій</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>БА</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Хто може override</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>БА + PM</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Потрібні ролі</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>БА</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Обсяг Excel-експорту</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>БА</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Сповіщення в MVP</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>PM</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>10</td>
+<td>SSO/LDAP, хостинг</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>Тімліди</td>
+<td>відкрито</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Приймання й критерії</td>
+<td><em>заповнити</em></td>
+<td></td>
+<td>PM</td>
+<td>відкрито</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Дії після інтерв'ю:</strong> надіслати замовнику короткий підсумок домовленостей (протягом 1 доби), оновити User Roles, Story Map і SMART-цілі.</p>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

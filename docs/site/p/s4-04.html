@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Доповнення User Story map розрахованими оцінками та розрахунки часу виконання окремих… · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-04" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 4 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Шаблон / таблиця</p>
+    <h1>Доповнення User Story map розрахованими оцінками та розрахунки часу виконання окремих…</h1>
+    <p class="ip-task">Завдання лаби 5: Доповнення User Story map розрахованими оцінками та розрахунки часу виконання окремих елементів беклогу та сумарних оцінок, відхилень - PM, Scrum Master</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM, Scrum Master</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Story map з оцінками</h2>
+<p>SP — з беклогу (<code>backlog.md</code>, розділ 2). O, N, P — з беклогу для 5 історій; для решти 10 виведено з SP за правилом із <a href="s3-13.html">s3-13</a> (див. <a href="s4-03.html">s4-03</a>). E і σ округлено до 0.01, як у розрахунку.</p>
+<table>
+<thead>
+<tr>
+<th>Епік (реліз)</th>
+<th>ID</th>
+<th>Історія</th>
+<th>Пріоритет</th>
+<th style="text-align: right;">SP</th>
+<th style="text-align: right;">Спринт</th>
+<th style="text-align: right;">O</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">P</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">σ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01 (MVP-1)</td>
+<td>US-01</td>
+<td>Факультети й кафедри</td>
+<td>Must</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5*</td>
+<td style="text-align: right;">8*</td>
+<td style="text-align: right;">12*</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+</tr>
+<tr>
+<td>E-01 (MVP-1)</td>
+<td>US-02</td>
+<td>Викладачі й кафедри</td>
+<td>Must</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5*</td>
+<td style="text-align: right;">8*</td>
+<td style="text-align: right;">12*</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+</tr>
+<tr>
+<td>E-01 (MVP-1)</td>
+<td>US-03</td>
+<td>Групи, підгрупи</td>
+<td>Must</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">3*</td>
+<td style="text-align: right;">5*</td>
+<td style="text-align: right;">7*</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">0.67</td>
+</tr>
+<tr>
+<td>E-02 (MVP-2)</td>
+<td>US-04</td>
+<td>Семестр і парність</td>
+<td>Must</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">5*</td>
+<td style="text-align: right;">8*</td>
+<td style="text-align: right;">12*</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+</tr>
+<tr>
+<td>E-03 (MVP-3)</td>
+<td>US-05</td>
+<td>Заняття з кількома ресурсами</td>
+<td>Must</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12.67</td>
+<td style="text-align: right;">2.00</td>
+</tr>
+<tr>
+<td>E-04 (MVP-4)</td>
+<td>US-06</td>
+<td>Конфлікти до збереження</td>
+<td>Must</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">15.00</td>
+<td style="text-align: right;">2.33</td>
+</tr>
+<tr>
+<td>E-04 (MVP-4)</td>
+<td>US-07</td>
+<td>Збереження пари попри конфлікт</td>
+<td>Must</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5*</td>
+<td style="text-align: right;">8*</td>
+<td style="text-align: right;">12*</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+</tr>
+<tr>
+<td>E-04 (MVP-4)</td>
+<td>US-08</td>
+<td>Перенос, скасування, заміна на дату</td>
+<td>Must</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">12.33</td>
+<td style="text-align: right;">1.67</td>
+</tr>
+<tr>
+<td>E-05 (MVP-3/5)</td>
+<td>US-09</td>
+<td>Публічний розклад групи</td>
+<td>Must</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">1.33</td>
+</tr>
+<tr>
+<td>E-05 (MVP-3/5)</td>
+<td>US-10</td>
+<td>«Сьогодні» на телефоні</td>
+<td>Should</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5*</td>
+<td style="text-align: right;">8*</td>
+<td style="text-align: right;">12*</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+</tr>
+<tr>
+<td>E-05 (MVP-3/5)</td>
+<td>US-11</td>
+<td>Особистий розклад викладача</td>
+<td>Must</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5*</td>
+<td style="text-align: right;">8*</td>
+<td style="text-align: right;">12*</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+</tr>
+<tr>
+<td>E-06 (MVP-6)</td>
+<td>US-12</td>
+<td>Excel для друку</td>
+<td>Must</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">14.33</td>
+<td style="text-align: right;">2.33</td>
+</tr>
+<tr>
+<td>E-07 (MVP-1/4)</td>
+<td>US-13</td>
+<td>Користувачі й ролі</td>
+<td>Must</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5*</td>
+<td style="text-align: right;">8*</td>
+<td style="text-align: right;">12*</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+</tr>
+<tr>
+<td>E-07 (MVP-1/4)</td>
+<td>US-14</td>
+<td>Журнал дій</td>
+<td>Must</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">5*</td>
+<td style="text-align: right;">8*</td>
+<td style="text-align: right;">12*</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+</tr>
+<tr>
+<td>E-07 (MVP-1/4)</td>
+<td>US-15</td>
+<td>Тести й RTM</td>
+<td>Should</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">8*</td>
+<td style="text-align: right;">12*</td>
+<td style="text-align: right;">16*</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">1.33</td>
+</tr>
+</tbody>
+</table>
+<p>* уточнено за SP.</p>
+<h2>Суми по епіках</h2>
+<table>
+<thead>
+<tr>
+<th>Епік</th>
+<th style="text-align: right;">Історій</th>
+<th style="text-align: right;">SP</th>
+<th style="text-align: right;">Сума E</th>
+<th style="text-align: right;">σ епіку = √Σσ²</th>
+<th>Примітка</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E-01</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">13</td>
+<td style="text-align: right;">21.33</td>
+<td style="text-align: right;">1.78</td>
+<td>усі 3 — за SP</td>
+</tr>
+<tr>
+<td>E-02</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td>за SP</td>
+</tr>
+<tr>
+<td>E-03</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12.67</td>
+<td style="text-align: right;">2.00</td>
+<td>беклог</td>
+</tr>
+<tr>
+<td>E-04</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">35.50</td>
+<td style="text-align: right;">3.10</td>
+<td>2 з беклогу, 1 за SP</td>
+</tr>
+<tr>
+<td>E-05</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">28.33</td>
+<td style="text-align: right;">2.12</td>
+<td>1 з беклогу, 2 за SP</td>
+</tr>
+<tr>
+<td>E-06</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14.33</td>
+<td style="text-align: right;">2.33</td>
+<td>беклог</td>
+</tr>
+<tr>
+<td>E-07</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">28.33</td>
+<td style="text-align: right;">2.12</td>
+<td>усі 3 — за SP</td>
+</tr>
+<tr>
+<td><strong>Разом</strong></td>
+<td style="text-align: right;"><strong>15</strong></td>
+<td style="text-align: right;"><strong>91</strong></td>
+<td style="text-align: right;"><strong>148.67</strong></td>
+<td style="text-align: right;"><strong>5.71</strong></td>
+<td>σ проєкту, не сума σ епіків</td>
+</tr>
+</tbody>
+</table>
+<p>Сума E по епіках збігається з <a href="s4-03.html">s4-03</a>: 148.7. Від ΣE не віднімають σ епіків: σ додають як корінь із суми дисперсій. Тому у «Разом» стоїть σ проєкту.</p>
+<h2>Примітки</h2>
+<ul>
+<li>Пріоритети й спринти — з беклогу. Спринт 4 містить 10 історій, тому його навантаження найбільше.</li>
+<li>Релізи в дужках — з <code>backlog.md</code>, розділ 6.</li>
+<li>Для Jira (SP, спринт, епік) див. <a href="s4-15.html">s4-15</a>.</li>
+</ul>
+<p><a class="tpl-download" href="../templates/story-map-estimation.csv">Завантажити шаблон (CSV)</a></p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-03.html" rel="prev" title="Розрахунок часу виконання елементів беклогу та відхилень (O, P, N)"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Розрахунок часу виконання елементів беклогу та відхилень (O, P, N)</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-04" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-05.html" rel="next" title="Готовий тест-план"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Готовий тест-план</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

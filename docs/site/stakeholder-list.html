@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stakeholder List та Onion · Документація проєкту</title>
+<meta name="description" content="Stakeholder List та Onion — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group" open><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html" class="is-active">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Stakeholder List та Onion</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 0 · Discovery</p>
+<h1>Stakeholder List та Onion</h1>
+<p class="page-head__lead">Хто впливає на проєкт і як з ними працювати.</p>
+</div>
+<div class="prose">
+<p class="source-note">Артефакт: <code>docs/sprint-0/02_stakeholder_list.md</code>. Конвертовано у HTML 18.11.2026; зміст спринту збережено, актуальні уточнення — у пізніших сторінках.</p><p><strong>Спринт 0</strong> · відповідальні: PM + БА. Перелік складено з ТЗ (розділи 3, 5, 107) і має бути уточнений із замовником на інтерв'ю (спринт 1).</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Стейкголдер</th>
+<th>Тип</th>
+<th>Роль у проєкті</th>
+<th>Інтерес</th>
+<th>Вплив</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Керівництво університету (ректорат)</td>
+<td>Спонсор</td>
+<td>Затверджує впровадження</td>
+<td>Єдиний надійний розклад, менше скарг</td>
+<td>Високий</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Замовник (контактна особа університету)</td>
+<td>Замовник</td>
+<td>Джерело вимог, приймання</td>
+<td>Робочий продукт за ТЗ</td>
+<td>Високий</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Навчальний відділ</td>
+<td>Внутрішній</td>
+<td>Відповідає за навчальний календар і графік</td>
+<td>Коректний календар семестрів, звітність</td>
+<td>Високий</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Деканати (адміністратор факультету)</td>
+<td>Користувач-адмін</td>
+<td>Керує розкладом факультету</td>
+<td>Контроль розкладу свого факультету</td>
+<td>Середній</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Кафедри (адміністратор кафедри)</td>
+<td>Користувач-адмін</td>
+<td>Дані кафедри: викладачі, дисципліни, групи</td>
+<td>Точні дані про навантаження</td>
+<td>Середній</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Диспетчери розкладу</td>
+<td>Основний користувач</td>
+<td>Щоденне складання й правка</td>
+<td>Швидкість, зрозумілі конфлікти, Excel</td>
+<td>Високий</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Викладачі</td>
+<td>Користувач</td>
+<td>Перегляд особистого розкладу</td>
+<td>Актуальність, повідомлення про зміни</td>
+<td>Низький</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Студенти</td>
+<td>Користувач</td>
+<td>Перегляд розкладу групи</td>
+<td>Зручність на телефоні</td>
+<td>Низький</td>
+</tr>
+<tr>
+<td>9</td>
+<td>IT-підрозділ університету</td>
+<td>Технічний</td>
+<td>Хостинг, безпека, SSO/LDAP (майбутнє)</td>
+<td>Безпечне, підтримуване рішення</td>
+<td>Середній</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Господарський відділ / фонд аудиторій</td>
+<td>Внутрішній</td>
+<td>Дані про корпуси й аудиторії</td>
+<td>Коректний облік приміщень</td>
+<td>Низький</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Команда розробки (PM, БА, UI/UX, техліди, розробники, QA)</td>
+<td>Виконавець</td>
+<td>Реалізація</td>
+<td>Успішна здача проєкту</td>
+<td>Високий</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Ментор / викладач курсу</td>
+<td>Наглядовий</td>
+<td>Контроль і оцінювання</td>
+<td>Якість процесу й результату</td>
+<td>Високий</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Імена контактних осіб не вказано: їх заповнює команда після налагодження комунікацій.</p>
+</blockquote>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

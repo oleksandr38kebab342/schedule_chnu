@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного… · Спринт 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-2.html#s2-23" data-back>← Спринт 2</a>
+  <span class="ip-pos">Пункт 23 з 29</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 2 · Jira / трекер</p>
+    <h1>Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного…</h1>
+    <p class="ip-task">Створити ваш проєкт в Jira Software Cloud типу Scrum для розробки вашого програмного продукту та зробити налаштування, які вказані в описі завдання лаби (Обов’язково зробити тип проєкту Scrum Company, а не Team, інакше доведеться переробляти!!! в Moodle є відео!!!) - PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--todo">Не виконано</span><span>PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<p>Проєкту в Jira Software Cloud немає. Створювати проєкт треба з поточними датами (див. <a href="../jira.html">Jira та Scrum</a>). Підготовлено параметри проєкту, мапінг епіків і CSV для імпорту; самих кроків у Jira ще не виконано.</p>
+<h2>Що підготовлено</h2>
+<table>
+<thead>
+<tr>
+<th>Параметр</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Продукт</td>
+<td>Jira Software Cloud</td>
+</tr>
+<tr>
+<td>Тип проєкту</td>
+<td><strong>Company-managed Scrum</strong>. Team-managed обирати не можна: за текстом пункту це призведе до переробки</td>
+</tr>
+<tr>
+<td>Назва</td>
+<td><code>Rozklad CHNU</code></td>
+</tr>
+<tr>
+<td>Ключ</td>
+<td><code>ROZ</code></td>
+</tr>
+<tr>
+<td>Борд</td>
+<td>Scrum, колонки To Do · In Progress · In Review · Done</td>
+</tr>
+<tr>
+<td>Спринти</td>
+<td>2 тижні за графіком курсу</td>
+</tr>
+<tr>
+<td>Оцінка</td>
+<td>Story points (Fibonacci)</td>
+</tr>
+<tr>
+<td>Епіки</td>
+<td>E-01 … E-07</td>
+</tr>
+</tbody>
+</table>
+<p>Файл <a href="../assets/jira-backlog.csv"><code>jira-backlog.csv</code></a> містить 7 епіків і 15 історій з пріоритетом, оцінкою, спринтом, описом і Acceptance Criteria. Дат створення в ньому немає.</p>
+<h2>Кроки</h2>
+<ol>
+<li>Увійти в Jira Software Cloud під обліковим записом команди.</li>
+<li>Create project → <strong>Scrum</strong> → обрати <strong>Company-managed</strong>. Назва <code>Rozklad CHNU</code>, ключ <code>ROZ</code>.</li>
+<li>Налаштувати колонки борду: To Do, In Progress, In Review, Done.</li>
+<li>Додати поля <code>Acceptance Criteria</code>, <code>Component</code> (backend, frontend, docs) і <code>Risk</code> за розділом 3 <code>jira.md</code>. <code>Story Points</code> і <code>Sprint</code> є в Jira за замовчуванням.</li>
+<li>Імпортувати CSV через імпорт з CSV у налаштуваннях Jira (потрібні права адміністратора; шлях меню залежить від версії Jira Cloud). Або створити епіки й історії вручну за тим самим мапінгом.</li>
+<li>Перевірити результат: 7 епіків, 15 історій, оцінки і спринти заповнені.</li>
+<li>Додати посилання на сайт у поле Description епіку E-01 або як Remote Link.</li>
+</ol>
+<p>Імпорт проставить дату створення на момент імпорту. Це правильно: вписувати минулі дати не можна. Відео з інструкцією від курсу є в Moodle; його немає в репозиторії.</p>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s2-22.html" rel="prev" title="Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність, яка…"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Прототип програмного забезпечення MVP-версії продукту: налаштувати інтерактивність, яка…</span></a>
+  <a class="ip-list" href="../sprint-2.html#s2-23" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s2-24.html" rel="next" title="Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

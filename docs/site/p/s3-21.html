@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та… · Спринт 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-3.html#s3-21" data-back>← Спринт 3</a>
+  <span class="ip-pos">Пункт 21 з 37</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 3 · Jira / трекер</p>
+    <h1>Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та…</h1>
+    <p class="ip-task">Завдання Лаби 5: Створити ваш проєкт в Jira Software Cloud для розробки вашого програмного продукту та зробити налаштування, які вказані в описі завдання лаби - PM</p>
+    <div class="ip-meta"><span class="ip-status ip-status--todo">Не виконано</span><span>PM</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Стан</h2>
+<p>Проєкт у Jira не створено. Jira і Confluence не ведуться (<code>jira.md</code>, розділ 1).</p>
+<p>Нижче — повний план налаштування: що виставити під час створення, що саме з'явиться в Jira і в якому порядку це робити.</p>
+<h2>Налаштування проєкту</h2>
+<table>
+<thead>
+<tr>
+<th>Крок</th>
+<th>Що виставити</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Тип проєкту</td>
+<td><strong>Company-managed Scrum</strong> (не Team-managed; інакше доведеться переробляти, <code>jira.md</code>, розділ 2)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Назва і ключ</td>
+<td><code>Rozklad CHNU</code>, ключ <code>ROZ</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Борд</td>
+<td>Scrum; колонки: To Do · In Progress · In Review · Done</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Спринти</td>
+<td>2 тижні; назви «Sprint 2», «Sprint 3», «Sprint 4», «Sprint 5»; дати — у <code>s3-24</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Оцінка</td>
+<td>Story points (шкала Фібоначчі 3, 5, 8)</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Типи задач</td>
+<td>Epic, Story, Task, Bug, Sub-task (<code>jira.md</code>, розділ 3)</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Поля</td>
+<td>Acceptance Criteria (багаторядкове), Sprint, Story Points, Priority, Component (backend / frontend / docs), Risk</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Пріоритети</td>
+<td>Must і Should з беклогу (<code>backlog.md</code>, розділ 2); вибрати відповідні значення в Jira</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Епіки</td>
+<td>E-01…E-07 (<code>s3-22</code>)</td>
+</tr>
+</tbody>
+</table>
+<h2>Що з'явиться в Jira після налаштування</h2>
+<ul>
+<li>один проєкт <code>ROZ</code> типу Company-managed Scrum;</li>
+<li>7 епіків E-01…E-07;</li>
+<li>15 історій з описом, критеріями приймання (AC), SP, спринтом і епіком;</li>
+<li>4 спринти (2–5); історії розкладено так: Sprint 2 — US-01…US-04, Sprint 3 — US-05, Sprint 4 — US-06…US-15, Sprint 5 — порожній (фіналізація, <code>jira.md</code>, розділ 7);</li>
+<li>Roadmap (Timeline) за епіками і релізами (<code>s3-22</code>);</li>
+<li>задач типу Task і Bug немає: їх додаватимуть під час декомпозиції.</li>
+</ul>
+<h2>Що вже готово</h2>
+<ul>
+<li>Файл для імпорту <a href="../assets/jira-backlog.csv"><code>jira-backlog.csv</code></a>: 7 епіків і 15 історій: 22 рядки даних плюс заголовок. Дат створення у файлі немає (<code>jira.md</code>, розділ 7).</li>
+<li>Мапінг епіків і спринтів — <code>jira.md</code>, розділи 4 і 5.</li>
+</ul>
+<h2>Що зробити руками</h2>
+<ol>
+<li>Створити Company-managed Scrum проєкт з ключем <code>ROZ</code> і назвою <code>Rozklad CHNU</code>.</li>
+<li>Налаштувати борд з чотирма колонками, типи задач і поля (крок 7).</li>
+<li>Створити епіки E-01…E-07.</li>
+<li>Створити спринти (<code>s3-24</code>). Створювати їх у поточному часі, без минулих дат.</li>
+<li>Імпортувати CSV або ввести історії вручну (<code>s3-22</code>). Перевірити, що кожна історія прив'язалася до свого епіка.</li>
+</ol>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s3-20.html" rel="prev" title="Дорожня карта продукту та план релізів у вигляді таблиці"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Дорожня карта продукту та план релізів у вигляді таблиці</span></a>
+  <a class="ip-list" href="../sprint-3.html#s3-21" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s3-22.html" rel="next" title="Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Додати Roadmap (Timeline) в Jira, зробити декомпозицію вимог: епіки, історії…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

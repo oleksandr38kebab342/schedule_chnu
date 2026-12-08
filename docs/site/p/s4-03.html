@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Розрахунок часу виконання елементів беклогу та відхилень (O, P, N) · Спринт 4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-4.html#s4-03" data-back>← Спринт 4</a>
+  <span class="ip-pos">Пункт 3 з 23</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 4 · Шаблон / таблиця</p>
+    <h1>Розрахунок часу виконання елементів беклогу та відхилень (O, P, N)</h1>
+    <p class="ip-task">Завдання лаби 5: Розрахувати відповідні значення часу виконання елементів беклогу та відхилення за формулами на основі оцінок O, P, N, наданих в лабораторній роботі та лекції та внести результати в таблицю естімації</p>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM, Scrum Master</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Формули</h2>
+<ul>
+<li>Очікувана тривалість (PERT): <strong>E = (O + 4N + P) / 6</strong></li>
+<li>Відхилення елемента: <strong>σ = (P − O) / 6</strong>; дисперсія <strong>σ²</strong></li>
+<li>Для проєкту (сума незалежних елементів): <strong>ΣE</strong> і <strong>σ проєкту = √(Σσ²)</strong></li>
+</ul>
+<p>O — оптимістична, N — номінальна, P — песимістична оцінка. Для 5 історій значення є в <code>backlog.md</code>, розділ 5. Для решти 10 — виведено з SP за правилом, яке вже записано в <a href="s3-13.html">s3-13</a>, <a href="s3-15.html">s3-15</a>, <a href="s3-17.html">s3-17</a> і <a href="s3-19.html">s3-19</a>.</p>
+<h2>Розрахунок для всіх 15 історій</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Історія</th>
+<th style="text-align: right;">SP</th>
+<th style="text-align: right;">O</th>
+<th style="text-align: right;">N</th>
+<th style="text-align: right;">P</th>
+<th style="text-align: right;">E</th>
+<th style="text-align: right;">σ</th>
+<th style="text-align: right;">σ²</th>
+<th>Джерело O/N/P</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>US-01</td>
+<td>Факультети й кафедри</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">1.36</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td>US-02</td>
+<td>Викладачі й кафедри</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">1.36</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td>US-03</td>
+<td>Групи, підгрупи</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">0.44</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td>US-04</td>
+<td>Семестр і парність</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">1.36</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td>US-05</td>
+<td>Заняття з кількома ресурсами</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">20</td>
+<td style="text-align: right;">12.67</td>
+<td style="text-align: right;">2.00</td>
+<td style="text-align: right;">4.00</td>
+<td>беклог</td>
+</tr>
+<tr>
+<td>US-06</td>
+<td>Конфлікти до збереження</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">10</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">15.00</td>
+<td style="text-align: right;">2.33</td>
+<td style="text-align: right;">5.44</td>
+<td>беклог</td>
+</tr>
+<tr>
+<td>US-07</td>
+<td>Збереження пари попри конфлікт</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">1.36</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td>US-08</td>
+<td>Перенос, скасування, заміна</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">12.33</td>
+<td style="text-align: right;">1.67</td>
+<td style="text-align: right;">2.78</td>
+<td>беклог</td>
+</tr>
+<tr>
+<td>US-09</td>
+<td>Публічний розклад групи</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">1.78</td>
+<td>беклог</td>
+</tr>
+<tr>
+<td>US-10</td>
+<td>«Сьогодні» на телефоні</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">1.36</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td>US-11</td>
+<td>Особистий розклад викладача</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">1.36</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td>US-12</td>
+<td>Excel для друку</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">14</td>
+<td style="text-align: right;">22</td>
+<td style="text-align: right;">14.33</td>
+<td style="text-align: right;">2.33</td>
+<td style="text-align: right;">5.44</td>
+<td>беклог</td>
+</tr>
+<tr>
+<td>US-13</td>
+<td>Користувачі й ролі</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">1.36</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td>US-14</td>
+<td>Журнал дій</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">8.17</td>
+<td style="text-align: right;">1.17</td>
+<td style="text-align: right;">1.36</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td>US-15</td>
+<td>Тести й RTM</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">12.00</td>
+<td style="text-align: right;">1.33</td>
+<td style="text-align: right;">1.78</td>
+<td>за SP*</td>
+</tr>
+<tr>
+<td><strong>Разом</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>91</strong></td>
+<td style="text-align: right;"><strong>93</strong></td>
+<td style="text-align: right;"><strong>145</strong></td>
+<td style="text-align: right;"><strong>219</strong></td>
+<td style="text-align: right;"><strong>148.67</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"><strong>32.56</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>* оцінки для US-01, US-02, US-03, US-04, US-07, US-10, US-11, US-13, US-14, US-15 уточнено за SP.</p>
+<p><strong>Як виведено O, N, P за SP.</strong> Правило таке само, як у <a href="s3-13.html">s3-13</a> (примітка під таблицею): O = SP; для 3 SP — N = 5, P = 7; для 5 SP — N = 8, P = 12; для 8 SP — N = 12, P = 16 (нижні значення з US-09). Складність історій окремо не враховували: SP — єдина міра, яка є для всіх 15.</p>
+<p><strong>Сума проєкту (MVP, 15 історій):</strong></p>
+<ul>
+<li>ΣE = 892 / 6 = <strong>148.7</strong></li>
+<li>Σσ² = 32.56, σ проєкту = √32.56 = <strong>5.71</strong></li>
+<li>Діапазон E ± σ проєкту: <strong>143.0 … 154.4</strong></li>
+</ul>
+<p>Значення E і σ для 5 історій з беклогу (округлені до 0.1) збігаються з розрахунком. Сума по 5 історіях з беклогу — 66.3, як і раніше.</p>
+<h2>Обмеження</h2>
+<ul>
+<li><strong>Одиниця.</strong> У беклозі сказано «у story points та годинах», але одиницю для O, N, P не вказано. Тут E трактуємо як години, як у бюджеті (<a href="s5-04.html">s5-04</a>). Якщо O, N, P у SP, пропорції зберігаються, але бюджет треба перерахувати.</li>
+<li><strong>Виведені значення.</strong> Для 10 історій O, N, P — не оцінки команди, а розрахунок за SP. Коли команда оцінить їх на покері, таблицю і s3-*-сторінки треба оновити.</li>
+<li><strong>Незалежність.</strong> Сума ΣE і σ проєкту припускають, що історії незалежні. Це спрощення.</li>
+</ul>
+<p><a class="tpl-download" href="../templates/pert-estimation.csv">Завантажити шаблон (CSV)</a></p>
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s4-02.html" rel="prev" title="Workshop: User story format and Acceptance criteria (усі історії MVP)"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Workshop: User story format and Acceptance criteria (усі історії MVP)</span></a>
+  <a class="ip-list" href="../sprint-4.html#s4-03" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s4-04.html" rel="next" title="Доповнення User Story map розрахованими оцінками та розрахунки часу виконання окремих…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Доповнення User Story map розрахованими оцінками та розрахунки часу виконання окремих…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

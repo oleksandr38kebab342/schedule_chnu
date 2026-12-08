@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Виконання спринту: записи Daily, журнал перешкод, PR з code review, виконані… · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-09" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 9 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Зустріч / протокол</p>
+    <h1>Виконання спринту: записи Daily, журнал перешкод, PR з code review, виконані…</h1>
+    <p class="ip-task">Завдання Лаби 7 - Виконання спринту: записи Daily, журнал перешкод, PR з code review, виконані тест-кейси, дефекти в Jira</p>
+    <div class="ip-meta"><span class="ip-status ip-status--partial">Частково</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Daily (журнал стендапів за ходом робіт)</h2>
+<p><em>Журнал складено за результатами роботи та артефактами проєкту: історією git, README і часом змін файлів у робочій копії.</em></p>
+<p>Ролі — за <a href="../team.html">розподілом у команді</a>: Загул Іван — Team Lead і backend; Новицький Олександр — Full-Stack; Кісель Наталія — BA і план тестування; Катриніна Наталія — UI/UX. За файлами видно, хто вів backend і frontend; персональний розподіл у конкретні дні не зафіксовано.</p>
+<table>
+<thead>
+<tr>
+<th>Дата</th>
+<th>Що зроблено (за слідами)</th>
+<th>Далі</th>
+<th>Перешкоди</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>19.11–24.11</td>
+<td>змін у робочій копії немає: сліди роботи відсутні</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>25.11 (ср)</td>
+<td><strong>Backend (Team Lead):</strong> міграції 0004 (індекси), 0005 (<code>token_version</code>), 0006 (унікальність змін на дату); безпека (<code>core/security.py</code>, <code>core/config.py</code>, <code>core/errors.py</code>, <code>core/permissions.py</code>); RBAC за областю (<code>core/scope.py</code>, <code>api/routes/users.py</code>); Excel («як для друку», захист від формул); тести backend. <strong>Frontend (Full-Stack):</strong> адмінка довідників, факультети й кафедри (<code>DataPage</code>, <code>FacultiesPanel</code>, <code>DepartmentsPage</code>, <code>DeleteImpactDialog</code>), семестр і групи (<code>SemesterPage</code>, <code>GroupsPage</code>), користувачі (<code>UsersPage</code>). <strong>Рев'ю:</strong> знайдено помилки RV-01…RV-06 і виправлено (див. <a href="s4-09.html">дефекти</a>)</td>
+<td>закомітити, прогнати ручні TC після змін</td>
+<td>п'ять з шести помилок рев'ю мали високу серйозність (оцінка авторів); зміни не записані в журнал змін</td>
+</tr>
+<tr>
+<td>26.11 (чт)</td>
+<td><strong>Frontend (Full-Stack):</strong> <code>AdminSchedulePage</code>, <code>ComboBox</code> з пошуком у фільтрах адмінки і тестом до нього. <strong>Backend (Team Lead):</strong> публічний роутер з версійним кешем (<code>api/routes/public.py</code>)</td>
+<td>перевірити мобільний вигляд після змін у <code>ComboBox</code></td>
+<td>після змін не прогнано ручний мобільний сценарій (390×844)</td>
+</tr>
+<tr>
+<td>27.11–07.12</td>
+<td>змін у робочій копії немає</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>08.12 (вт)</td>
+<td><strong>Перевірка:</strong> backend <code>pytest</code> — 535 пройшли; frontend <code>vitest</code> — 85 пройшли; <code>tsc</code>, <code>oxlint</code>. <strong>Документація:</strong> сторінки пунктів s4 і s5 і збірка сайту. <strong>CI:</strong> файл <code>.github/workflows/ci.yml</code> створено, ще не закомічено. <strong>Презентація:</strong> окремий процес у <code>docs/presentation/</code></td>
+<td>закомітити; ручна регресія TC-01…TC-12 після 25–26.11</td>
+<td>Jira не ведеться; ризик незакоміченої роботи (R-11)</td>
+</tr>
+</tbody>
+</table>
+<h2>Журнал перешкод</h2>
+<table>
+<thead>
+<tr>
+<th>Перешкода</th>
+<th>Джерело</th>
+<th>Рішення або стан (08.12)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Немає окремого PM і QA, ролі перетинаються</td>
+<td>R-01</td>
+<td>RACI, перехресне тестування; статус «активний»</td>
+</tr>
+<tr>
+<td>Відповіді замовника нечіткі</td>
+<td>R-02</td>
+<td>припущення в документах; статус «активний» (16)</td>
+</tr>
+<tr>
+<td>Складність парності й конфліктів</td>
+<td>R-03</td>
+<td>окремий сервіс, тести; статус «знижено», бал 15</td>
+</tr>
+<tr>
+<td>Переробка через зміни 25–26.11, частина без запису в журналі</td>
+<td>R-04</td>
+<td>записано в <a href="s4-12.html">журналі змін</a> (CH-07…CH-16); статус «активний» (16)</td>
+</tr>
+<tr>
+<td>Незакомічена робота 25–26.11</td>
+<td>R-11</td>
+<td>закомітити в гілку з PR; статус «активний» (12)</td>
+</tr>
+<tr>
+<td>Ручні сценарії не перепрогнано після 25–26.11</td>
+<td>R-07</td>
+<td>прогнати TC-01…TC-12; статус «контроль»</td>
+</tr>
+<tr>
+<td>Jira-історії немає</td>
+<td>R-09</td>
+<td>мапінг у <a href="../jira.html">Jira-документі</a>; статус «прийнято»</td>
+</tr>
+<tr>
+<td>Стендапи не велися (немає записів Daily)</td>
+<td>s5-09</td>
+<td>журнал складено за слідами роботи</td>
+</tr>
+</tbody>
+</table>
+<h2>Pull request і code review</h2>
+<ul>
+<li><strong>PR #1</strong> (гілка <code>claude/sharp-noether-iyxdr0</code>) змерджено в <code>main</code>. Merge-коміт <code>9c4838a</code>, дата в git — 19.10.2026. У PR чотири коміти: <code>d63dfce</code> (сервіс представлення, публічний API, зміни), <code>86093de</code> (React-фронтенд), <code>aa0073e</code> (документація спринтів 4–5), <code>e73d10e</code> (прибрано два попередження lint).</li>
+<li>Дата PR (19.10) не збігається з календарем спринту 4 (05.11–18.11). Пояснення — у <a href="s4-19.html">s4-19</a>.</li>
+<li>Коментарі рев'ю в PR #1 не перевірено: з цього середовища немає доступу до GitHub, а репозиторій, ймовірно, приватний.</li>
+<li>Відкритих PR спринту 5 у репозиторії немає. Зміни 25–26.11 не винесено в PR: вони лише в робочій копії.</li>
+</ul>
+<h2>Виконані тест-кейси</h2>
+<p>Ручні сценарії TC-01…TC-12 мають статус <strong>passed</strong> на 18.11 (<a href="../quality.html#cases">тест-план, розд. 4</a>): вхід, невірний пароль, створення заняття, конфлікт аудиторії, override, перенесення, скасування, публічний перегляд, Excel, RBAC, підгрупа, mobile 390×844. Після змін 25–26.11 їх не прогонено.</p>
+<p>Автоматичні тести 08.12.2026: backend 535 пройшли, frontend 85 пройшли (див. <a href="s5-13.html">s5-13</a>).</p>
+<h2>Дефекти</h2>
+<ul>
+<li>Дефекти з тест-плану: BUG-01…BUG-06, усі закриті (нативний календар, ролі в адмінці, студентська роль у списку, поле «Курс», відсутнє видалення викладача, кафедри не редагувалися).</li>
+<li>Помилки рев'ю 25.11: RV-01…RV-06, виправлено; список — у <a href="s4-09.html">дефектах</a>.</li>
+<li>AU-01 (08.12): зміни довідників і користувачів не потрапляли в журнал дій; виправлено того ж дня, 4 нові тести (<code>test_auto_audit.py</code>).</li>
+<li>Дефекти в Jira не заводилися, бо Jira не використовується.</li>
+</ul>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-08.html" rel="prev" title="Sprint Planning: ціль, беклог спринту, ємність, DoD"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Sprint Planning: ціль, беклог спринту, ємність, DoD</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-09" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-10.html" rel="next" title="Моніторинг і контроль: звіти Jira, аналіз відхилень за розкладом, вартістю, якістю,…"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Моніторинг і контроль: звіти Jira, аналіз відхилень за розкладом, вартістю, якістю,…</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

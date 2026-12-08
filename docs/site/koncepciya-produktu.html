@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Концепція продукту · Документація проєкту</title>
+<meta name="description" content="Концепція продукту — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group" open><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html" class="is-active">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group"><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Концепція продукту</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 0 · Discovery</p>
+<h1>Концепція продукту</h1>
+<p class="page-head__lead">Проблема, цінність, межі MVP і критерії успіху.</p>
+</div>
+<div class="prose">
+<p class="source-note">Артефакт: <code>docs/sprint-0/01_koncepciya_produktu.md</code>. Конвертовано у HTML 18.11.2026; зміст спринту збережено, актуальні уточнення — у пізніших сторінках.</p><p><strong>Проєкт:</strong> Інформаційна система управління та відображення навчального розкладу
+<strong>Спринт 0</strong> · відповідальні: БА + PM + UI/UX + техліди + ментор · джерело: ТЗ v1.0</p>
+<h2>1. Ідея одним реченням</h2>
+<p>Централізований вебзастосунок, у якому диспетчери формують і перевіряють розклад університету, а студенти й викладачі щодня бачать його актуальним (зокрема на телефоні) і можуть вивантажити його в Excel для друку.</p>
+<h2>2. Проблема</h2>
+<p>Розклад живе в розрізнених Excel/Word-файлах: конфлікти (група, викладач, аудиторія) знаходять постфактум, заміни й перенесення губляться між версіями, нестандартні аудиторії (<code>А.203А</code> / <code>А203А</code> / <code>А-203А</code>) і час пар не зводяться до єдиного вигляду, немає журналу «хто і що змінив».</p>
+<h2>3. Цільові користувачі</h2>
+<table>
+<thead>
+<tr>
+<th>Група</th>
+<th>Що їм потрібно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Диспетчери та адміністратори (факультет, кафедра)</td>
+<td>Швидко складати й правити розклад, бачити конфлікти, вивантажувати Excel</td>
+</tr>
+<tr>
+<td>Викладачі</td>
+<td>Особистий розклад, аудиторії, зміни</td>
+</tr>
+<tr>
+<td>Студенти</td>
+<td>Розклад групи / підгрупи / потоку, екран «Сьогодні» на телефоні</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Ключова цінність</h2>
+<ol>
+<li><strong>Розклад — не таблиця, а модель:</strong> заняття = дисципліна + тип + групи/підгрупи/потоки + викладачі + аудиторії + день + пара + семестр + модель тижнів + винятки.</li>
+<li><strong>Конфлікт ≠ завжди помилка:</strong> система виявляє, пояснює, попереджає і за наявності права дозволяє свідомий override із записом причини в аудит.</li>
+<li><strong>Правильний календар:</strong> тижні рахуються від початку семестру, парність ODD/EVEN/BOTH, кожен семестр з тижня 1.</li>
+<li><strong>Excel «як для друку»:</strong> дворядкова сітка odd/even, об'єднання клітинок, друк Landscape.</li>
+<li><strong>Швидкість:</strong> Redis-кеш розкладів з інвалідацією при змінах.</li>
+</ol>
+<h2>5. Обсяг (scope)</h2>
+<p><strong>У скоупі MVP:</strong> довідники → академічний календар → ядро розкладу → конфлікти + override + audit → Redis → Excel-експорт (розділ 111 ТЗ).
+<strong>Поза MVP (майбутні модулі, розділ 107):</strong> Telegram-бот, push, автогенератор розкладу, SSO/LDAP, мобільний застосунок, LMS-інтеграція.</p>
+<h2>6. Обмеження й припущення</h2>
+<ul>
+<li>Стек рекомендований, не обов'язковий: Python/FastAPI, PostgreSQL, Redis, React/TS, openpyxl, Docker.</li>
+<li>Права перевіряються на backend, фронтенд не є джерелом довіри.</li>
+<li>Система має працювати з «неідеальними» реальними даними (розділ 113), а не ламатися.</li>
+</ul>
+<h2>7. Критерій успіху (високий рівень)</h2>
+<p>Реальний друкований розклад університету можна завантажити, перевірити на конфлікти, відредагувати і вивантажити назад у Excel без втрати нестандартних випадків. Деталізація — у SMART-цілях (спринт 1).</p>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

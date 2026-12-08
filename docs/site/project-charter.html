@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Статут проєкту · Документація проєкту</title>
+<meta name="description" content="Статут проєкту — сторінка підсумкової документації проєкту «Розклад ЧНУ»: системи управління та відображення навчального розкладу.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=3c04bb9d">
+</head>
+<body>
+<a class="skip-link" href="#main">Перейти до змісту</a>
+<div class="site">
+<aside class="sidebar">
+<a class="sidebar__brand" href="../../index.html"><span class="sidebar__mark">Р</span><span><span class="sidebar__title">Розклад ЧНУ</span><span class="sidebar__sub">Документація проєкту</span></span></a>
+<nav class="sidebar__nav" aria-label="Документація">
+<a class="nav-link" href="../../index.html">Огляд проєкту</a>
+<a class="nav-link" href="ocinyuvannia.html">Оцінювання · усі пункти</a>
+<div class="nav-row"><span class="nav-row__label">Спринти</span><div class="nav-chips"><a class="nav-chip" href="sprint-0.html">0</a><a class="nav-chip" href="sprint-1.html">1</a><a class="nav-chip" href="sprint-2.html">2</a><a class="nav-chip" href="sprint-3.html">3</a><a class="nav-chip" href="sprint-4.html">4</a><a class="nav-chip" href="sprint-5.html">5</a></div></div>
+<div class="nav-row"><span class="nav-row__label">Звіти</span><div class="nav-chips"><a class="nav-chip" href="report-0.html">0</a><a class="nav-chip" href="report-1.html">1</a><a class="nav-chip" href="report-2.html">2</a><a class="nav-chip" href="report-3.html">3</a><a class="nav-chip" href="report-4.html">4</a><a class="nav-chip" href="report-5.html">5</a></div></div>
+<a class="nav-link" href="reporting.html">Як звітувати</a>
+<details class="nav-group"><summary>Discovery</summary><div class="nav-group__links"><a class="nav-sub" href="team.html">Команда та ролі</a><a class="nav-sub" href="communication.html">Комунікації та робочі сесії</a><a class="nav-sub" href="koncepciya-produktu.html">Концепція продукту</a><a class="nav-sub" href="stakeholder-list.html">Stakeholder List та Onion</a><a class="nav-sub" href="interviews.html">Інтерв&#x27;ю: agenda та follow-up</a><a class="nav-sub" href="stakeholder-register.html">Stakeholder Register і план залучення</a></div></details>
+<details class="nav-group" open><summary>Вимоги</summary><div class="nav-group__links"><a class="nav-sub" href="project-charter.html" class="is-active">Статут проєкту</a><a class="nav-sub" href="requirements.html">Вимоги та Vision &amp; Scope</a><a class="nav-sub" href="business-objectives.html">Бізнес-цілі SMART</a><a class="nav-sub" href="personas.html">Персони та ролі</a><a class="nav-sub" href="product-vision.html">Product Vision і story map</a><a class="nav-sub" href="backlog.html">Беклог, DoR/DoD, оцінки</a></div></details>
+<details class="nav-group"><summary>Дизайн</summary><div class="nav-group__links"><a class="nav-sub" href="design.html">Дизайн і прототип</a><a class="nav-sub" href="design-system.html">Дизайн-система та екран розкладу</a><a class="nav-sub" href="../sprint-1/06_wireframes.html">Вайрфрейми (інтерактивні)</a></div></details>
+<details class="nav-group"><summary>Архітектура</summary><div class="nav-group__links"><a class="nav-sub" href="technical-base.html">Технічна база</a><a class="nav-sub" href="modeling.html">Моделювання: процеси, архітектура, дані</a><a class="nav-sub" href="schedule-view.html">Сервіс представлення розкладу</a><a class="nav-sub" href="public-api.html">Публічний API</a><a class="nav-sub" href="deployment.html">Розгортання та демо-дані</a></div></details>
+<details class="nav-group"><summary>Якість</summary><div class="nav-group__links"><a class="nav-sub" href="quality.html">Тест-план, RTM і тест-кейси</a><a class="nav-sub" href="testing.html">Тестування і DoD</a></div></details>
+<details class="nav-group"><summary>Управління</summary><div class="nav-group__links"><a class="nav-sub" href="risk-change.html">Ризики, зміни, календар, RACI</a><a class="nav-sub" href="jira.html">Jira та Scrum: мапінг</a><a class="nav-sub" href="dispatcher-cabinet.html">Керування розкладом</a></div></details>
+</nav>
+</aside>
+<div class="main">
+<header class="topbar">
+<div class="topbar__crumbs"><a href="../../index.html">Документація</a> / Статут проєкту</div>
+<div class="topbar__actions">
+<button class="btn btn--ghost btn--sm" type="button" data-print>Друк</button>
+<button class="btn btn--ghost btn--sm btn--menu" type="button" data-menu-toggle aria-expanded="false">Меню</button>
+</div>
+</header>
+<main class="content" id="main">
+<div class="page-head">
+<p class="eyebrow">Спринт 2 · Вимоги</p>
+<h1>Статут проєкту</h1>
+<p class="page-head__lead">Паспорт, цілі SMART, межі, віхи, бюджет, ризики, приймання.</p>
+</div>
+<div class="prose">
+<p class="source-note">Робочий документ підсумкової документації · 18.11.2026.</p><p><strong>Спринт 2 · PM + команда · версія 1.0 · 08.10.2026</strong></p>
+<h2>1. Паспорт проєкту</h2>
+<table>
+<thead>
+<tr>
+<th>Поле</th>
+<th>Значення</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Назва</td>
+<td>Інформаційна система управління та відображення навчального розкладу</td>
+</tr>
+<tr>
+<td>Тип</td>
+<td>вебзастосунок, навчальний проєкт</td>
+</tr>
+<tr>
+<td>Замовник</td>
+<td>університет (контактна особа — навчальний відділ / деканат)</td>
+</tr>
+<tr>
+<td>Спонсор</td>
+<td>керівництво університету</td>
+</tr>
+<tr>
+<td>Виконавець</td>
+<td>Team 5: Загул Іван (Team Lead/Backend), Катриніна Наталія (UI/UX), Кісель Наталія (BA), Новицький Олександр (Full-Stack/RPA)</td>
+</tr>
+<tr>
+<td>Ментор</td>
+<td>Зацерковний Іван Юрійович, ментор проєкту / куратор</td>
+</tr>
+<tr>
+<td>Тривалість</td>
+<td>6 спринтів, 09.09–02.12.2026</td>
+</tr>
+<tr>
+<td>Поточний статус</td>
+<td>спринти 0–4 завершено; спринт 5 — фіналізація</td>
+</tr>
+</tbody>
+</table>
+<h2>2. Призначення та бізнес-кейс</h2>
+<p>Розклад університету живе в розрізнених Excel/Word-файлах. Через це:</p>
+<ul>
+<li>конфлікти аудиторій і викладачів знаходять постфактум;</li>
+<li>заміни й перенесення губляться між версіями;</li>
+<li>нестандартні назви аудиторій і час пар не зводяться до єдиного вигляду;</li>
+<li>немає журналу, хто і коли змінив розклад.</li>
+</ul>
+<p>Проєкт створює єдине веб-джерело правди: диспетчер формує розклад і бачить
+конфлікт до збереження, студент і викладач бачать актуальний розклад на
+телефоні, а Excel-експорт зберігає звичний для друку вигляд.</p>
+<h2>3. Цілі SMART</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Ціль</th>
+<th>Критерій успіху</th>
+<th>Дата</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G-1</td>
+<td>Виявляти конфлікти до збереження</td>
+<td>100% сценаріїв конфліктів з ТЗ покриті тестами; ERROR блокує збереження</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>G-2</td>
+<td>Коректно рахувати тижні</td>
+<td>тижні від старту семестру; ІІ семестр з тижня 1; ODD/EVEN/BOTH</td>
+<td>21.10.2026</td>
+</tr>
+<tr>
+<td>G-3</td>
+<td>Дати друкований Excel</td>
+<td>група/групи, Landscape, дворядкова сітка, об'єднані клітинки</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>G-4</td>
+<td>Публічний перегляд</td>
+<td>розклад групи/викладача/аудиторії без входу, день і тиждень</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>G-5</td>
+<td>Прозорість змін</td>
+<td>кожен override має автора, причину й запис в audit log</td>
+<td>04.11.2026</td>
+</tr>
+<tr>
+<td>G-6</td>
+<td>Готовий MVP до захисту</td>
+<td>Docker-стек, демо-дані, автотести backend і frontend проходять (на 08.12.2026: 535 + 85; на 18.11 було 109 + 24)</td>
+<td>02.12.2026</td>
+</tr>
+</tbody>
+</table>
+<h2>4. Обсяг</h2>
+<h3>У скоупі</h3>
+<ul>
+<li>довідники: факультети, кафедри, викладачі, групи, підгрупи, потоки,
+  дисципліни, типи занять, корпуси, аудиторії, час пар;</li>
+<li>академічний календар: роки, семестри, тижні, парність, свята/робочі дні;</li>
+<li>ядро розкладу: заняття з кількома групами, викладачами, аудиторіями,
+  потоками й підгрупами;</li>
+<li>конфлікти, override з причиною, audit log;</li>
+<li>точкові зміни: скасування, перенесення, заміна;</li>
+<li>публічний перегляд і Excel-експорт;</li>
+<li>RBAC, адмінка, Docker-розгортання.</li>
+</ul>
+<h3>Поза скоупом (MVP)</h3>
+<p>Telegram-бот, push, автогенерація розкладу, SSO/LDAP, мобільний застосунок,
+LMS-інтеграція, імпорт з Excel (задекларовано як майбутнє).</p>
+<h2>5. Результати (deliverables)</h2>
+<table>
+<thead>
+<tr>
+<th>Результат</th>
+<th>Ознака готовності</th>
+<th>Де</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Робочий вебзастосунок</td>
+<td>Docker Compose, healthchecks, демо-дані</td>
+<td><code>docker-compose.yml</code></td>
+</tr>
+<tr>
+<td>API</td>
+<td>OpenAPI <code>/docs</code>, 535 тестів (на 08.12.2026)</td>
+<td><code>backend/</code></td>
+</tr>
+<tr>
+<td>Публічний розклад</td>
+<td>день/тиждень, мобільний вигляд</td>
+<td><code>frontend/</code></td>
+</tr>
+<tr>
+<td>Адмінка</td>
+<td>CRUD, конфлікти, заміни, експорт, аудит</td>
+<td><code>/dispatcher</code>, <code>/data</code>, <code>/groups</code>, <code>/departments</code>, <code>/users</code>, <code>/semester</code></td>
+</tr>
+<tr>
+<td>Документація</td>
+<td>цей сайт + README + ТЗ</td>
+<td><code>docs/</code>, <code>index.html</code></td>
+</tr>
+</tbody>
+</table>
+<p><a id="milestones"></a>
+<a id="milestones"></a></p>
+<h2>6. Етапи та контрольні точки</h2>
+<pre><code class="language-text">Тижні:        09.09  23.09  07.10  21.10  04.11  18.11  02.12
+Спринт 0      ███████
+Спринт 1              ███████
+Спринт 2                      ███████
+Спринт 3                              ███████
+Спринт 4                                      ███████
+Спринт 5                                              ███████
+
+Віхи:         концепція  вимоги  дизайн  беклог  MVP     демо/захист
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Спринт</th>
+<th>Дати</th>
+<th>Ключовий результат</th>
+<th>Статус</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>09.09–23.09</td>
+<td>концепція, стейкголдери, команда</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>1</td>
+<td>23.09–07.10</td>
+<td>вимоги, персони, vision, вайрфрейми, техбаза</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>2</td>
+<td>08.10–21.10</td>
+<td>статут, вимоги, діаграми, дизайн, Jira-мапінг</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>3</td>
+<td>22.10–04.11</td>
+<td>беклог, DoR/DoD, оцінки, тест-план, перший інкремент</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>4</td>
+<td>05.11–18.11</td>
+<td>тестування, ризики, календар, RACI, інкремент</td>
+<td>завершено</td>
+</tr>
+<tr>
+<td>5</td>
+<td>19.11–02.12</td>
+<td>регресія, демо, документація, захист</td>
+<td>у роботі</td>
+</tr>
+</tbody>
+</table>
+<h2>7. Обмеження, припущення, бюджет</h2>
+<ul>
+<li><strong>Бюджет:</strong> 0 грн; використовуються безкоштовні/open-source інструменти.</li>
+<li><strong>Люди:</strong> команда з 4 учасників; окремого PM і QA немає — ці ролі
+  розподілені між Team Lead, BA та Full-Stack. Це головне обмеження.</li>
+<li><strong>Час:</strong> навчальний графік, 2 тижні на спринт.</li>
+<li><strong>Техніка:</strong> локальний Docker Desktop; зовнішній хостинг не є частиною MVP.</li>
+<li><strong>Припущення:</strong> замовник приймає структуру ТЗ; реальні дані можна замінити
+  демо-набором; публічний розклад дозволений.</li>
+</ul>
+<h2>8. Ризики високого рівня</h2>
+<table>
+<thead>
+<tr>
+<th>Ризик</th>
+<th>Вплив</th>
+<th>Відповідь</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Перетин ролей / немає окремого QA</td>
+<td>пропущені вимоги / тести</td>
+<td>RACI, перехресне тестування, рев'ю ментора</td>
+</tr>
+<tr>
+<td>Нечіткі відповіді замовника</td>
+<td>переробка</td>
+<td>припущення в документі, ітеративні демо</td>
+</tr>
+<tr>
+<td>Складність конфліктів і парності</td>
+<td>критичні помилки</td>
+<td>окремий сервіс + тести</td>
+</tr>
+<tr>
+<td>Обсяг більший за MVP</td>
+<td>зрив дедлайну</td>
+<td>Must/Should/Could, поза скоупом</td>
+</tr>
+<tr>
+<td>Docker-середовище</td>
+<td>демо не запускається</td>
+<td>healthchecks, README, повторний прогін</td>
+</tr>
+</tbody>
+</table>
+<p>Детально — <a href="risk-change.html#risks">Реєстр ризиків</a>.</p>
+<h2>9. Критерії приймання</h2>
+<ol>
+<li>Демо-стек піднімається однією командою <code>docker compose up -d --build</code>.</li>
+<li>Публічний розклад відкривається без входу; адмінка — з ролями.</li>
+<li>Конфлікт аудиторії/викладача блокує збереження; override — лише з правом і причиною.</li>
+<li>Excel відкривається й друкується Landscape.</li>
+<li>Тести green; DoD виконано; документація актуальна.</li>
+</ol>
+<h2>10. Затвердження</h2>
+<table>
+<thead>
+<tr>
+<th>Роль</th>
+<th>Рішення</th>
+<th>Дата</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Team Lead / PM (Загул Іван)</td>
+<td>подано до захисту</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>Business Analyst (Кісель Наталія)</td>
+<td>артефакти вимог і тестів</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>UI/UX (Катриніна Наталія)</td>
+<td>дизайн і прототип</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>Full-Stack (Новицький Олександр)</td>
+<td>інкремент і демо</td>
+<td>18.11.2026</td>
+</tr>
+<tr>
+<td>Ментор (Зацерковний Іван)</td>
+<td>рев'ю артефактів</td>
+<td>за графіком</td>
+</tr>
+</tbody>
+</table>
+</div>
+<footer class="site-footer">
+<span>Документація проєкту «Розклад ЧНУ» · 18.11.2026</span>
+<span><a href="../../index.html">Огляд</a> · <a href="jira.html">Jira</a> · <a href="quality.html">Якість</a></span>
+</footer>
+</main>
+</div>
+</div>
+<script src="site.js?v=3c04bb9d"></script>
+
+</body>
+</html>

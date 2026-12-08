@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="uk" class="ip-light" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Середовище виконання: робочі процеси й автоматизація Jira, репозиторій і захист main,… · Спринт 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+</head>
+<body class="ip-body">
+<div class="ip-wrap">
+<nav class="ip-top" aria-label="Навігація">
+  <a class="ip-back" href="../sprint-5.html#s5-07" data-back>← Спринт 5</a>
+  <span class="ip-pos">Пункт 7 з 19</span>
+</nav>
+<main class="ip-main" id="main">
+  <header class="ip-head">
+    <p class="ip-eyebrow">Спринт 5 · Документ</p>
+    <h1>Середовище виконання: робочі процеси й автоматизація Jira, репозиторій і захист main,…</h1>
+    <p class="ip-task">Завдання Лаби 7 - Середовище виконання: робочі процеси й автоматизація Jira, репозиторій і захист main, зв’язок Jira ↔ GitHub, CI на GitHub Actions, розгортання на staging, оновлена діаграма розгортання</p>
+    <div class="ip-meta"><span class="ip-status ip-status--partial">Частково</span></div>
+  </header>
+  <article class="ip-content prose">
+<h2>Що зроблено</h2>
+<ul>
+<li><strong>Репозиторій:</strong> <a href="https://github.com/oleksandr38kebab342/schedule_chnu">github.com/oleksandr38kebab342/schedule_chnu</a>, гілка <code>main</code>. Джерело коду, тестів і документації.</li>
+<li><strong>CI на GitHub Actions:</strong> файл <code>.github/workflows/ci.yml</code> з двома job-ами: <code>backend</code> і <code>frontend</code>. Призначено для push і pull request до <code>main</code>. Файл створено 08.12 і ще не закомічено, тож на GitHub він поки не запускався.</li>
+<li><strong>Перевірка команд локально (08.12.2026):</strong> кожна команда з CI пройшла без помилок на поточному коді: <code>pytest</code> (backend, Python 3.12 у чистому venv без <code>.env</code>), <code>npx tsc -b</code>, <code>npx vitest run</code> (85 тестів), <code>npx oxlint src</code> (0 помилок, 17 попереджень).</li>
+<li><strong>Staging:</strong> стек <code>docker compose up -d --build</code> (web, api, db, cache) на локальній машині. Окремого сервера для staging немає: зовнішній хостинг не входить у MVP (<a href="../project-charter.html">статут, розд. 7</a>).</li>
+</ul>
+<p>Шаблон самого workflow наведено нижче повністю.</p>
+<pre><code class="language-yaml">name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: backend (pytest, SQLite)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.12&quot;
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run tests
+        run: python -m pytest -q
+
+  frontend:
+    name: frontend (tsc, vitest, oxlint)
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: &quot;22&quot;
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Type-check (tsc -b)
+        run: npx tsc -b
+      - name: Tests (vitest)
+        run: npx vitest run
+      - name: Lint (oxlint)
+        run: npx oxlint src
+</code></pre>
+<p>Backend тести працюють на SQLite у пам'яті (<code>backend/tests/conftest.py</code>), тому Postgres і Redis в CI не потрібні: Redis у тестах вимкнено, а сесія БД підміняється. Перевірка повного бекенду (535 тестів) і фронтенду (85 тестів) — у <a href="s5-13.html">s5-13</a>.</p>
+<h2>Діаграма розгортання з CI</h2>
+<pre class="mermaid">flowchart LR
+    dev[&quot;Розробник (ноутбук)&quot;] --&gt;|push або pull request| gh[&quot;GitHub: schedule_chnu&quot;]
+    gh --&gt;|on push / PR| ciB[&quot;CI job backend: pytest на SQLite&quot;]
+    gh --&gt;|on push / PR| ciF[&quot;CI job frontend: tsc, vitest, oxlint&quot;]
+    ciB --&gt; ok[&quot;зелені перевірки та рев'ю в PR&quot;]
+    ciF --&gt; ok
+    ok --&gt;|злиття в main| stg[&quot;Staging: docker compose up -d --build&quot;]
+    stg --&gt; web[&quot;web: Nginx :5180&quot;]
+    web --&gt;|/api| api[&quot;api: FastAPI :8000&quot;]
+    api --&gt; db[(&quot;db: PostgreSQL 17&quot;)]
+    api --&gt; cache[(&quot;cache: Redis 7&quot;)]
+</pre>
+<p>CI не розгортає нічого сам: збірка й запуск контейнерів на staging виконуються вручну командою <code>docker compose</code>. Образи <code>api</code> і <code>web</code> збираються з <code>./backend</code> і <code>./frontend</code> локально.</p>
+<h2>Що не зроблено</h2>
+<ul>
+<li><strong>Jira-автоматизації немає.</strong> Jira Software-проєкт не створювався, задач у ньому немає, тож переходів статусів за PR і коммітами не налаштовано. Мапінг для створення вперед є в <a href="../jira.html">Jira-документі</a>.</li>
+<li><strong>Зв'язок Jira ↔ GitHub</strong> не налаштовано: Jira-проєкту немає, тому й зв'язувати нічого.</li>
+<li><strong>Захист гілки <code>main</code></strong> (Settings → Branches → rule для <code>main</code>): вимога pull request, обов'язкові status checks <code>backend</code> і <code>frontend</code> — не увімкнено.</li>
+<li>Перший запуск CI на GitHub з цього файлу ще не зафіксовано: локально перевірено команди, а не сам runner.</li>
+</ul>
+
+  </article>
+</main>
+<nav class="ip-foot" aria-label="Перехід між пунктами">
+  <a class="ip-nav ip-nav--prev" href="s5-06.html" rel="prev" title="Модель оплати, грошовий потік, окупність"><span class="ip-nav__dir">← Попередній</span><span class="ip-nav__title">Модель оплати, грошовий потік, окупність</span></a>
+  <a class="ip-list" href="../sprint-5.html#s5-07" data-back>До списку</a>
+  <a class="ip-nav ip-nav--next" href="s5-08.html" rel="next" title="Sprint Planning: ціль, беклог спринту, ємність, DoD"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Sprint Planning: ціль, беклог спринту, ємність, DoD</span></a>
+</nav>
+</div>
+<script src="../site.js?v=3c04bb9d"></script>
+<script type="module">import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.esm.min.mjs";mermaid.initialize({startOnLoad:true,theme:"neutral",securityLevel:"strict"});</script>
+</body>
+</html>
