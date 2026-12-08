@@ -20,73 +20,59 @@
     <p class="ip-eyebrow">Спринт 2 · Jira / трекер</p>
     <h1>Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити…</h1>
     <p class="ip-task">Додати Roadmap (Timeline) в Jira шляхом перенесення user story map, зробити декомпозицію вимог: епіки, історії користувача, додати інші елементи беклогу (дослідницькі, нефункціональні), запустити перший спринт розробки - PM, BA, тестувальник</p>
-    <div class="ip-meta"><span class="ip-status ip-status--partial">Частково</span><span>PM, BA, тестувальник</span></div>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM, BA, тестувальник</span></div>
   </header>
   <article class="ip-content prose">
-<p>Roadmap (Timeline) і декомпозиція в Jira не створені. Підготовлено мапінг: епіки E-01…E-07, історії US-01…US-15 з пріоритетами й оцінками, релізи MVP-1…MVP-6 і прив'язка до спринтів. Це основа для переносу в Jira, а не сама дорожня карта.</p>
-<h2>Мапінг епіків</h2>
+<p>У Jira-проєкті ROZ є Roadmap (Timeline): 7 епіків з датами старту й завершення, 15 історій прив'язано до епіків, беклог доповнено нефункціональними елементами, спринти створено й закрито.</p>
+<p><img alt="Roadmap (Timeline) у Jira, проєкт ROZ" src="../assets/screens/jira-timeline.jpg" /></p>
+<h2>Епіки й історії</h2>
 <table>
 <thead>
 <tr>
 <th>Епік</th>
 <th>Історії</th>
-<th>Реліз</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>E-01 Довідники та структура університету</td>
 <td>US-01…US-03</td>
-<td>MVP-1</td>
 </tr>
 <tr>
 <td>E-02 Академічний календар і тижні</td>
 <td>US-04</td>
-<td>MVP-2</td>
 </tr>
 <tr>
 <td>E-03 Ядро розкладу</td>
 <td>US-05</td>
-<td>MVP-3</td>
 </tr>
 <tr>
 <td>E-04 Конфлікти, override, аудит</td>
 <td>US-06…US-08</td>
-<td>MVP-4</td>
 </tr>
 <tr>
 <td>E-05 Публічний перегляд і мобільний</td>
 <td>US-09…US-11</td>
-<td>MVP-3 / MVP-5</td>
 </tr>
 <tr>
 <td>E-06 Excel-експорт</td>
 <td>US-12</td>
-<td>MVP-6</td>
 </tr>
 <tr>
 <td>E-07 Адміністрування та безпека</td>
 <td>US-13…US-15</td>
-<td>MVP-1 / MVP-4</td>
 </tr>
 </tbody>
 </table>
-<p>Прив'язка історій до спринтів береться з беклогу (<code>backlog.md</code>, розділ 2). У <code>jira.md</code> (розділ 5) US-09 стоїть у спринті 3, а в беклозі й CSV — у спринті 4; тут взято беклог.</p>
-<h2>Що бракує для повного беклогу</h2>
+<p>Історії US-01…US-15 мають ключі ROZ-8…ROZ-22. Кожна історія має Story Points, пріоритет, оцінку (Original Estimate), термін і прив'язку до епіка (див. <a href="s3-22.html">s3-22</a> і <a href="s4-15.html">s4-15</a>).</p>
+<h2>Інші елементи беклогу</h2>
 <ul>
-<li>У CSV є лише епіки й історії. NFR-елементи беклогу (<code>backlog.md</code>, розділ 8) і дослідницькі задачі (UI kit, вибір інструментів) до CSV не додано. Вони потрібні для пункту про нефункціональні та дослідницькі елементи.</li>
-<li>Roadmap створюється в Jira після епіків: Timeline будується з епіків і їхніх дат.</li>
+<li>8 нефункціональних вимог як Task з міткою <code>nfr</code>;</li>
+<li>11 задач артефактів спринтів 1–4 з міткою <code>docs</code>;</li>
+<li>9 задач Спринту 5 (S5-1…S5-9);</li>
+<li>13 дефектів як Bug (див. <a href="s4-09.html">s4-09</a>).</li>
 </ul>
-<h2>Кроки</h2>
-<ol>
-<li>Створити епіки E-01…E-07 з CSV.</li>
-<li>Створити історії US-01…US-15 і заповнити Summary, Description, Acceptance Criteria, Story Points, Epic, Priority.</li>
-<li>Перенести user story map з <code>product-vision.html</code>: активності стають епіками, кроки — історіями.</li>
-<li>Відкрити Roadmap (Timeline), показати епіки за релізами MVP-1…MVP-6.</li>
-<li>Додати нефункціональні і дослідницькі елементи беклогу.</li>
-<li>Створити спринт з поточними датами, додати в нього перші історії й натиснути «Start sprint». Назви спринтів курсу можна використати, але дати мають бути поточні.</li>
-</ol>
-
+<p>Спринти: «ROZ Спринт 1…5», усі закриті (див. <a href="s3-24.html">s3-24</a>).</p>
   </article>
 </main>
 <nav class="ip-foot" aria-label="Перехід між пунктами">

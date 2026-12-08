@@ -20,89 +20,33 @@
     <p class="ip-eyebrow">Спринт 3 · Jira / трекер</p>
     <h1>Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні…</h1>
     <p class="ip-task">Завдання Лаби 5: Налаштувати Confluence, документувати вимоги та інші документи, прив’язати потрібні вимоги (User Stories with Acceptance Criteria) до потрібних історій користувача (“тікетів”) в Jira - PM, BA</p>
-    <div class="ip-meta"><span class="ip-status ip-status--todo">Не виконано</span><span>PM, BA</span></div>
+    <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM, BA</span></div>
   </header>
   <article class="ip-content prose">
-<h2>Стан</h2>
-<p>Простір Confluence не створено. Документи вже є у вигляді сайту (<code>docs/site</code>), але в Confluence їх ще немає. Нижче — план створення простору і відповідність кожної його сторінки артефакту сайту.</p>
-<h2>Структура простору</h2>
-<p>Структуру описано в <code>jira.md</code>, розділ 6:</p>
-<pre><code class="language-text">Rozklad CHNU
-├── 00 Огляд проєкту
-├── 01 Вимоги та межі
-├── 02 Архітектура
-├── 03 Дизайн
-├── 04 Беклог і оцінки
-├── 05 Тестування
-├── 06 Ризики та зміни
-└── 07 Демо та захист
-</code></pre>
-<h2>Відповідність сторінок Confluence і сторінок сайту</h2>
-<table>
-<thead>
-<tr>
-<th>Сторінка Confluence</th>
-<th>Сторінки сайту, що її наповнюють</th>
-<th>Що скопіювати</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>00 Огляд проєкту</td>
-<td><a href="../project-charter.html">project-charter.html</a>, <a href="../koncepciya-produktu.html">koncepciya-produktu.html</a></td>
-<td>статут, концепція продукту</td>
-</tr>
-<tr>
-<td>01 Вимоги та межі</td>
-<td><a href="../requirements.html">requirements.html</a>, <a href="../product-vision.html">product-vision.html</a>, <a href="../personas.html">personas.html</a></td>
-<td>Vision &amp; Scope, FR, NFR, BR, UC, персони</td>
-</tr>
-<tr>
-<td>02 Архітектура</td>
-<td><a href="../modeling.html">modeling.html</a>, <a href="../technical-base.html">technical-base.html</a>, <a href="../schedule-view.html">schedule-view.html</a>, <a href="../public-api.html">public-api.html</a></td>
-<td>діаграми, ER, контракти API</td>
-</tr>
-<tr>
-<td>03 Дизайн</td>
-<td><a href="../design.html">design.html</a>, <a href="../design-system.html">design-system.html</a></td>
-<td>вайрфрейми, UI kit, токени</td>
-</tr>
-<tr>
-<td>04 Беклог і оцінки</td>
-<td><a href="../backlog.html">backlog.html</a></td>
-<td>історії, DoR, DoD, оцінки O/N/P, релізи</td>
-</tr>
-<tr>
-<td>05 Тестування</td>
-<td><a href="../quality.html">quality.html</a>, <a href="../testing.html">testing.html</a></td>
-<td>тест-план, RTM, тест-кейси, чек-листи</td>
-</tr>
-<tr>
-<td>06 Ризики та зміни</td>
-<td><a href="../risk-change.html">risk-change.html</a>, <a href="../communication.html">communication.html</a></td>
-<td>реєстр ризиків, журнал змін, RACI, журнал рішень</td>
-</tr>
-<tr>
-<td>07 Демо та захист</td>
-<td><a href="../deployment.html">deployment.html</a>, <a href="../report-5.html">report-5.html</a></td>
-<td>сценарій демо, розгортання, звіт</td>
-</tr>
-</tbody>
-</table>
-<p>Кожна сторінка Confluence посилається на відповідний HTML-артефакт сайту (<code>jira.md</code>, розділ 6). Відповідності для початку взято з реєстру артефактів (<a href="s3-32.html"><code>s3-32</code></a>).</p>
-<h2>Що буде в Confluence</h2>
-<ul>
-<li>8 верхніх розділів і підсторінки за артефактами;</li>
-<li>посилання на сайт у кожній сторінці;</li>
-<li>Remote Link з історій Jira на сторінки вимог (після створення проєкту, <code>s3-21</code>).</li>
-</ul>
-<h2>Що зробити руками</h2>
+<p>Простір Confluence <strong>ROZ</strong> створено: <a href="https://chnu-team-trvos159.atlassian.net/wiki/spaces/ROZ">chnu-team-trvos159.atlassian.net/wiki/spaces/ROZ</a>. Головна сторінка містить живу таблицю беклогу з Jira.</p>
+<p><img alt="Головна сторінка Confluence, простір ROZ" src="../assets/screens/confluence-home.jpg" /></p>
+<h2>Документи простору</h2>
+<p>Простір містить 17 документів і розділ «Протоколи зустрічей» (13 протоколів):</p>
 <ol>
-<li>Створити простір Confluence з такою структурою.</li>
-<li>Скопіювати в сторінки зміст документів. Зміст позначається поточною датою редагування.</li>
-<li>Прив'язати вимоги (історії з критеріями приймання) до задач у Jira через Remote Link або посилання в описі. Прив'язку робити зараз.</li>
+<li>Концепція продукту</li>
+<li>Vision &amp; Scope</li>
+<li>Історії з критеріями приймання і таблицею ключів Jira</li>
+<li>Use cases</li>
+<li>Нефункціональні вимоги (NFR)</li>
+<li>Definition of Ready</li>
+<li>Definition of Done</li>
+<li>Архітектура</li>
+<li>PERT-оцінки</li>
+<li>Тест-план</li>
+<li>Матриця відповідності вимог (RTM)</li>
+<li>Дефекти з таблицею ключів Jira</li>
+<li>Ризики</li>
+<li>Журнал змін</li>
+<li>RACI</li>
+<li>Бюджет і EVM</li>
+<li>Середовище і CI</li>
 </ol>
-
+<p>Вимоги прив'язано до задач Jira через таблиці з ключами ROZ у документах «Історії з критеріями приймання» і «Дефекти».</p>
   </article>
 </main>
 <nav class="ip-foot" aria-label="Перехід між пунктами">
