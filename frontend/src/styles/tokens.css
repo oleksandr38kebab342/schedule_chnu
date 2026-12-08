@@ -1,104 +1,136 @@
-/* Дизайн-токени. Світла тема — як на референсному макеті; темна вмикається
-   системним налаштуванням. Усі кольори оголошені тут, компоненти беруть лише
-   змінні, щоб палітру можна було змінити в одному місці. */
+/* ---------------------------------------------------------------------------
+   Дизайн-токени «Академічний розклад».
+
+   Один файл — уся палітра, типографіка, відступи й форми. Компоненти беруть
+   лише змінні, тому тему можна змінити тут, не торкаючись розмітки.
+
+   Тема: світла — теплий папір, темно-синій текст і золотий акцент (як на
+   сторінці проєкту). Темна — глибокий графіт із теплим підтоном; перемикач
+   ставить <html data-theme="light|dark">, без атрибута — як у системі.
+   Кольори описані через light-dark(): одна пара значень на роль.
+--------------------------------------------------------------------------- */
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  --bg: #f1f3f5;
-  --surface: #ffffff;
-  --surface-2: #f8f9fa;
-  --surface-3: #eef0f2;
-  --border: #e4e7eb;
-  --border-strong: #d4d8de;
+  /* --- Поверхні --------------------------------------------------------- */
+  --bg: light-dark(#f4f1e9, #101419);
+  --bg-top: light-dark(#faf8f2, #131920);
+  --surface: light-dark(#ffffff, #181f28);
+  --surface-2: light-dark(#faf8f2, #1d2530);
+  --surface-3: light-dark(#f1ece1, #252e3a);
+  --surface-inverse: light-dark(#16233a, #e8eef6);
+  --border: light-dark(#e5dfd2, #2b3541);
+  --border-strong: light-dark(#cfc6b6, #3a4553);
+  --backdrop: light-dark(rgba(22, 35, 58, 0.46), rgba(0, 0, 0, 0.66));
 
-  --text: #0f1419;
-  --text-soft: #5b6471;
-  --text-faint: #8b94a0;
-  --inverse: #ffffff;
+  /* --- Текст ------------------------------------------------------------ */
+  --text: light-dark(#17253c, #eef1f5);
+  --text-soft: light-dark(#565f6d, #b3bdc9);
+  --text-faint: light-dark(#626b78, #939eab);
+  --text-on-primary: light-dark(#ffffff, #142033);
 
-  --ink: #10151c; /* активний день, темні кнопки */
-  --ink-soft: #1d2530;
+  /* --- Бренд ------------------------------------------------------------ */
+  --primary: light-dark(#23456e, #d5e5f6);
+  --primary-hover: light-dark(#1a3557, #e8f1fb);
+  --primary-soft: light-dark(#e9eff6, #1b2b3d);
+  --primary-ink: light-dark(#ffffff, #142033);
+  --link: light-dark(#1f4a7c, #a8cdf2);
+  --link-hover: light-dark(#153a63, #c6e0f8);
+  --gold: light-dark(#95651f, #e5b97e);
+  --gold-soft: light-dark(#f7eeda, #2f2618);
+  --focus: light-dark(#2f6fb3, #8fc0ee);
 
-  --accent: #1f6feb;
-  --accent-soft: #e8f0fe;
+  /* --- Стани ------------------------------------------------------------ */
+  --success: light-dark(#256b51, #74c9a3);
+  --success-soft: light-dark(#e3f2ea, #16302a);
+  --warning: light-dark(#8a5a12, #e8bc6c);
+  --warning-soft: light-dark(#fbf0d9, #322818);
+  --danger: light-dark(#a63a3a, #ef9391);
+  --danger-soft: light-dark(#fbeae8, #361d1e);
+  --info: var(--link);
+  --info-soft: var(--primary-soft);
 
-  --success: #17a673;
-  --success-soft: #e3f7ef;
-  --warning: #d98317;
-  --warning-soft: #fdf1e0;
-  --danger: #d6455d;
-  --danger-soft: #fdeaee;
-  --violet: #7a5cd6;
-  --violet-soft: #efeafc;
+  /* --- Типи занять (ключ = код або токен із довідника) ------------------ */
+  --type-lec: light-dark(#2f5d99, #8fb8e9);
+  --type-lec-soft: light-dark(#e9f0fa, #17273b);
+  --type-lab: light-dark(#a8552b, #e5a878);
+  --type-lab-soft: light-dark(#faeee5, #302016);
+  --type-pract: light-dark(#26705d, #7fd0b8);
+  --type-pract-soft: light-dark(#e5f3ef, #152b26);
+  --type-elect: light-dark(#635090, #bba8ec);
+  --type-elect-soft: light-dark(#efeafa, #241d38);
+  --type-other: light-dark(#5a6472, #a6b0bd);
+  --type-other-soft: light-dark(#eef0f3, #242b34);
 
-  /* Типи занять: ключ = код типу з довідника lesson_types. */
-  --type-lec: #2563eb;
-  --type-lec-soft: #e7efff;
-  --type-lab: #d98317;
-  --type-lab-soft: #fdf1e0;
-  --type-pract: #17a673;
-  --type-pract-soft: #e3f7ef;
-  --type-elect: #7a5cd6;
-  --type-elect-soft: #efeafc;
-  --type-other: #5b6471;
-  --type-other-soft: #eef0f2;
-
-  --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 14px;
-  --shadow-sm: 0 1px 2px rgba(15, 20, 25, 0.06);
-  --shadow: 0 6px 20px rgba(15, 20, 25, 0.08);
-
-  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  /* --- Типографіка ------------------------------------------------------ */
+  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
 
-  --page: 1280px;
+  /* 1.15–1.25: 12 / 13 / 14 / 16 / 18 / 22 / 28 / 36 */
+  --fs-2xs: 0.75rem;    /* 12 */
+  --fs-xs: 0.8125rem;   /* 13 */
+  --fs-sm: 0.875rem;    /* 14 */
+  --fs-md: 1rem;        /* 16 */
+  --fs-lg: 1.125rem;    /* 18 */
+  --fs-xl: 1.375rem;    /* 22 */
+  --fs-2xl: 1.75rem;    /* 28 */
+  --fs-3xl: clamp(1.75rem, 1.25rem + 1.6vw, 2.25rem); /* 28–36 */
+
+  --lh-tight: 1.15;
+  --lh-snug: 1.3;
+  --lh-normal: 1.55;
+  --lh-relaxed: 1.7;
+
+  /* --- Відступи: 4 / 8 / 12 / 16 / 20 / 24 / 32 / 40 / 48 / 64 --------- */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.25rem;
+  --sp-6: 1.5rem;
+  --sp-8: 2rem;
+  --sp-10: 2.5rem;
+  --sp-12: 3rem;
+  --sp-16: 4rem;
+
+  /* --- Форми ------------------------------------------------------------ */
+  --r-xs: 6px;
+  --r-sm: 9px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 22px;
+  --r-pill: 999px;
+
+  --shadow-xs: 0 1px 2px light-dark(rgba(23, 37, 60, 0.05), rgba(0, 0, 0, 0.3));
+  --shadow-sm: 0 1px 3px light-dark(rgba(23, 37, 60, 0.07), rgba(0, 0, 0, 0.34));
+  --shadow-md: 0 10px 24px -12px light-dark(rgba(23, 37, 60, 0.28), rgba(0, 0, 0, 0.6));
+  --shadow-lg: 0 26px 60px -24px light-dark(rgba(23, 37, 60, 0.35), rgba(0, 0, 0, 0.75));
+
+  --ring: 0 0 0 3px light-dark(rgba(47, 111, 179, 0.22), rgba(143, 192, 238, 0.26));
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur: 180ms;
+
+  /* --- Каркас ----------------------------------------------------------- */
+  --shell: 1240px;
+  --shell-narrow: 760px;
+  --head-h: 64px;
+  --rail-w: 84px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    color-scheme: dark;
+/* Перемикач у шапці фіксує схему; без атрибута — як у системі. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
 
-    --bg: #0d1117;
-    --surface: #161b22;
-    --surface-2: #1b2129;
-    --surface-3: #222831;
-    --border: #2a313b;
-    --border-strong: #3a424e;
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
 
-    --text: #e9edf2;
-    --text-soft: #9aa5b1;
-    --text-faint: #6e7986;
-    --inverse: #0d1117;
-
-    --ink: #e9edf2;
-    --ink-soft: #cdd5de;
-
-    --accent: #58a6ff;
-    --accent-soft: #11243d;
-
-    --success: #3fb950;
-    --success-soft: #0f2a1b;
-    --warning: #e3a008;
-    --warning-soft: #2e2208;
-    --danger: #f1707f;
-    --danger-soft: #331219;
-    --violet: #a78bfa;
-    --violet-soft: #221a3d;
-
-    --type-lec: #58a6ff;
-    --type-lec-soft: #11243d;
-    --type-lab: #e3a008;
-    --type-lab-soft: #2e2208;
-    --type-pract: #3fb950;
-    --type-pract-soft: #0f2a1b;
-    --type-elect: #a78bfa;
-    --type-elect-soft: #221a3d;
-    --type-other: #9aa5b1;
-    --type-other-soft: #222831;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+@media (max-width: 720px) {
+  :root {
+    --head-h: 56px;
+    --rail-w: 64px;
   }
 }

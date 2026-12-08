@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
@@ -64,8 +64,8 @@ const routes: Record<string, unknown> = {
       department_id: 1,
       department_name: "Кафедра комп'ютерних наук",
       faculty_id: 1,
-      faculty_name: 'ФМІ',
-      faculty_short_name: 'ФМІ',
+      faculty_name: 'ЧНУ',
+      faculty_short_name: 'ЧНУ',
     },
   ],
   '/public/groups/1/subgroups': [
@@ -87,6 +87,15 @@ const routes: Record<string, unknown> = {
     closed_reason: null,
   },
   '/public/schedule/group/1/day': dayPayload,
+  '/public/schedule/group/1/week': {
+    starts_on: '2026-10-19',
+    ends_on: '2026-10-25',
+    semester_id: 1,
+    semester_name: 'I семестр',
+    week_number: 8,
+    parity: 'EVEN',
+    days: [dayPayload],
+  },
 }
 
 function mockFetch() {
@@ -155,5 +164,17 @@ describe('сторінка розкладу', () => {
     expect(screen.getByRole('button', { name: '1 підгр.' })).toBeInTheDocument()
     expect(screen.getByRole('group', { name: 'Підгрупа' })).toBeInTheDocument()
     expect(screen.getAllByRole('button', { name: /Ср/ })).toHaveLength(1)
+  })
+
+  it('у режимі дня стрілки рухають на один день, а не на тиждень', async () => {
+    renderPage()
+
+    await screen.findByText('Архітектура програмного забезпечення')
+    fireEvent.click(screen.getByRole('button', { name: 'Наступний день' }))
+
+    await waitFor(() => {
+      const header = within(screen.getByRole('banner'))
+      expect(header.getByText(/Четвер, 22 жовтня/)).toBeInTheDocument()
+    })
   })
 })
