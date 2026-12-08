@@ -9,6 +9,7 @@ from app.models import (
     ExceptionAction,
     ExceptionKind,
     Parity,
+    Room,
     ScheduleEntry,
     ScheduleException,
     ScheduleGroup,
@@ -254,3 +255,349 @@ def test_date_outside_semester_is_reported(db: Session, reference):
     assert view.is_working is False
     assert view.closed_reason == "Дата поза межами семестру"
     assert view.week_number is None
+
+
+TUESDAY_ODD = date(2025, 9, 2)
+
+
+def _second_room(db: Session, ref: dict) -> Room:
+    room = Room(building_id=ref["building"], number="Б.101", normalized="б101")
+    db.add(room)
+    db.commit()
+    return room
+
+
+def _substitute(db: Session) -> Teacher:
+    teacher = Teacher(first_name="Олена", last_name="Петренко", short_name="Петренко О.")
+    db.add(teacher)
+    db.commit()
+    return teacher
+
+
+def _teacher_target(teacher_id: int) -> Target:
+    return Target(kind=TargetKind.TEACHER, id=teacher_id)
+
+
+def _room_target(room_id: int) -> Target:
+    return Target(kind=TargetKind.ROOM, id=room_id)
+
+
+def test_substitute_sees_replacement_only_on_its_date(db: Session, reference):
+    substitute = _substitute(db)
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    db.add(
+        ScheduleException(
+            entry_id=entry.id,
+            action=ExceptionAction.REPLACE,
+            on_date=MONDAY_ODD,
+            new_teacher_id=substitute.id,
+            reason="Відрядження",
+        )
+    )
+    db.commit()
+
+    on_date = day_view(db, target=_teacher_target(substitute.id), day=MONDAY_ODD).lessons
+    assert [l.status for l in on_date] == [LessonStatus.REPLACED]
+
+    # Заміна діє лише на свою дату: наступного тижня пара заміні не належить.
+    assert day_view(db, target=_teacher_target(substitute.id), day=MONDAY_EVEN).lessons == []
+
+
+def test_original_teacher_sees_replaced_lesson_then_normal(db: Session, reference):
+    substitute = _substitute(db)
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    db.add(
+        ScheduleException(
+            entry_id=entry.id,
+            action=ExceptionAction.REPLACE,
+            on_date=MONDAY_ODD,
+            new_teacher_id=substitute.id,
+            reason="Відрядження",
+        )
+    )
+    db.commit()
+    original = _teacher_target(reference["teacher"])
+
+    replaced = day_view(db, target=original, day=MONDAY_ODD).lessons[0]
+    assert replaced.status is LessonStatus.REPLACED
+    assert [t.id for t in replaced.teachers] == [substitute.id]
+
+    assert day_view(db, target=original, day=MONDAY_EVEN).lessons[0].status is LessonStatus.NORMAL
+
+
+def test_room_receiving_one_off_move_shows_only_on_that_date(db: Session, reference):
+    other = _second_room(db, reference)
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    db.add(
+        ScheduleException(
+            entry_id=entry.id,
+            action=ExceptionAction.MOVE,
+            on_date=MONDAY_ODD,
+            new_room_id=other.id,
+            reason="Ремонт аудиторії",
+        )
+    )
+    db.commit()
+
+    moved = day_view(db, target=_room_target(other.id), day=MONDAY_ODD).lessons
+    assert [l.status for l in moved] == [LessonStatus.SHIFTED]
+    assert [r.number for r in moved[0].rooms] == ["Б.101"]
+    assert day_view(db, target=_room_target(other.id), day=MONDAY_EVEN).lessons == []
+
+    # Початкова аудиторія на цю дату бачить зсув, а не звичайну пару.
+    original = _room_target(reference["room"])
+    assert day_view(db, target=original, day=MONDAY_ODD).lessons[0].status is LessonStatus.SHIFTED
+    assert day_view(db, target=original, day=MONDAY_EVEN).lessons[0].status is LessonStatus.NORMAL
+
+
+def test_move_to_other_date_and_room_belongs_to_new_room_on_target_date(db: Session, reference):
+    other = _second_room(db, reference)
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    db.add(
+        ScheduleException(
+            entry_id=entry.id,
+            action=ExceptionAction.MOVE,
+            on_date=MONDAY_ODD,
+            new_date=WEDNESDAY_ODD,
+            new_room_id=other.id,
+            reason="Перенесення",
+        )
+    )
+    db.commit()
+    base_room = _room_target(reference["room"])
+    new_room = _room_target(other.id)
+
+    # Понеділок: пара вибула з початкової аудиторії, у новій її не бачать.
+    assert [l.status for l in day_view(db, target=base_room, day=MONDAY_ODD).lessons] == [
+        LessonStatus.MOVED_OUT
+    ]
+    assert day_view(db, target=new_room, day=MONDAY_ODD).lessons == []
+
+    # Середа: пара в новій аудиторії, початкова її не має.
+    assert [l.status for l in day_view(db, target=new_room, day=WEDNESDAY_ODD).lessons] == [
+        LessonStatus.MOVED_IN
+    ]
+    assert day_view(db, target=base_room, day=WEDNESDAY_ODD).lessons == []
+
+
+def test_added_lesson_taught_by_substitute_is_hidden_from_base_teacher(db: Session, reference):
+    substitute = _substitute(db)
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    db.add(
+        ScheduleException(
+            entry_id=entry.id,
+            action=ExceptionAction.ADD,
+            on_date=TUESDAY_ODD,
+            new_teacher_id=substitute.id,
+            new_pair_time_id=reference["pair2"],
+            reason="Додаткове заняття",
+        )
+    )
+    db.commit()
+
+    added = day_view(db, target=_teacher_target(substitute.id), day=TUESDAY_ODD).lessons
+    assert [l.status for l in added] == [LessonStatus.ADDED]
+    assert day_view(db, target=_teacher_target(reference["teacher"]), day=TUESDAY_ODD).lessons == []
+
+
+# ---------- кілька появ одного заняття на одній даті ----------
+
+
+def _exception(db: Session, **fields) -> ScheduleException:
+    exc = ScheduleException(**fields)
+    db.add(exc)
+    db.commit()
+    return exc
+
+
+def _pairs(lessons) -> list[tuple[LessonStatus, int]]:
+    return [(l.status, l.pair_number) for l in lessons]
+
+
+def test_move_onto_pattern_date_at_other_pair_shows_both(db: Session, reference):
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    move = _exception(
+        db, entry_id=entry.id, action=ExceptionAction.MOVE, on_date=MONDAY_ODD,
+        new_date=MONDAY_EVEN, new_pair_time_id=reference["pair2"], reason="Перенесення",
+    )
+    group = _group_target(reference)
+
+    target = day_view(db, target=group, day=MONDAY_EVEN).lessons
+    assert _pairs(target) == [(LessonStatus.NORMAL, 1), (LessonStatus.MOVED_IN, 2)]
+    assert target[0].exception_id is None
+    assert target[1].exception_id == move.id
+    assert target[1].moved_from == MONDAY_ODD
+
+    source = day_view(db, target=group, day=MONDAY_ODD).lessons
+    assert _pairs(source) == [(LessonStatus.MOVED_OUT, 1)]
+    assert source[0].exception_id == move.id
+    assert source[0].moved_to == MONDAY_EVEN
+
+
+def test_add_on_pattern_day_at_other_pair_shows_both(db: Session, reference):
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    add = _exception(
+        db, entry_id=entry.id, action=ExceptionAction.ADD, on_date=MONDAY_ODD,
+        new_pair_time_id=reference["pair2"], reason="Додаткова",
+    )
+
+    lessons = day_view(db, target=_group_target(reference), day=MONDAY_ODD).lessons
+    assert _pairs(lessons) == [(LessonStatus.NORMAL, 1), (LessonStatus.ADDED, 2)]
+    assert lessons[1].exception_id == add.id
+    assert lessons[0].exception_id is None
+
+
+def test_two_adds_on_same_date_at_different_pairs_are_both_shown(db: Session, reference):
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    first = _exception(
+        db, entry_id=entry.id, action=ExceptionAction.ADD, on_date=WEDNESDAY_ODD,
+        new_pair_time_id=reference["pair1"],
+    )
+    second = _exception(
+        db, entry_id=entry.id, action=ExceptionAction.ADD, on_date=WEDNESDAY_ODD,
+        new_pair_time_id=reference["pair2"],
+    )
+
+    lessons = day_view(db, target=_group_target(reference), day=WEDNESDAY_ODD).lessons
+    assert _pairs(lessons) == [(LessonStatus.ADDED, 1), (LessonStatus.ADDED, 2)]
+    assert [l.exception_id for l in lessons] == [first.id, second.id]
+
+
+def test_cancelled_regular_and_added_lesson_share_the_day(db: Session, reference):
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    cancel = _exception(
+        db, entry_id=entry.id, action=ExceptionAction.CANCEL, on_date=MONDAY_ODD,
+        reason="Карантин",
+    )
+    add = _exception(
+        db, entry_id=entry.id, action=ExceptionAction.ADD, on_date=MONDAY_ODD,
+    )
+
+    lessons = day_view(db, target=_group_target(reference), day=MONDAY_ODD).lessons
+    assert _pairs(lessons) == [(LessonStatus.CANCELLED, 1), (LessonStatus.ADDED, 1)]
+    assert [l.exception_id for l in lessons] == [cancel.id, add.id]
+
+
+def test_week_view_lists_every_occurrence_of_the_day(db: Session, reference):
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    _exception(
+        db, entry_id=entry.id, action=ExceptionAction.ADD, on_date=MONDAY_EVEN,
+        new_pair_time_id=reference["pair2"],
+    )
+
+    week = week_view(db, target=_group_target(reference), day=MONDAY_EVEN)
+    monday = week.days[0]
+    assert monday.day == MONDAY_EVEN
+    assert _pairs(monday.lessons) == [(LessonStatus.NORMAL, 1), (LessonStatus.ADDED, 2)]
+
+
+def test_teacher_sees_added_occurrence_with_its_own_teacher(db: Session, reference):
+    substitute = _substitute(db)
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    _exception(
+        db, entry_id=entry.id, action=ExceptionAction.ADD, on_date=MONDAY_ODD,
+        new_pair_time_id=reference["pair2"], new_teacher_id=substitute.id,
+    )
+
+    base = day_view(db, target=_teacher_target(reference["teacher"]), day=MONDAY_ODD).lessons
+    assert _pairs(base) == [(LessonStatus.NORMAL, 1)]
+
+    sub = day_view(db, target=_teacher_target(substitute.id), day=MONDAY_ODD).lessons
+    assert _pairs(sub) == [(LessonStatus.ADDED, 2)]
+
+
+def test_teacher_sees_moved_in_occurrence_on_target_date(db: Session, reference):
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    _exception(
+        db, entry_id=entry.id, action=ExceptionAction.MOVE, on_date=MONDAY_ODD,
+        new_date=MONDAY_EVEN, new_pair_time_id=reference["pair2"],
+    )
+
+    teacher = _teacher_target(reference["teacher"])
+    assert _pairs(day_view(db, target=teacher, day=MONDAY_EVEN).lessons) == [
+        (LessonStatus.NORMAL, 1),
+        (LessonStatus.MOVED_IN, 2),
+    ]
+    assert _pairs(day_view(db, target=teacher, day=MONDAY_ODD).lessons) == [
+        (LessonStatus.MOVED_OUT, 1)
+    ]
+
+
+def test_room_sees_only_the_occurrence_held_in_it(db: Session, reference):
+    other = _second_room(db, reference)
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    _exception(
+        db, entry_id=entry.id, action=ExceptionAction.MOVE, on_date=MONDAY_ODD,
+        new_date=MONDAY_EVEN, new_pair_time_id=reference["pair2"], new_room_id=other.id,
+    )
+    base_room = _room_target(reference["room"])
+    new_room = _room_target(other.id)
+
+    # Перенесена пара йде в іншій аудиторії: початкова бачить лише звичайну пару.
+    assert _pairs(day_view(db, target=base_room, day=MONDAY_EVEN).lessons) == [
+        (LessonStatus.NORMAL, 1)
+    ]
+    assert _pairs(day_view(db, target=new_room, day=MONDAY_EVEN).lessons) == [
+        (LessonStatus.MOVED_IN, 2)
+    ]
+    assert day_view(db, target=new_room, day=MONDAY_ODD).lessons == []
+
+
+# ---------- перенесення із заміною викладача ----------
+
+
+def test_move_in_place_with_substitute_shows_substitute_teacher(db: Session, reference):
+    substitute = _substitute(db)
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    _exception(
+        db, entry_id=entry.id, action=ExceptionAction.MOVE, on_date=MONDAY_ODD,
+        new_pair_time_id=reference["pair2"], new_teacher_id=substitute.id,
+    )
+
+    lessons = day_view(db, target=_group_target(reference), day=MONDAY_ODD).lessons
+    assert _pairs(lessons) == [(LessonStatus.SHIFTED, 2)]
+    assert [(t.id, t.is_substitute) for t in lessons[0].teachers] == [(substitute.id, True)]
+
+    sub = day_view(db, target=_teacher_target(substitute.id), day=MONDAY_ODD).lessons
+    assert _pairs(sub) == [(LessonStatus.SHIFTED, 2)]
+    # Наступного тижня заміна не діє.
+    assert day_view(db, target=_teacher_target(substitute.id), day=MONDAY_EVEN).lessons == []
+
+
+def test_move_to_other_date_with_substitute_belongs_to_substitute_on_target_date(
+    db: Session, reference
+):
+    substitute = _substitute(db)
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    _exception(
+        db, entry_id=entry.id, action=ExceptionAction.MOVE, on_date=MONDAY_ODD,
+        new_date=WEDNESDAY_ODD, new_teacher_id=substitute.id,
+    )
+    sub = _teacher_target(substitute.id)
+    base = _teacher_target(reference["teacher"])
+
+    moved_in = day_view(db, target=sub, day=WEDNESDAY_ODD).lessons
+    assert _pairs(moved_in) == [(LessonStatus.MOVED_IN, 1)]
+    assert [(t.id, t.is_substitute) for t in moved_in[0].teachers] == [(substitute.id, True)]
+
+    # Базовий викладач на даті перенесення пару не бачить: її веде заміна.
+    assert day_view(db, target=base, day=WEDNESDAY_ODD).lessons == []
+    # На початковій даті пару бачить базовий викладач (вона перенесена звідти),
+    # а заміна — ще ні: там пари немає.
+    assert _pairs(day_view(db, target=base, day=MONDAY_ODD).lessons) == [
+        (LessonStatus.MOVED_OUT, 1)
+    ]
+    assert day_view(db, target=sub, day=MONDAY_ODD).lessons == []
+
+
+def test_move_without_substitute_keeps_base_teacher(db: Session, reference):
+    """Без new_teacher_id перенесене заняття лишається за базовим викладачем."""
+    entry = _entry(db, reference, group_ids=[reference["group1"]])
+    _exception(
+        db, entry_id=entry.id, action=ExceptionAction.MOVE, on_date=MONDAY_ODD,
+        new_date=WEDNESDAY_ODD,
+    )
+
+    moved_in = day_view(db, target=_teacher_target(reference["teacher"]), day=WEDNESDAY_ODD)
+    assert _pairs(moved_in.lessons) == [(LessonStatus.MOVED_IN, 1)]
+    assert [t.is_substitute for t in moved_in.lessons[0].teachers] == [False]

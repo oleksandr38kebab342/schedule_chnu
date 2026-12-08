@@ -1,14 +1,19 @@
+from datetime import date
+
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_user, require_permission
-from app.core import permissions
+from app.core import permissions, scope
 from app.core.database import get_db
 from app.models import (
     ExceptionAction,
     Group,
+    LessonType,
     PairTime,
+    Parity,
     Room,
     ScheduleConflict,
     ScheduleConflictOverride,
@@ -20,6 +25,8 @@ from app.models import (
     ScheduleSubgroup,
     ScheduleTeacher,
     Semester,
+    Stream,
+    Subgroup,
     Subject,
     Teacher,
     User,
@@ -34,7 +41,9 @@ from app.schemas.schedule import (
     ScheduleExceptionRead,
 )
 from app.services import audit, cache
+from app.services import calendar as calendar_service
 from app.services.conflicts import Conflict, detect_conflicts
+from app.services.schedule_view import day_state, plan_occurrences
 
 router = APIRouter(prefix="/schedule", tags=["schedule"])
 create_perm = require_permission(permissions.SCHEDULE_CREATE)
@@ -79,26 +88,58 @@ def _conflict_read(c: Conflict) -> ConflictRead:
 
 
 def _invalidation_pairs(entry: ScheduleEntry):
+    """Ключі адмінського кешу, яких торкнулося заняття.
+
+    Ключі записуються як f"{id}:{semester_id}" (див. schedule_for_group), тож
+    інвалідуємо саме їх. Групова вибірка йде лише за ScheduleGroup, тому потоки
+    й підгрупи окремих ключів не мають. Ключі викладача й аудиторії формуємо так
+    само, щоб їх кеш не потребував іншої інвалідації.
+    """
+    semester_id = entry.semester_id
     for link in entry.groups:
-        yield ("group", link.group_id)
+        yield ("group", f"{link.group_id}:{semester_id}")
     for link in entry.teachers:
-        yield ("teacher", link.teacher_id)
+        yield ("teacher", f"{link.teacher_id}:{semester_id}")
     for link in entry.rooms:
-        yield ("room", link.room_id)
+        yield ("room", f"{link.room_id}:{semester_id}")
+
+
+# Одиничні посилання заняття і списки ідентифікаторів (пакетна перевірка).
+_SINGLE_REFS = (
+    ("semester_id", Semester, "Семестр"),
+    ("subject_id", Subject, "Дисципліна"),
+    ("lesson_type_id", LessonType, "Тип заняття"),
+    ("pair_time_id", PairTime, "Пара"),
+)
+_LIST_REFS = (
+    ("teacher_ids", Teacher, "Викладачі"),
+    ("room_ids", Room, "Аудиторії"),
+    ("group_ids", Group, "Групи"),
+    ("subgroup_ids", Subgroup, "Підгрупи"),
+    ("stream_ids", Stream, "Потоки"),
+)
 
 
 def _validate_refs(db: Session, payload: ScheduleEntryCreate) -> None:
-    checks = [
-        (Semester, payload.semester_id, "Семестр"),
-        (Subject, payload.subject_id, "Дисципліна"),
-        (PairTime, payload.pair_time_id, "Пара"),
-    ]
-    for model, obj_id, label in checks:
+    """Перевіряє, що всі посилання заняття існують. Інакше 422, а не IntegrityError (500)."""
+    problems: list[str] = []
+    for field, model, label in _SINGLE_REFS:
+        obj_id = getattr(payload, field)
         if db.get(model, obj_id) is None:
-            raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
-                detail=f"{label} {obj_id} не існує",
-            )
+            problems.append(f"{label} {obj_id} не існує")
+    for field, model, label in _LIST_REFS:
+        ids = set(getattr(payload, field))
+        if not ids:
+            continue
+        found = set(db.scalars(select(model.id).where(model.id.in_(ids))))
+        missing = sorted(ids - found)
+        if missing:
+            problems.append(f"{label} не існують: {', '.join(str(i) for i in missing)}")
+    if problems:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="; ".join(problems),
+        )
 
 
 def _record_conflicts(
@@ -135,6 +176,121 @@ def _record_conflicts(
         new_value={"conflicts": len(conflicts)},
         reason=reason,
     )
+
+
+def _pattern_mismatch(
+    entry: ScheduleEntry, day: date, semester: Semester
+) -> str | None:
+    """None, якщо день збігається з основним розкладом заняття; інакше причина."""
+    if entry.day_of_week != day.isoweekday():
+        return f"{day.isoformat()} припадає на інший день тижня, ніж заняття"
+    plan = calendar_service.week_for_date(semester, day)
+    if plan is None:
+        return f"{day.isoformat()} поза семестром"
+    if entry.week_parity != Parity.BOTH and entry.week_parity != plan.parity:
+        return (
+            f"тиждень {day.isoformat()} має парність {plan.parity.value}, "
+            f"а заняття — {entry.week_parity.value}"
+        )
+    return None
+
+
+def _ensure_scope(db: Session, user: User, permission: str, entry: ScheduleEntry) -> None:
+    """Заняття має бути в області користувача для цього права; інакше 403 без змін у БД."""
+    try:
+        scope.ensure_entry(db, user, permission, entry)
+    except HTTPException:
+        db.rollback()
+        raise
+
+
+def _validate_exception(
+    db: Session, entry: ScheduleEntry, payload: ScheduleExceptionCreate
+) -> None:
+    """Точкова зміна має відповідати семестру і шаблону заняття та не дублювати пару.
+
+    Регулярне заняття на дату можна змінити лише один раз (409). Додаткові заняття
+    (ADD) і перенесення сюди з інших дат можуть бути кількома на одну дату, але не
+    на зайняту пару: після зміни жодна поява заняття не має збігатися з іншою
+    появою того самого заняття на ту саму пару.
+    """
+
+    def fail(detail: str, code: int = status.HTTP_422_UNPROCESSABLE_CONTENT) -> HTTPException:
+        return HTTPException(status_code=code, detail=detail)
+
+    semester = db.get(Semester, entry.semester_id)
+    if semester is None:
+        raise fail("Семестр заняття не знайдено")
+    if not semester.start_date <= payload.on_date <= semester.end_date:
+        raise fail(
+            f"Дата {payload.on_date.isoformat()} поза семестром "
+            f"({semester.start_date.isoformat()} — {semester.end_date.isoformat()})"
+        )
+    if payload.new_date is not None and not (
+        semester.start_date <= payload.new_date <= semester.end_date
+    ):
+        raise fail(f"Нова дата {payload.new_date.isoformat()} поза семестром")
+    if payload.new_date is not None and payload.action is not ExceptionAction.MOVE:
+        raise fail("Нова дата задається лише для перенесення")
+
+    # Додаткове заняття або перенесення на свято чи канікули: день не показується
+    # в розкладі, тож пара зникла б без помилки. Скасування й заміна там безпечні.
+    landing_days = []
+    if payload.action is ExceptionAction.ADD:
+        landing_days.append(payload.on_date)
+    if payload.action is ExceptionAction.MOVE and payload.new_date is not None:
+        landing_days.append(payload.new_date)
+    for day in landing_days:
+        is_working, closed_reason = day_state(db, semester, day)
+        if not is_working:
+            raise fail(f"Дата {day.isoformat()} — неробочий день ({closed_reason})")
+
+    # Додаткове заняття може бути на будь-який день семестру; решта змін — лише там,
+    # де за шаблоном є основне заняття.
+    if payload.action is not ExceptionAction.ADD:
+        mismatch = _pattern_mismatch(entry, payload.on_date, semester)
+        if mismatch is not None:
+            raise fail(f"Зміна неможлива: {mismatch}")
+
+    existing = list(
+        db.scalars(select(ScheduleException).where(ScheduleException.entry_id == entry.id))
+    )
+    if payload.action is not ExceptionAction.ADD and any(
+        e.on_date == payload.on_date and e.action is not ExceptionAction.ADD for e in existing
+    ):
+        raise fail(
+            f"На {payload.on_date.isoformat()} основне заняття вже змінено",
+            status.HTTP_409_CONFLICT,
+        )
+
+    # Пробна зміна (ще не в сесії): перевіряємо появи лише на датах, яких вона торкається.
+    candidate = ScheduleException(
+        entry_id=entry.id,
+        action=payload.action,
+        on_date=payload.on_date,
+        new_date=payload.new_date,
+        new_pair_time_id=payload.new_pair_time_id,
+        new_room_id=payload.new_room_id,
+        new_teacher_id=payload.new_teacher_id,
+        reason=payload.reason,
+    )
+    touched = {payload.on_date} | ({payload.new_date} if payload.new_date is not None else set())
+    for day in sorted(touched):
+        week = calendar_service.week_for_date(semester, day)
+        occurrences = plan_occurrences(
+            entry, day, week.parity if week else None, [*existing, candidate]
+        )
+        live = [o for o in occurrences if o.is_live]
+        for mine in live:
+            if mine.exception is not candidate:
+                continue
+            if any(o is not mine and o.pair_time_id == mine.pair_time_id for o in live):
+                pair = db.get(PairTime, mine.pair_time_id)
+                label = pair.number if pair is not None else mine.pair_time_id
+                raise fail(
+                    f"На {day.isoformat()} пара {label} вже зайнята цим заняттям; "
+                    "оберіть іншу пару або день"
+                )
 
 
 def _assign_links(db: Session, entry: ScheduleEntry, payload: ScheduleEntryCreate) -> None:
@@ -187,6 +343,7 @@ def create_entry(
     # до перевірки конфліктів.
     db.add(entry)
     db.flush()
+    _ensure_scope(db, user, permissions.SCHEDULE_CREATE, entry)
 
     conflicts = detect_conflicts(db, entry)
     blocking = [c for c in conflicts if c.severity.value == "ERROR"]
@@ -206,6 +363,7 @@ def create_entry(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Немає права зберігати попри конфлікт (schedule.override_conflict)",
             )
+        _ensure_scope(db, user, permissions.SCHEDULE_OVERRIDE_CONFLICT, entry)
         overridden = True
         _record_conflicts(db, entry, conflicts, payload.override_reason, user)
 
@@ -296,6 +454,7 @@ def delete_entry(
     entry = db.get(ScheduleEntry, entry_id)
     if entry is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Заняття не знайдено")
+    _ensure_scope(db, user, permissions.SCHEDULE_DELETE, entry)
     pairs = list(_invalidation_pairs(entry))
     audit.record(
         db,
@@ -320,6 +479,8 @@ def update_entry(
     entry = db.get(ScheduleEntry, entry_id)
     if entry is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Заняття не знайдено")
+    # Перевіряємо заняття до змін (чи можна його чіпати) і після них (чи лишилось у межах).
+    _ensure_scope(db, user, permissions.SCHEDULE_EDIT, entry)
     _validate_refs(db, payload)
 
     before = _to_read(entry)
@@ -335,6 +496,7 @@ def update_entry(
     entry.updated_by = user.id
     _assign_links(db, entry, payload)
     db.flush()
+    _ensure_scope(db, user, permissions.SCHEDULE_EDIT, entry)
 
     conflicts = detect_conflicts(db, entry)
     blocking = [c for c in conflicts if c.severity.value == "ERROR"]
@@ -354,6 +516,7 @@ def update_entry(
                 status_code=status.HTTP_403_FORBIDDEN,
                 detail="Немає права зберігати попри конфлікт (schedule.override_conflict)",
             )
+        _ensure_scope(db, user, permissions.SCHEDULE_OVERRIDE_CONFLICT, entry)
         overridden = True
         _record_conflicts(db, entry, conflicts, payload.override_reason, user)
 
@@ -378,6 +541,23 @@ def update_entry(
         saved=True,
         overridden=overridden,
     )
+
+
+@router.get("/entries", response_model=list[ScheduleEntryRead])
+def list_entries(
+    semester_id: int = Query(...),
+    db: Session = Depends(get_db),
+    _=Depends(get_current_user),
+) -> list[ScheduleEntryRead]:
+    """Усі заняття семестру для список-редактора в адмінці."""
+    if db.get(Semester, semester_id) is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Семестр не знайдено")
+    entries = db.scalars(
+        select(ScheduleEntry)
+        .where(ScheduleEntry.semester_id == semester_id)
+        .order_by(ScheduleEntry.day_of_week, ScheduleEntry.pair_time_id, ScheduleEntry.id)
+    ).all()
+    return [_to_read(entry) for entry in entries]
 
 
 @router.get("/{entry_id}", response_model=ScheduleEntryRead)
@@ -425,11 +605,16 @@ def create_exception(
     if entry is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Заняття не знайдено")
 
-    needed = _EXCEPTION_PERMISSION[payload.action]
-    if needed not in user.permission_codes:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, detail=f"Недостатньо прав: потрібне {needed}"
-        )
+    needed = [_EXCEPTION_PERMISSION[payload.action]]
+    # Передати пару іншому викладачеві — це редагування (як REPLACE), навіть у складі перенесення.
+    if payload.new_teacher_id is not None and permissions.SCHEDULE_EDIT not in needed:
+        needed.append(permissions.SCHEDULE_EDIT)
+    for code in needed:
+        if code not in user.permission_codes:
+            raise HTTPException(
+                status_code=status.HTTP_403_FORBIDDEN, detail=f"Недостатньо прав: потрібне {code}"
+            )
+        _ensure_scope(db, user, code, entry)
 
     for model, obj_id, label in (
         (PairTime, payload.new_pair_time_id, "Пара"),
@@ -441,6 +626,8 @@ def create_exception(
                 status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
                 detail=f"{label} {obj_id} не існує",
             )
+
+    _validate_exception(db, entry, payload)
 
     exception = ScheduleException(
         entry_id=entry_id,
@@ -463,7 +650,15 @@ def create_exception(
         new_value=payload.model_dump(mode="json"),
         reason=payload.reason,
     )
-    db.commit()
+    try:
+        db.commit()
+    except IntegrityError:
+        # Гонка двох запитів: частковий унікальний індекс не пустив другу зміну основного заняття.
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"На {payload.on_date.isoformat()} основне заняття вже змінено",
+        )
     db.refresh(exception)
     cache.invalidate(_invalidation_pairs(entry))
     return exception
@@ -478,6 +673,8 @@ def delete_exception(
     if exception is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Зміну не знайдено")
     entry = db.get(ScheduleEntry, exception.entry_id)
+    if entry is not None:
+        _ensure_scope(db, user, permissions.SCHEDULE_EDIT, entry)
     pairs = list(_invalidation_pairs(entry)) if entry else []
     audit.record(
         db,
