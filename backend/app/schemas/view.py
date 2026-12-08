@@ -54,6 +54,7 @@ class LessonView(BaseModel):
     change_reason: str | None = None
     moved_to: date | None = None
     moved_from: date | None = None
+    exception_id: int | None = None
 
 
 class DayView(BaseModel):

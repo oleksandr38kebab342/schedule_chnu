@@ -6,7 +6,10 @@
 1. знайти семестр, що містить дату, і навчальний тиждень у ньому;
 2. відібрати заняття цього дня, парність яких збігається з парністю тижня;
 3. прибрати дні, закриті календарними винятками (свята, канікули);
-4. накласти точкові зміни заняття (скасування, перенесення, заміна);
+4. накласти точкові зміни: регулярну пару можна скасувати, перенести або замінити;
+   на дату додатково можуть зʼявитися додаткові заняття (ADD) і пари, перенесені
+   сюди з інших дат (MOVE). Одне заняття на дату дає кілька появ (`plan_occurrences`),
+   кожна з власним `exception_id`;
 5. підставити назви дисциплін, викладачів і аудиторій замість ідентифікаторів.
 
 Сервіс не залежить від HTTP: приймає сесію БД і повертає dataclass-и.
@@ -111,6 +114,9 @@ class LessonView:
     change_reason: str | None = None
     moved_to: date | None = None
     moved_from: date | None = None
+    # Виняток, що створив цю появу (ADD, MOVE-in, зміна регулярної пари); None — звичайна пара.
+    # Пара (entry_id, exception_id) унікальна в межах одного дня.
+    exception_id: int | None = None
 
 
 @dataclass(frozen=True)
@@ -239,7 +245,8 @@ def _target_entry_ids(db: Session, target: Target, semester_id: int) -> set[int]
             )
         )
     elif target.kind is TargetKind.TEACHER:
-        # Викладач бачить і ті пари, на які його призначили заміною.
+        # Попередній відбір: пари, де викладач базовий або призначений заміною.
+        # Точну видимість на кожну дату визначає _visible_to.
         substituted = select(ScheduleException.entry_id).where(
             ScheduleException.new_teacher_id == target.id
         )
@@ -273,6 +280,36 @@ def _matches_subgroup(entry: ScheduleEntry, subgroup_id: int | None) -> bool:
     return any(link.subgroup_id == subgroup_id for link in entry.subgroups)
 
 
+# Статуси, за яких аудиторія, де пара була до зміни, ще бачить пару (зі статусом).
+_ROOM_VACATED = {LessonStatus.SHIFTED, LessonStatus.REPLACED}
+
+
+def _visible_to(target: Target, entry: ScheduleEntry, lesson: LessonView) -> bool:
+    """Чи показувати заняття цільовому викладачу/аудиторії саме в цей день.
+
+    Пари потрапляють у вибірку через базову прив'язку або через точкові винятки
+    (заміна, перенесення). Тому тут перевіряємо вже розгорнутий день:
+    - викладач бачить заняття, якщо він викладає його цього дня; початковий
+      викладач на даті заміни бачить пару зі статусом REPLACED;
+    - аудиторія бачить заняття, якщо вона використовується цього дня; початкова
+      аудиторія на даті зсуву чи заміни бачить пару зі статусом SHIFTED/REPLACED.
+    Групи фільтруються вже на етапі вибірки занять, тому тут їх не розглядаємо.
+    """
+    if target.kind is TargetKind.GROUP:
+        return True
+    if target.kind is TargetKind.TEACHER:
+        if any(t.id == target.id for t in lesson.teachers):
+            return True
+        return lesson.status is LessonStatus.REPLACED and any(
+            link.teacher_id == target.id for link in entry.teachers
+        )
+    if any(r.id == target.id for r in lesson.rooms):
+        return True
+    return lesson.status in _ROOM_VACATED and any(
+        link.room_id == target.id for link in entry.rooms
+    )
+
+
 def _closed_reason(exceptions: list[CalendarException], day: date) -> str | None:
     for exc in exceptions:
         if exc.date_from <= day <= exc.date_to and exc.kind in _CLOSED_KINDS:
@@ -298,6 +335,7 @@ def _build_lesson(
     change_reason: str | None = None,
     moved_to: date | None = None,
     moved_from: date | None = None,
+    exception_id: int | None = None,
     day_note: str | None = None,
 ) -> LessonView | None:
     pair = lookups.pairs.get(pair_time_id)
@@ -364,112 +402,169 @@ def _build_lesson(
         change_reason=change_reason,
         moved_to=moved_to,
         moved_from=moved_from,
+        exception_id=exception_id,
     )
 
 
-def _resolve_occurrence(
+# Статуси, за яких пара не займає свого слота: скасована або перенесена з цієї дати.
+_NOT_HELD = {LessonStatus.CANCELLED, LessonStatus.MOVED_OUT}
+
+
+@dataclass(frozen=True)
+class Occurrence:
+    """Одна поява заняття на даті після накладання винятків (без довідників).
+
+    Одне заняття на одну дату може дати кілька появ: регулярну (можливо змінену
+    винятком на цю дату), додаткові (ADD на цю дату) і перенесені сюди (MOVE з
+    інших дат). `exception` — виняток, що створив появу; для регулярної появи без
+    змін він None.
+    """
+
+    status: LessonStatus
+    pair_time_id: int
+    exception: ScheduleException | None = None
+    room_id: int | None = None
+    teacher_id: int | None = None
+    reason: str | None = None
+    moved_to: date | None = None
+    moved_from: date | None = None
+
+    @property
+    def exception_id(self) -> int | None:
+        return self.exception.id if self.exception is not None else None
+
+    @property
+    def is_live(self) -> bool:
+        """Чи займає пара свій слот цього дня (скасована й перенесена з дати — ні)."""
+        return self.status not in _NOT_HELD
+
+
+def _first(exceptions: list[ScheduleException], action: ExceptionAction) -> ScheduleException | None:
+    return next((e for e in exceptions if e.action is action), None)
+
+
+def _regular_occurrence(
+    entry: ScheduleEntry, day: date, on_day: list[ScheduleException]
+) -> Occurrence:
+    """Регулярна поява заняття на дні його шаблону, з урахуванням змін цього дня."""
+    base = entry.pair_time_id
+
+    cancelled = _first(on_day, ExceptionAction.CANCEL)
+    if cancelled is not None:
+        return Occurrence(LessonStatus.CANCELLED, base, cancelled, reason=cancelled.reason)
+
+    moved = _first(on_day, ExceptionAction.MOVE)
+    if moved is not None:
+        if moved.new_date is not None and moved.new_date != day:
+            return Occurrence(
+                LessonStatus.MOVED_OUT,
+                base,
+                moved,
+                reason=moved.reason,
+                moved_to=moved.new_date,
+            )
+        return Occurrence(
+            LessonStatus.SHIFTED,
+            moved.new_pair_time_id or base,
+            moved,
+            room_id=moved.new_room_id,
+            teacher_id=moved.new_teacher_id,
+            reason=moved.reason,
+        )
+
+    replaced = _first(on_day, ExceptionAction.REPLACE)
+    if replaced is not None:
+        return Occurrence(
+            LessonStatus.REPLACED,
+            replaced.new_pair_time_id or base,
+            replaced,
+            room_id=replaced.new_room_id,
+            teacher_id=replaced.new_teacher_id,
+            reason=replaced.reason,
+        )
+
+    return Occurrence(LessonStatus.NORMAL, base)
+
+
+def plan_occurrences(
+    entry: ScheduleEntry,
+    day: date,
+    parity: Parity | None,
+    exceptions: list[ScheduleException],
+) -> list[Occurrence]:
+    """Усі появи заняття на `day`: регулярна (якщо шаблон її дає), додаткові і перенесені сюди.
+
+    `parity` — парність тижня, що містить `day` (None — дата поза семестром).
+    `exceptions` може містити винятки інших дат: беруться лише ті, що стосуються `day`.
+    """
+    on_day = [e for e in exceptions if e.on_date == day]
+    occurrences: list[Occurrence] = []
+
+    pattern_match = (
+        parity is not None
+        and entry.day_of_week == day.isoweekday()
+        and (entry.week_parity is Parity.BOTH or entry.week_parity is parity)
+    )
+    if pattern_match:
+        occurrences.append(_regular_occurrence(entry, day, on_day))
+
+    for exc in on_day:
+        if exc.action is ExceptionAction.ADD:
+            occurrences.append(
+                Occurrence(
+                    LessonStatus.ADDED,
+                    exc.new_pair_time_id or entry.pair_time_id,
+                    exc,
+                    room_id=exc.new_room_id,
+                    teacher_id=exc.new_teacher_id,
+                    reason=exc.reason,
+                )
+            )
+
+    for exc in exceptions:
+        if exc.action is ExceptionAction.MOVE and exc.new_date == day and exc.on_date != day:
+            occurrences.append(
+                Occurrence(
+                    LessonStatus.MOVED_IN,
+                    exc.new_pair_time_id or entry.pair_time_id,
+                    exc,
+                    room_id=exc.new_room_id,
+                    teacher_id=exc.new_teacher_id,
+                    reason=exc.reason,
+                    moved_from=exc.on_date,
+                )
+            )
+
+    return occurrences
+
+
+def _resolve_occurrences(
     entry: ScheduleEntry,
     day: date,
     parity: Parity,
     exceptions: list[ScheduleException],
     lookups: _Lookups,
     day_note: str | None,
-) -> LessonView | None:
-    """Чи відбувається заняття цього дня і в якому вигляді."""
-    on_date = [e for e in exceptions if e.on_date == day]
-    moved_in = [
-        e
-        for e in exceptions
-        if e.action is ExceptionAction.MOVE and e.new_date == day and e.on_date != day
-    ]
-    added = [e for e in on_date if e.action is ExceptionAction.ADD]
-
-    pattern_match = entry.day_of_week == day.isoweekday() and (
-        entry.week_parity is Parity.BOTH or entry.week_parity is parity
-    )
-
-    if pattern_match:
-        cancelled = next((e for e in on_date if e.action is ExceptionAction.CANCEL), None)
-        if cancelled is not None:
-            return _build_lesson(
-                entry,
-                lookups,
-                status=LessonStatus.CANCELLED,
-                pair_time_id=entry.pair_time_id,
-                change_reason=cancelled.reason,
-                day_note=day_note,
-            )
-
-        moved = next((e for e in on_date if e.action is ExceptionAction.MOVE), None)
-        if moved is not None:
-            if moved.new_date is not None and moved.new_date != day:
-                return _build_lesson(
-                    entry,
-                    lookups,
-                    status=LessonStatus.MOVED_OUT,
-                    pair_time_id=entry.pair_time_id,
-                    change_reason=moved.reason,
-                    moved_to=moved.new_date,
-                    day_note=day_note,
-                )
-            return _build_lesson(
-                entry,
-                lookups,
-                status=LessonStatus.SHIFTED,
-                pair_time_id=moved.new_pair_time_id or entry.pair_time_id,
-                extra_room_id=moved.new_room_id,
-                change_reason=moved.reason,
-                day_note=day_note,
-            )
-
-        replaced = next((e for e in on_date if e.action is ExceptionAction.REPLACE), None)
-        if replaced is not None:
-            return _build_lesson(
-                entry,
-                lookups,
-                status=LessonStatus.REPLACED,
-                pair_time_id=replaced.new_pair_time_id or entry.pair_time_id,
-                extra_room_id=replaced.new_room_id,
-                substitute_teacher_id=replaced.new_teacher_id,
-                change_reason=replaced.reason,
-                day_note=day_note,
-            )
-
-        return _build_lesson(
+) -> list[LessonView]:
+    """Вигляди всіх появ заняття на день (порожній список — заняття того дня немає)."""
+    views: list[LessonView] = []
+    for occ in plan_occurrences(entry, day, parity, exceptions):
+        view = _build_lesson(
             entry,
             lookups,
-            status=LessonStatus.NORMAL,
-            pair_time_id=entry.pair_time_id,
+            status=occ.status,
+            pair_time_id=occ.pair_time_id,
+            extra_room_id=occ.room_id,
+            substitute_teacher_id=occ.teacher_id,
+            change_reason=occ.reason,
+            moved_to=occ.moved_to,
+            moved_from=occ.moved_from,
+            exception_id=occ.exception_id,
             day_note=day_note,
         )
-
-    if moved_in:
-        exc = moved_in[0]
-        return _build_lesson(
-            entry,
-            lookups,
-            status=LessonStatus.MOVED_IN,
-            pair_time_id=exc.new_pair_time_id or entry.pair_time_id,
-            extra_room_id=exc.new_room_id,
-            change_reason=exc.reason,
-            moved_from=exc.on_date,
-            day_note=day_note,
-        )
-
-    if added:
-        exc = added[0]
-        return _build_lesson(
-            entry,
-            lookups,
-            status=LessonStatus.ADDED,
-            pair_time_id=exc.new_pair_time_id or entry.pair_time_id,
-            extra_room_id=exc.new_room_id,
-            substitute_teacher_id=exc.new_teacher_id,
-            change_reason=exc.reason,
-            day_note=day_note,
-        )
-
-    return None
+        if view is not None:
+            views.append(view)
+    return views
 
 
 def _load_context(
@@ -497,6 +592,7 @@ def _collect_day(
     lookups: _Lookups,
     calendar_exceptions: list[CalendarException],
     subgroup_id: int | None,
+    target: Target,
 ) -> DayView:
     closed = _closed_reason(calendar_exceptions, day)
     if closed is not None:
@@ -517,13 +613,15 @@ def _collect_day(
     for entry in entries.values():
         if not _matches_subgroup(entry, subgroup_id):
             continue
-        lesson = _resolve_occurrence(
+        for lesson in _resolve_occurrences(
             entry, day, week.parity, exceptions.get(entry.id, []), lookups, note
-        )
-        if lesson is not None:
-            lessons.append(lesson)
+        ):
+            if _visible_to(target, entry, lesson):
+                lessons.append(lesson)
 
-    lessons.sort(key=lambda l: (l.pair_number, l.subject_name))
+    lessons.sort(
+        key=lambda l: (l.pair_number, l.subject_name, l.entry_id, l.exception_id or 0)
+    )
     return DayView(
         day=day,
         day_of_week=day.isoweekday(),
@@ -589,6 +687,7 @@ def day_view(
         lookups,
         _calendar_exceptions(db, semester.id),
         subgroup_id,
+        target,
     )
 
 
@@ -640,6 +739,7 @@ def week_view(
             lookups,
             calendar_exceptions,
             subgroup_id,
+            target,
         )
         # Пн-Пт у сітці завжди (навіть закриті святом — зі зрозумілою причиною),
         # вихідні — лише якщо того дня є заняття, як і в Excel-експорті.

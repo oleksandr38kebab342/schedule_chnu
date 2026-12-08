@@ -18,6 +18,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.core import permissions as perm
+from app.core.config import PRODUCTION, settings
 from app.core.database import SessionLocal
 from app.core.security import hash_password
 from app.models import (
@@ -59,12 +60,14 @@ from app.services import calendar as calendar_service
 DEMO_PASSWORD = os.environ.get("DEMO_PASSWORD", "demo12345")
 
 PAIR_TIMES = [
-    (1, time(8, 30), time(10, 5)),
-    (2, time(10, 25), time(12, 0)),
-    (3, time(12, 20), time(13, 55)),
-    (4, time(14, 15), time(15, 50)),
-    (5, time(16, 10), time(17, 45)),
-    (6, time(18, 0), time(19, 35)),
+    (1, time(8, 20), time(9, 40)),
+    (2, time(9, 50), time(11, 10)),
+    (3, time(11, 30), time(12, 50)),
+    (4, time(13, 0), time(14, 20)),
+    (5, time(14, 40), time(16, 0)),
+    (6, time(16, 10), time(17, 30)),
+    (7, time(17, 50), time(19, 10)),
+    (8, time(19, 20), time(20, 40)),
 ]
 
 LESSON_TYPES = [
@@ -84,6 +87,12 @@ SUBJECTS = [
     ("DM", "Дискретна математика", "Дискретна мат."),
     ("ENG", "Англійська мова за професійним спрямуванням", "Англійська"),
     ("SPORT", "Військова підготовка / Спорт", "Спорт"),
+    ("CRYPT", "Криптографія", "Криптографія"),
+    ("NET", "Комп'ютерні мережі", "Комп'ютерні мережі"),
+    ("MA", "Математичний аналіз", "Математичний аналіз"),
+    ("PROG", "Програмування", "Програмування"),
+    ("PROB", "Теорія ймовірностей", "Теорія ймовірностей"),
+    ("PHYS", "Фізика", "Фізика"),
 ]
 
 TEACHERS = [
@@ -94,19 +103,44 @@ TEACHERS = [
     ("Бондар", "Петро", "Олексійович", "асист. Бондар П. О.", None, "асистент", "CS"),
     ("Гриценко", "Наталія", "Степанівна", "доц. Гриценко Н. С.", "канд. філол. наук", "доцент", "LANG"),
     ("Левчук", "Сергій", "Вікторович", "ст. викл. Левчук С. В.", None, "старший викладач", "PE"),
+    # Викладачі з фото тестового розкладу.
+    ("Шпатар", "Петро", "Миколайович", "доц. Шпатар П. М.", "канд. техн. наук", "доцент", "CS"),
+    ("Костюк", "Володимир", "Васильович", "проф. Костюк В. В.", "д-р техн. наук", "професор", "CS"),
+    ("Мартинюк", "Оксана", "Степанівна", "доц. Мартинюк О. С.", "канд. фіз.-мат. наук", "доцент", "SE"),
+    # Другий факультет і підкафедра — для перевірки областей адміністраторів.
+    ("Романюк", "Тарас", "Іванович", "проф. Романюк Т. І.", "д-р фіз.-мат. наук", "професор", "PHYS"),
+    ("Олійник", "Галина", "Романівна", "доц. Олійник Г. Р.", "канд. техн. наук", "доцент", "AI"),
 ]
 
-DEPARTMENTS = [
-    ("CS", "Кафедра комп'ютерних наук", "Комп'ютерних наук"),
-    ("SE", "Кафедра програмного забезпечення комп'ютерних систем", "Програмного забезпечення"),
-    ("LANG", "Кафедра іноземних мов для природничих факультетів", "Іноземних мов"),
-    ("PE", "Кафедра фізичного виховання", "Фізичного виховання"),
+# (код, назва, скорочено)
+FACULTIES = [
+    ("FMI", "Факультет математики та інформатики", "ФМІ"),
+    ("FTF", "Фізико-технічний факультет", "ФТФ"),
 ]
+
+# (код, назва, скорочено, факультет, батьківська кафедра)
+DEPARTMENTS = [
+    ("CS", "Кафедра комп'ютерних наук", "Комп'ютерних наук", "FMI", None),
+    ("SE", "Кафедра програмного забезпечення комп'ютерних систем", "Програмного забезпечення", "FMI", None),
+    ("LANG", "Кафедра іноземних мов для природничих факультетів", "Іноземних мов", "FMI", None),
+    ("PE", "Кафедра фізичного виховання", "Фізичного виховання", "FMI", None),
+    # Підкафедра: адміністратор кафедри CS бачить і її, адміністратор AI — лише її.
+    ("AI", "Лабораторія штучного інтелекту", "Лаб. ШІ", "FMI", "CS"),
+    ("PHYS", "Кафедра загальної фізики", "Загальної фізики", "FTF", None),
+]
+
+# Потоки: назва → групи.
+STREAMS = {
+    "КН-3": ["КН-321", "КН-322", "КН-323"],
+    "КН-1": ["121", "122", "125", "126"],
+    "ФЗ-1": ["ФЗ-121", "ФЗ-122"],
+}
 
 BUILDINGS = [
     ("A", "Головний корпус", "вул. Коцюбинського, 2"),
     ("B", "Корпус 5", "вул. Університетська, 28"),
     ("S", "Спорткомплекс", "вул. Небесної Сотні, 7"),
+    ("9", "Корпус 9", "вул. Університетська, 28"),
 ]
 
 # (корпус, номер, тип, поверх, місткість, синоніми)
@@ -117,6 +151,9 @@ ROOMS = [
     ("B", "Б.101", "Лекційна", 1, 90, ["Б101"]),
     ("B", "Б.304", "Комп'ютерний клас", 3, 20, ["Б304"]),
     ("S", "Зал № 2", "Спортивна зала", 1, 60, ["Зал 2", "зал№2"]),
+    ("9", "9.410", "Лекційна", 4, 80, ["9-410", "а.9.410"]),
+    ("9", "9.312", "Семінарська", 3, 40, ["9-312"]),
+    ("9", "9.310", "Семінарська", 3, 40, ["9-310"]),
 ]
 
 GROUPS = [
@@ -125,6 +162,14 @@ GROUPS = [
     ("КН-323", "CS", 3, 25),
     ("ПЗ-321", "SE", 3, 22),
     ("КН-421", "CS", 4, 19),
+    # Групи з фото тестового розкладу (1 курс).
+    ("121", "CS", 1, 25),
+    ("122", "CS", 1, 24),
+    ("125", "CS", 1, 26),
+    ("126", "CS", 1, 23),
+    ("ШІ-41", "AI", 4, 15),
+    ("ФЗ-121", "PHYS", 1, 20),
+    ("ФЗ-122", "PHYS", 1, 18),
 ]
 
 # Розклад групи КН-321 та потоку КН-3 на тиждень.
@@ -135,10 +180,12 @@ LESSONS = [
     (1, 2, "BOTH", "DB", "LEC", "Сидоренко", "А.402", {"streams": ["КН-3"]}),
     (1, 3, "ODD", "DB", "LAB", "Бондар", "Б.215", {"subgroups": [("КН-321", "1")]}),
     (1, 3, "EVEN", "DB", "LAB", "Бондар", "Б.215", {"subgroups": [("КН-321", "2")]}),
+    (1, 5, "BOTH", "ALG", "PRACT", "Ткаченко", "Б.101", {"groups": ["КН-321"]}),
     # Вівторок
     (2, 2, "BOTH", "OS", "LEC", "Коваленко", "А.402", {"streams": ["КН-3"]}),
     (2, 3, "BOTH", "ENG", "PRACT", "Гриценко", "А.203А", {"subgroups": [("КН-321", "1")]}),
     (2, 4, "BOTH", "ENG", "PRACT", "Гриценко", "А.203А", {"subgroups": [("КН-321", "2")]}),
+    (2, 5, "BOTH", "ASD", "PRACT", "Мельник", "А.402", {"streams": ["КН-3"]}),
     # Середа — день з референсного макета
     (3, 1, "BOTH", "ASD", "LEC", "Мельник", "А.402", {"streams": ["КН-3"]}),
     (3, 2, "BOTH", "ASD", "LEC", "Мельник", "А.402", {"streams": ["КН-3"]}),
@@ -150,19 +197,73 @@ LESSONS = [
     (4, 2, "ODD", "WEB", "LAB", "Бондар", "Б.304", {"subgroups": [("КН-321", "1")]}),
     (4, 2, "EVEN", "WEB", "LAB", "Бондар", "Б.304", {"subgroups": [("КН-321", "2")]}),
     (4, 3, "BOTH", "DM", "PRACT", "Сидоренко", "А.203А", {"groups": ["КН-321"]}),
+    (4, 6, "BOTH", "SEC", "PRACT", "Коваленко", "А.203А", {"groups": ["КН-321"]}),
     # П'ятниця
     (5, 2, "BOTH", "SEC", "LEC", "Мельник", "А.402", {"streams": ["КН-3"]}),
     (5, 3, "ODD", "ALG", "PRACT", "Ткаченко", "Б.101", {"groups": ["КН-321"]}),
+    (5, 7, "BOTH", "WEB", "PRACT", "Бондар", "Б.304", {"groups": ["КН-321"]}),
     # Сусідні групи, щоб аудиторії й викладачі були зайняті не лише в КН-321
     (1, 1, "BOTH", "OS", "PRACT", "Коваленко", "Б.304", {"groups": ["КН-421"]}),
     (2, 1, "BOTH", "WEB", "PRACT", "Бондар", "Б.101", {"groups": ["ПЗ-321"]}),
     (4, 4, "BOTH", "DB", "PRACT", "Сидоренко", "Б.101", {"groups": ["КН-322"]}),
+    # Тестовий тиждень для групи 121 за мотивами фото: предмети, викладачі
+    # й аудиторії зі сканованого аркуша (точна прив'язка до днів у фото
+    # відсутня — ліва частина таблиці обрізана).
+    (1, 1, "BOTH", "CRYPT", "LEC", "Шпатар", "9.410", {"groups": ["121"]}),
+    (1, 2, "BOTH", "MA", "PRACT", "Мартинюк", "А.203А", {"groups": ["121"]}),
+    (1, 3, "BOTH", "PROG", "LAB", "Шпатар", "Б.304", {"groups": ["121"]}),
+    (2, 1, "BOTH", "NET", "LEC", "Костюк", "А.402", {"groups": ["121"]}),
+    (2, 3, "BOTH", "PROG", "PRACT", "Шпатар", "Б.215", {"groups": ["121"]}),
+    (3, 2, "BOTH", "DB", "LEC", "Сидоренко", "А.203А", {"groups": ["121"]}),
+    (3, 4, "BOTH", "ENG", "PRACT", "Гриценко", "А.203А", {"groups": ["121"]}),
+    (4, 1, "BOTH", "CRYPT", "LAB", "Шпатар", "9.410", {"groups": ["121"]}),
+    (4, 3, "BOTH", "SEC", "LEC", "Мельник", "А.402", {"groups": ["121"]}),
+    (5, 1, "BOTH", "MA", "LEC", "Мартинюк", "А.402", {"groups": ["121"]}),
+    (5, 3, "BOTH", "WEB", "PRACT", "Бондар", "Б.304", {"groups": ["121"]}),
+    # Кілька пар для сусідніх груп зі сканованого аркуша, щоб у виборі груп
+    # були не лише порожні картки.
+    (1, 1, "BOTH", "MA", "LEC", "Мартинюк", "А.402", {"groups": ["122"]}),
+    (3, 3, "BOTH", "NET", "LEC", "Костюк", "А.402", {"groups": ["122"]}),
+    (5, 2, "BOTH", "CRYPT", "PRACT", "Шпатар", "9.410", {"groups": ["122"]}),
+    (2, 2, "BOTH", "PROG", "LEC", "Шпатар", "А.203А", {"groups": ["125"]}),
+    (4, 2, "BOTH", "NET", "LAB", "Костюк", "9.310", {"groups": ["125"]}),
+    (5, 4, "BOTH", "DB", "PRACT", "Сидоренко", "А.203А", {"groups": ["125"]}),
+    (1, 4, "BOTH", "PROG", "PRACT", "Шпатар", "Б.215", {"groups": ["126"]}),
+    (3, 1, "BOTH", "CRYPT", "LEC", "Шпатар", "9.410", {"groups": ["126"]}),
+    (4, 4, "BOTH", "MA", "PRACT", "Мартинюк", "А.203А", {"groups": ["126"]}),
+    # Потокова лекція для всього 1 курсу — в Excel об'єднується по горизонталі.
+    (3, 5, "BOTH", "PHYS", "LEC", "Костюк", "А.402", {"streams": ["КН-1"]}),
+    # Різні пари на непарному й парному тижні (дві клітинки в Excel).
+    (2, 4, "ODD", "ALG", "LAB", "Бондар", "Б.215", {"groups": ["121"]}),
+    (2, 4, "EVEN", "OS", "LAB", "Коваленко", "Б.215", {"groups": ["121"]}),
+    # Пара лише на непарному тижні — нижня клітинка порожня.
+    (5, 4, "ODD", "PHYS", "PRACT", "Мартинюк", "9.312", {"groups": ["121"]}),
+    # Лабораторна по підгрупах, що чергуються тижнями.
+    (4, 5, "ODD", "PROG", "LAB", "Шпатар", "Б.304", {"subgroups": [("122", "1")]}),
+    (4, 5, "EVEN", "PROG", "LAB", "Шпатар", "Б.304", {"subgroups": [("122", "2")]}),
+    # Підкафедра (Лабораторія ШІ).
+    (2, 6, "BOTH", "ALG", "LEC", "Олійник", "Б.101", {"groups": ["ШІ-41"]}),
+    (4, 7, "ODD", "PROB", "PRACT", "Олійник", "9.310", {"groups": ["ШІ-41"]}),
+    # Фізико-технічний факультет.
+    (1, 2, "BOTH", "PHYS", "LEC", "Романюк", "9.410", {"streams": ["ФЗ-1"]}),
+    (1, 3, "ODD", "PHYS", "LAB", "Романюк", "9.312", {"groups": ["ФЗ-121"]}),
+    (1, 3, "EVEN", "PHYS", "LAB", "Романюк", "9.312", {"groups": ["ФЗ-122"]}),
+    (2, 2, "BOTH", "MA", "PRACT", "Мартинюк", "9.312", {"groups": ["ФЗ-121"]}),
+    (2, 2, "BOTH", "PROB", "PRACT", "Олійник", "9.310", {"groups": ["ФЗ-122"]}),
+    (3, 1, "BOTH", "PROB", "LEC", "Олійник", "9.310", {"streams": ["ФЗ-1"]}),
+    (4, 3, "BOTH", "ENG", "PRACT", "Гриценко", "9.310", {"streams": ["ФЗ-1"]}),
 ]
 
+# (email, ім'я, роль, тип області, код факультету/кафедри) — ієрархія адміністраторів.
 DEMO_USERS = [
-    ("dispatcher@chnu.edu.ua", "Марина Диспетчер", perm.DISPATCHER),
-    ("teacher@chnu.edu.ua", "Олег Викладач", perm.TEACHER),
-    ("student@chnu.edu.ua", "Софія Студентка", perm.STUDENT),
+    ("chief@chnu.edu.ua", "Головний Адміністратор", perm.CHIEF_ADMIN, None, None),
+    ("fmi.admin@chnu.edu.ua", "Адмін ФМІ", perm.FACULTY_ADMIN, "faculty", "FMI"),
+    ("ftf.admin@chnu.edu.ua", "Адмін ФТФ", perm.FACULTY_ADMIN, "faculty", "FTF"),
+    ("cs.admin@chnu.edu.ua", "Адмін кафедри КН", perm.DEPARTMENT_ADMIN, "department", "CS"),
+    ("ai.admin@chnu.edu.ua", "Адмін лабораторії ШІ", perm.DEPARTMENT_ADMIN, "department", "AI"),
+    ("dispatcher@chnu.edu.ua", "Марина Диспетчер", perm.DISPATCHER, None, None),
+    ("ftf.dispatcher@chnu.edu.ua", "Диспетчер ФТФ", perm.DISPATCHER, "faculty", "FTF"),
+    ("teacher@chnu.edu.ua", "Олег Викладач", perm.TEACHER, None, None),
 ]
 
 
@@ -203,19 +304,25 @@ def get_or_create(db: Session, model, defaults: dict | None = None, **filters):
 
 
 def seed_reference(db: Session) -> dict:
-    faculty = get_or_create(
-        db,
-        Faculty,
-        {"name": "Факультет математики та інформатики", "short_name": "ФМІ"},
-        code="FMI",
-    )
-
-    departments = {
-        code: get_or_create(
-            db, Department, {"name": name, "short_name": short, "faculty_id": faculty.id}, code=code
-        )
-        for code, name, short in DEPARTMENTS
+    faculties = {
+        code: get_or_create(db, Faculty, {"name": name, "short_name": short}, code=code)
+        for code, name, short in FACULTIES
     }
+    faculty = faculties["FMI"]
+
+    departments: dict[str, Department] = {}
+    for code, name, short, faculty_code, parent_code in DEPARTMENTS:
+        departments[code] = get_or_create(
+            db,
+            Department,
+            {
+                "name": name,
+                "short_name": short,
+                "faculty_id": faculties[faculty_code].id,
+                "parent_id": departments[parent_code].id if parent_code else None,
+            },
+            code=code,
+        )
 
     teachers: dict[str, Teacher] = {}
     for last, first, middle, short, degree, position, dept_code in TEACHERS:
@@ -301,15 +408,19 @@ def seed_reference(db: Session) -> dict:
                 db, Subgroup, None, group_id=group.id, name=sub_name
             )
 
-    stream = get_or_create(db, Stream, None, name="КН-3")
-    for group_name in ("КН-321", "КН-322", "КН-323"):
-        get_or_create(
-            db, StreamGroup, None, stream_id=stream.id, group_id=groups[group_name].id
-        )
+    streams: dict[str, Stream] = {}
+    for stream_name, members in STREAMS.items():
+        stream = get_or_create(db, Stream, None, name=stream_name)
+        for group_name in members:
+            get_or_create(
+                db, StreamGroup, None, stream_id=stream.id, group_id=groups[group_name].id
+            )
+        streams[stream_name] = stream
 
     db.commit()
     return {
         "faculty": faculty,
+        "faculties": faculties,
         "departments": departments,
         "teachers": teachers,
         "lesson_types": lesson_types,
@@ -318,7 +429,7 @@ def seed_reference(db: Session) -> dict:
         "pairs": pairs,
         "groups": groups,
         "subgroups": subgroups,
-        "streams": {"КН-3": stream},
+        "streams": streams,
     }
 
 
@@ -402,11 +513,12 @@ def seed_changes(
     if anchor > semester.end_date:
         return 0
 
+    tuesday = _next_weekday(anchor, 2)
     wednesday = _next_weekday(anchor, 3)
     thursday = _next_weekday(anchor, 4)
     friday = _next_weekday(anchor, 5)
     saturday = thursday + timedelta(days=2)
-    if max(wednesday, friday) > semester.end_date:
+    if max(tuesday, wednesday, friday) > semester.end_date:
         return 0
 
     week = calendar_service.week_for_date(semester, wednesday)
@@ -458,6 +570,33 @@ def seed_changes(
             )
         )
 
+    # Додаткова пара (ADD): консультація перед модулем на вільну пару.
+    extra = entries.get((4, 6, "BOTH", "SEC"))
+    if extra is not None:
+        planned.append(
+            ScheduleException(
+                entry_id=extra.id,
+                action=ExceptionAction.ADD,
+                on_date=friday,
+                new_pair_time_id=ref["pairs"][5].id,
+                reason="Консультація перед модульною контрольною",
+            )
+        )
+
+    # Перенесення з передачею іншому викладачеві (MOVE + new_teacher_id).
+    handed = entries.get((2, 5, "BOTH", "ASD"))
+    if handed is not None:
+        planned.append(
+            ScheduleException(
+                entry_id=handed.id,
+                action=ExceptionAction.MOVE,
+                on_date=tuesday,
+                new_pair_time_id=ref["pairs"][6].id,
+                new_teacher_id=ref["teachers"]["Ткаченко"].id,
+                reason="Основний викладач на конференції",
+            )
+        )
+
     for exception in planned:
         exists = db.scalar(
             select(ScheduleException).where(
@@ -486,10 +625,15 @@ def seed_changes(
     return len(planned)
 
 
-def seed_users(db: Session) -> list[str]:
+def seed_users(db: Session, ref: dict) -> list[str]:
     roles = {r.code: r for r in db.scalars(select(Role))}
     created: list[str] = []
-    for email, full_name, role_code in DEMO_USERS:
+    for email, full_name, role_code, scope_type, scope_code in DEMO_USERS:
+        scope_id = None
+        if scope_type == "faculty":
+            scope_id = ref["faculties"][scope_code].id
+        elif scope_type == "department":
+            scope_id = ref["departments"][scope_code].id
         role = roles.get(role_code)
         if role is None:
             continue
@@ -503,7 +647,9 @@ def seed_users(db: Session) -> list[str]:
             )
             db.add(user)
             db.flush()
-            db.add(UserRole(user_id=user.id, role_id=role.id))
+            db.add(
+                UserRole(user_id=user.id, role_id=role.id, scope_type=scope_type, scope_id=scope_id)
+            )
             created.append(email)
     db.commit()
     return created
@@ -512,6 +658,9 @@ def seed_users(db: Session) -> list[str]:
 def main() -> None:
     # Консоль Windows стартує в cp1252 і падає на кириличному виводі.
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+    # Демо-користувачі з відомим паролем не потрапляють у production ні автоматично, ні вручну.
+    if settings.environment.strip().lower() == PRODUCTION:
+        sys.exit("seed_demo заборонено при ENVIRONMENT=production")
     today = date.today()
 
     with SessionLocal() as db:
@@ -519,7 +668,7 @@ def main() -> None:
         semester = seed_calendar(db, today)
         lessons, entries = seed_schedule(db, ref, semester)
         changes = seed_changes(db, ref, semester, entries, today)
-        users = seed_users(db)
+        users = seed_users(db, ref)
 
     print(f"Семестр: {semester.name} ({semester.start_date} — {semester.end_date})")
     print(f"Груп: {len(GROUPS)}, викладачів: {len(TEACHERS)}, занять: {lessons}")
