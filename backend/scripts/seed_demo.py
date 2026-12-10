@@ -254,6 +254,118 @@ LESSONS = [
     (4, 3, "BOTH", "ENG", "PRACT", "Гриценко", "9.310", {"streams": ["ФЗ-1"]}),
 ]
 
+# Автозаповнення: щоб у будь-якої групи був повний тиждень для демонстрації.
+# Навчальний план: (дисципліна, тип, викладачі, які можуть її вести).
+_PLAN_SENIOR = [
+    ("ASD", "LEC", ["Мельник", "Костюк"]),
+    ("DB", "LAB", ["Сидоренко", "Бондар"]),
+    ("SEC", "PRACT", ["Коваленко", "Ткаченко"]),
+    ("WEB", "LAB", ["Бондар", "Шпатар"]),
+    ("OS", "LEC", ["Коваленко", "Костюк"]),
+    ("NET", "PRACT", ["Костюк", "Ткаченко"]),
+    ("ENG", "PRACT", ["Гриценко"]),
+    ("CRYPT", "LEC", ["Шпатар", "Мельник"]),
+    ("ALG", "PRACT", ["Ткаченко", "Олійник"]),
+    ("PROB", "PRACT", ["Олійник", "Мартинюк"]),
+]
+_PLAN_FIRST = [
+    ("MA", "LEC", ["Мартинюк"]),
+    ("PROG", "LAB", ["Шпатар", "Бондар"]),
+    ("DM", "PRACT", ["Сидоренко", "Мартинюк"]),
+    ("ENG", "PRACT", ["Гриценко"]),
+    ("PHYS", "LEC", ["Костюк", "Романюк"]),
+    ("ALG", "PRACT", ["Ткаченко", "Бондар"]),
+    ("SPORT", "ELECT", ["Левчук"]),
+]
+_PLAN_PHYS = [
+    ("PHYS", "LAB", ["Романюк"]),
+    ("MA", "LEC", ["Мартинюк"]),
+    ("PROG", "PRACT", ["Шпатар", "Олійник"]),
+    ("ENG", "PRACT", ["Гриценко"]),
+    ("PROB", "LEC", ["Олійник"]),
+    ("SPORT", "ELECT", ["Левчук"]),
+]
+FILL_PLAN = {
+    "КН-322": _PLAN_SENIOR, "КН-323": _PLAN_SENIOR, "ПЗ-321": _PLAN_SENIOR,
+    "КН-421": _PLAN_SENIOR, "ШІ-41": _PLAN_SENIOR,
+    "121": _PLAN_FIRST, "122": _PLAN_FIRST, "125": _PLAN_FIRST, "126": _PLAN_FIRST,
+    "ФЗ-121": _PLAN_PHYS, "ФЗ-122": _PLAN_PHYS,
+}
+# Аудиторії за типом заняття (у порядку переваги).
+FILL_ROOMS = {
+    "LEC": ["А.402", "Б.101", "9.410"],
+    "LAB": ["Б.215", "Б.304"],
+    "PRACT": ["А.203А", "9.312", "9.310", "Б.101"],
+    "ELECT": ["Зал № 2"],
+}
+# Скільки пар на день (Пн–Пт); зсувається для кожної групи, щоб тижні різнились.
+FILL_DAY_LOAD = [3, 4, 3, 2, 3]
+# Слоти, куди сид змін переносить або додає пари: (день, пара) → викладачі й аудиторії.
+FILL_RESERVED = {
+    (5, 5): {"Коваленко", "А.203А"},
+    (2, 6): {"Ткаченко", "А.402"},
+    (3, 3): {"Коваленко"},
+}
+
+
+def _expand_groups(audience: dict) -> set[str]:
+    names = set(audience.get("groups", []))
+    names.update(group for group, _ in audience.get("subgroups", []))
+    for stream in audience.get("streams", []):
+        names.update(STREAMS[stream])
+    return names
+
+
+def filler_lessons() -> list[tuple]:
+    """Генерує пари для груп із FILL_PLAN без конфліктів груп, викладачів і аудиторій."""
+    busy: set[tuple] = set()
+
+    def parities(parity: str) -> tuple[str, ...]:
+        return ("ODD", "EVEN") if parity == "BOTH" else (parity,)
+
+    for day, pair, parity, _s, _t, teacher, room, audience in LESSONS:
+        for p in parities(parity):
+            busy.add(("t", teacher, day, pair, p))
+            busy.add(("r", room, day, pair, p))
+            for group in _expand_groups(audience):
+                busy.add(("g", group, day, pair, p))
+    for (day, pair), names in FILL_RESERVED.items():
+        for name in names:
+            for p in ("ODD", "EVEN"):
+                busy.add(("t", name, day, pair, p))
+                busy.add(("r", name, day, pair, p))
+
+    def free(kind: str, name: str, day: int, pair: int) -> bool:
+        return all((kind, name, day, pair, p) not in busy for p in ("ODD", "EVEN"))
+
+    result: list[tuple] = []
+    for index, (group, plan) in enumerate(FILL_PLAN.items()):
+        cursor = index * 3
+        for day in range(1, 6):
+            target = FILL_DAY_LOAD[(day - 1 + index) % 5]
+            have = sum(1 for pair in range(1, 8) if not free("g", group, day, pair))
+            first_pair = 1 + (index + day) % 2
+            for pair in range(first_pair, 7):
+                if have >= target:
+                    break
+                if not free("g", group, day, pair):
+                    continue
+                for shift in range(len(plan)):
+                    subject, kind, teachers = plan[(cursor + shift) % len(plan)]
+                    teacher = next((t for t in teachers if free("t", t, day, pair)), None)
+                    room = next((r for r in FILL_ROOMS[kind] if free("r", r, day, pair)), None)
+                    if teacher and room:
+                        break
+                else:
+                    continue
+                cursor += shift + 1
+                for p in ("ODD", "EVEN"):
+                    busy.update({("t", teacher, day, pair, p), ("r", room, day, pair, p),
+                                 ("g", group, day, pair, p)})
+                result.append((day, pair, "BOTH", subject, kind, teacher, room, {"groups": [group]}))
+                have += 1
+    return result
+
 # (email, ім'я, роль, тип області, код факультету/кафедри) — ієрархія адміністраторів.
 DEMO_USERS = [
     ("chief@chnu.edu.ua", "Головний Адміністратор", perm.CHIEF_ADMIN, None, None),
@@ -470,7 +582,10 @@ def seed_schedule(db: Session, ref: dict, semester: Semester) -> tuple[int, dict
     db.flush()
 
     created: dict[tuple, ScheduleEntry] = {}
-    for day, pair, parity, subject_code, type_code, teacher_last, room_number, audience in LESSONS:
+    for day, pair, parity, subject_code, type_code, teacher_last, room_number, audience in [
+        *LESSONS,
+        *filler_lessons(),
+    ]:
         entry = ScheduleEntry(
             semester_id=semester.id,
             subject_id=ref["subjects"][subject_code].id,
@@ -493,7 +608,7 @@ def seed_schedule(db: Session, ref: dict, semester: Semester) -> tuple[int, dict
         ]
         db.add(entry)
         db.flush()
-        created[(day, pair, parity, subject_code)] = entry
+        created.setdefault((day, pair, parity, subject_code), entry)
 
     db.commit()
     return len(created), created
