@@ -165,7 +165,29 @@ def lab_body(item: dict, data: list[dict]) -> str:
         f"<p>У цьому спринті до лабораторної {lab} належать такі пункти. "
         "Кожен відкривається окремою сторінкою.</p>"
     )
-    return note + f'<ol class="ip-lablist">{rows}</ol>'
+    out = note + f'<ol class="ip-lablist">{rows}</ol>'
+
+    # Лаба в чек-листі курсу розкидана по спринтах: показуємо й решту її пунктів,
+    # щоб сторінка будь-якої «Лаби N» давала повну картину.
+    own = {it["id"] for it in related}
+    for n, sprint in enumerate(data):
+        if n == item["sprint"]:
+            continue
+        others = [
+            it for it in sprint["items"]
+            if it.get("lab") == lab and it["id"] not in own and it["kind"] != "lab"
+        ]
+        if not others:
+            continue
+        other_rows = "".join(
+            f'<li><a href="{item_href(it)}">{esc(it["title"])}</a> {status_badge(item_status(it))}</li>'
+            for it in others
+        )
+        out += (
+            f"<h2>Пункти лабораторної {lab} у Спринті {n}</h2>"
+            f'<ol class="ip-lablist">{other_rows}</ol>'
+        )
+    return out
 
 
 # Блоки «потрібно від команди» — робочі нотатки, а не зміст сайту: на сторінки

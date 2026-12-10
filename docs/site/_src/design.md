@@ -1,6 +1,12 @@
 # Дизайн, вайрфрейми та UI kit
 
-**Спринт 2–4 · UI/UX + frontend · версія 1.1 · 11.11.2026**
+**Спринт 2–4 · UI/UX + frontend · версія 1.2 · 09.12.2026**
+
+**Figma-файл:** [«Розклад ЧНУ — Team 5 (дизайн)»](https://www.figma.com/design/jDDlFaW5irn7LmzXvtNLLD). У ньому:
+- [вайрфрейми](https://www.figma.com/design/jDDlFaW5irn7LmzXvtNLLD?node-id=1-3);
+- [UI kit і style guide](https://www.figma.com/design/jDDlFaW5irn7LmzXvtNLLD?node-id=1-4): змінні кольорів, текстові стилі, компоненти з варіантами;
+- [OPA](https://www.figma.com/design/jDDlFaW5irn7LmzXvtNLLD?node-id=1-5);
+- [16 мокапів і клікабельний прототип](https://www.figma.com/design/jDDlFaW5irn7LmzXvtNLLD?node-id=1-6) ([відкрити прототип](https://www.figma.com/proto/jDDlFaW5irn7LmzXvtNLLD?page-id=1%3A6&node-id=1-3609&starting-point-node-id=1%3A3609)).
 
 ## 1. Принципи
 

@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+<link rel="stylesheet" href="../site.css?v=23c1a8dd">
 </head>
 <body class="ip-body">
 <div class="ip-wrap">
@@ -23,7 +23,7 @@
     <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>PM</span></div>
   </header>
   <article class="ip-content prose">
-<p>Follow-up фіксує, як кожне питання інтерв'ю закрито, як це вплинуло на вимоги і хто відповідає за подальші кроки (<a href="s1-02.html">протокол інтерв'ю</a>). Колонка «Відповідь» заповнена з <strong>ТЗ</strong> або з журналу рішень проєкту (<code>_src/communication.md</code>, розділ 4). Кожен рядок позначено джерелом, а статус «за ТЗ» означає, що вимогу закладено в проєкт і її треба підтвердити із замовником.</p>
+<p>Follow-up фіксує, як кожне питання інтерв'ю закрито, як це вплинуло на вимоги і хто відповідає за подальші кроки (<a href="s1-02.html">протокол інтерв'ю</a>). Колонка «Відповідь» заповнена з <strong>ТЗ</strong> або з журналу рішень проєкту (<code>_src/communication.md</code>, розділ 4). Кожен рядок позначено джерелом, а статус «за ТЗ» означає, що відповідь узято з ТЗ замовника і вимогу реалізовано.</p>
 <table>
 <thead>
 <tr>
@@ -39,10 +39,10 @@
 <tr>
 <td>1</td>
 <td>Обсяг даних на старті</td>
-<td>Припущення: демо з 4 кафедр, 10 викладачів, 9 груп, 4 типів занять (<code>communication.md</code>)</td>
-<td>Демо-набір <code>backend/scripts/seed_demo.py</code>; пізніше розширено (2 факультети, 12 груп, 60 занять)</td>
+<td>Припущення команди (<code>communication.md</code>): синтетичний демо-набір</td>
+<td><code>backend/scripts/seed_demo.py</code>: 2 факультети, 6 кафедр, 12 викладачів, 12 груп, 9 аудиторій, 4 типи занять</td>
 <td>БА</td>
-<td>за припущенням, підтвердження — відкрито</td>
+<td>за припущенням команди</td>
 </tr>
 <tr>
 <td>2</td>
@@ -56,7 +56,7 @@
 <td>3</td>
 <td>Час і кількість пар</td>
 <td>За ТЗ (розділи 22, 24): 6 пар, стандартні інтервали; нестандартні часи підтримуються</td>
-<td>Довідник «час пар» (<code>times</code>), нормалізація часу</td>
+<td>Довідник «час пар» (<code>times</code>); у демо 8 пар (08:20–20:40)</td>
 <td>БА</td>
 <td>за ТЗ</td>
 </tr>
@@ -98,7 +98,7 @@
 <td>За ТЗ (розділи 43, 45): одна або кілька груп, Landscape, дворядкова сітка</td>
 <td><code>services/excel_export.py</code>, вибір груп</td>
 <td>БА</td>
-<td>за ТЗ; максимум груп відкрито</td>
+<td>за ТЗ; кількість груп не обмежена (аркуш на групу)</td>
 </tr>
 <tr>
 <td>9</td>
@@ -129,7 +129,7 @@
 <p><strong>Дії після інтерв'ю (з плану):</strong> надіслати замовнику підсумок домовленостей протягом 1 доби; оновити User Roles, Story Map і SMART-цілі.</p>
 <h2>Статус follow-up</h2>
 <ul>
-<li>За ТЗ або журналом рішень: 9 питань (№ 3–11). У № 8 відкритим лишається максимум груп в Excel.</li>
+<li>За ТЗ або журналом рішень: 9 питань (№ 3–11).</li>
 <li>За припущенням команди: 1 питання (№ 1).</li>
 <li>Відкрито: 1 питання (№ 2, зразок реального розкладу).</li>
 </ul>
@@ -144,7 +144,7 @@
   <a class="ip-nav ip-nav--next" href="s1-13.html" rel="next" title="Business Objectives and Success Criteria (SMART)"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Business Objectives and Success Criteria (SMART)</span></a>
 </nav>
 </div>
-<script src="../site.js?v=3c04bb9d"></script>
+<script src="../site.js?v=23c1a8dd"></script>
 
 </body>
 </html>
