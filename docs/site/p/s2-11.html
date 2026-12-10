@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=3c04bb9d">
+<link rel="stylesheet" href="../site.css?v=23c1a8dd">
 </head>
 <body class="ip-body">
 <div class="ip-wrap">
@@ -23,69 +23,78 @@
     <div class="ip-meta"><span class="ip-status ip-status--done">Виконано</span><span>тімлід, команда розробки</span></div>
   </header>
   <article class="ip-content prose">
-<p>Технічні вимоги винесені в документ вимог окремими розділами: нефункціональні вимоги з критеріями і доказами та обмеження технічного стеку. Функціональні вимоги (FR-01…FR-15) — на сторінці <a href="../requirements.html">вимог</a>.</p>
+<p>Технічні вимоги винесені в <a href="../requirements.html#nfr">документ вимог</a> окремим розділом: нефункціональні вимоги з вимірюваним критерієм і доказом, технічний стек, вимоги до API та обмеження розгортання. Функціональні вимоги (FR-01…FR-15) і бізнес-правила (BR-01…BR-08) — у тому ж документі.</p>
 <h2>Нефункціональні вимоги</h2>
 <table>
 <thead>
 <tr>
 <th>ID</th>
 <th>Вимога</th>
-<th>Критерій</th>
+<th>Критерій приймання</th>
 <th>Доказ</th>
+<th>Стан</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>NFR-01</td>
 <td>Продуктивність читання</td>
-<td>кешована відповідь ≤ 300 мс p95 (ціль)</td>
-<td>Redis, ручний прогін</td>
+<td>публічний розклад з кешу: p95 ≤ 300 мс за 100 одночасних запитів</td>
+<td><code>backend/scripts/load_check.py</code>, прогін 09.12.2026: p95 32 мс (10 запитів одночасно), 80–158 мс (50), 146–155 мс (100); 640–750 запитів/с, 0 помилок</td>
+<td>виконано</td>
 </tr>
 <tr>
 <td>NFR-02</td>
 <td>Безпека</td>
-<td>паролі хешуються; JWT; RBAC на бекенді</td>
-<td><code>auth</code>, тести</td>
+<td>паролі лише як bcrypt-хеш; JWT (HS256, 8 год) з відкликанням через <code>token_version</code>; права перевіряє backend; ліміт входу 5 спроб/хв на IP; CSP і заборона фреймів</td>
+<td><code>core/security.py</code>, <code>api/deps.py</code>, <code>frontend/nginx.conf</code>; <code>test_users_api.py</code>, <code>test_scope_routes.py</code></td>
+<td>виконано</td>
 </tr>
 <tr>
 <td>NFR-03</td>
 <td>Коректність календаря</td>
-<td>тижні від старту; ІІ семестр з 1</td>
-<td><code>test_calendar_service.py</code></td>
+<td>тижні рахуються від дати старту семестру; II семестр — з тижня 1; свята закривають день</td>
+<td><code>services/calendar.py</code>; <code>test_calendar_service.py</code></td>
+<td>виконано</td>
 </tr>
 <tr>
 <td>NFR-04</td>
 <td>Надійність</td>
-<td>healthchecks; міграції при старті; дані в томі</td>
-<td>Docker Compose</td>
+<td>healthcheck для <code>web</code>, <code>api</code>, <code>db</code>, <code>cache</code>; міграції при старті; дані в томі; <code>restart: unless-stopped</code>; без Redis API працює напряму з БД</td>
+<td><code>docker-compose.yml</code>, <code>backend/entrypoint.sh</code>, <code>services/cache.py</code></td>
+<td>виконано</td>
 </tr>
 <tr>
 <td>NFR-05</td>
 <td>Сумісність</td>
-<td>сучасні Chrome, Firefox, Safari; мобільні від 360 px</td>
-<td>ручний прогін</td>
+<td>останні версії Chrome, Firefox, Safari; ширина екрана від 360 px без горизонтального скролу</td>
+<td>ручний прогін (Chrome, телефон 390×844)</td>
+<td>виконано</td>
 </tr>
 <tr>
 <td>NFR-06</td>
 <td>Доступність</td>
-<td>контраст, фокус, клавіатура, aria</td>
-<td>UI-перевірка</td>
+<td>контраст тексту, видимий фокус, керування з клавіатури, <code>aria</code>-підписи</td>
+<td>UI-перевірка; повний аудит WCAG не проводився</td>
+<td>частково</td>
 </tr>
 <tr>
 <td>NFR-07</td>
 <td>Підтримуваність</td>
-<td>модульний моноліт, шари, тести</td>
-<td>структура <code>backend/</code></td>
+<td>модульний моноліт: <code>routes</code> → <code>services</code> → <code>models</code>; міграції Alembic; CI на кожен PR</td>
+<td>структура <code>backend/</code>, <code>.github/workflows/ci.yml</code>; 535 тестів backend, 85 frontend</td>
+<td>виконано</td>
 </tr>
 <tr>
 <td>NFR-08</td>
 <td>Локалізація</td>
-<td>українська інтерфейсу, українські дати і тижні</td>
-<td>UI, тести дат</td>
+<td>інтерфейс українською; дати, дні тижня й назви тижнів українською</td>
+<td>інтерфейс і форматування дат у <code>frontend/src</code></td>
+<td>виконано</td>
 </tr>
 </tbody>
 </table>
-<p>NFR-01 — ціль, а не виміряний показник. Навантажувального тестування немає в автоматичному наборі (<code>design.md</code>, розділ 10 фіксує це як обмеження).</p>
+<p>Методика NFR-01: скрипт звертається напряму до API на порту 8000, оминаючи nginx, бо nginx обмежує один IP до 20 запитів/с. Клієнт працює на тій самій машині, що й стек (Docker Desktop, 2 воркери uvicorn), тому результат консервативний.</p>
 <h2>Технічний стек</h2>
 <table>
 <thead>
@@ -96,29 +105,44 @@
 </thead>
 <tbody>
 <tr>
-<td>Бекенд</td>
-<td>FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 17, Redis 7, openpyxl</td>
+<td>Backend</td>
+<td>Python 3.13, FastAPI, SQLAlchemy 2, Alembic, Pydantic, openpyxl, uvicorn (2 воркери)</td>
 </tr>
 <tr>
-<td>Фронтенд</td>
-<td>React, Vite, TypeScript</td>
+<td>Дані</td>
+<td>PostgreSQL 17 — основна база; Redis 7 — лише кеш публічних відповідей</td>
+</tr>
+<tr>
+<td>Frontend</td>
+<td>React 19, TypeScript 7, Vite 8</td>
 </tr>
 <tr>
 <td>Веб-шар</td>
-<td>nginx: статика SPA і проксі <code>/api</code> з лімітами запитів</td>
+<td>nginx: статика SPA, проксі <code>/api</code>, ліміти запитів, заголовки безпеки</td>
 </tr>
 <tr>
 <td>Розгортання</td>
-<td>Docker Compose: <code>web</code>, <code>api</code>, <code>db</code>, <code>cache</code></td>
+<td>Docker Compose: <code>web</code>, <code>api</code>, <code>db</code>, <code>cache</code>; демо-копія на Render</td>
+</tr>
+<tr>
+<td>CI</td>
+<td>GitHub Actions: <code>pytest</code> (backend), <code>tsc</code>, <code>vitest</code>, <code>oxlint</code> (frontend); захищена гілка <code>main</code></td>
 </tr>
 </tbody>
 </table>
-<h2>Технічні обмеження з конфігурацій</h2>
+<h2>Вимоги до API</h2>
+<ul>
+<li>REST, JSON, префікс <code>/api/v1</code>; специфікація OpenAPI генерується автоматично (<code>/docs</code>).</li>
+<li>Публічні <code>GET</code> (розклад, довідники, календар) доступні без входу й кешуються в Redis з версійним ключем. Після будь-якої зміни розкладу версія зростає, тож старий кеш більше не читається.</li>
+<li>Усі змінні операції вимагають JWT у заголовку <code>Authorization: Bearer</code> і права (<code>require_permission</code>) з урахуванням області дії адміністратора (факультет, кафедра).</li>
+<li>Помилки повертаються в єдиному форматі з людським поясненням; конфлікт розкладу — з рівнем <code>ERROR</code> / <code>WARNING</code> і переліком зайнятих ресурсів.</li>
+</ul>
+<h2>Обмеження розгортання</h2>
 <ul>
 <li><code>db</code> (postgres:17-alpine) і <code>cache</code> (redis:7-alpine) не публікують порти назовні. API прив'язаний до <code>127.0.0.1:8000</code>, назовні відкрито лише <code>web</code> на порту 5180.</li>
-<li>Redis використовується лише як кеш: без збереження на диск, <code>maxmemory 128mb</code>, витіснення найстаріших ключів (<code>allkeys-lru</code>).</li>
+<li>Redis — лише кеш: без збереження на диск, <code>maxmemory 128mb</code>, витіснення <code>allkeys-lru</code>.</li>
 <li><code>api</code> при старті чекає БД і застосовує <code>alembic upgrade head</code> (<code>backend/entrypoint.sh</code>).</li>
-<li>У режимі <code>ENVIRONMENT=production</code> застосунок не стартує з секретами за замовчуванням; <code>JWT_SECRET</code> має бути не коротшим за 32 байти.</li>
+<li>У режимі <code>ENVIRONMENT=production</code> застосунок не стартує з секретами за замовчуванням, а <code>JWT_SECRET</code> має бути не коротшим за 32 байти.</li>
 </ul>
   </article>
 </main>
@@ -128,7 +152,7 @@
   <a class="ip-nav ip-nav--next" href="s2-12.html" rel="next" title="Діаграма архітектурних компонентів"><span class="ip-nav__dir">Наступний →</span><span class="ip-nav__title">Діаграма архітектурних компонентів</span></a>
 </nav>
 </div>
-<script src="../site.js?v=3c04bb9d"></script>
+<script src="../site.js?v=23c1a8dd"></script>
 
 </body>
 </html>
