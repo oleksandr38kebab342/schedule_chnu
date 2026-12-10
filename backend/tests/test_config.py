@@ -111,6 +111,29 @@ def test_bootstrap_seeds_demo_only_into_empty_database(
     assert called == ["demo"]
 
 
+def test_bootstrap_refreshes_demo_when_requested(
+    db, monkeypatch: pytest.MonkeyPatch, reference
+) -> None:
+    called: list[str] = []
+    monkeypatch.setattr(bootstrap.seed, "main", lambda: None)
+    monkeypatch.setattr(bootstrap.seed_demo, "main", lambda: called.append("demo"))
+    monkeypatch.setattr(global_settings, "seed_demo", True)
+    monkeypatch.setattr(global_settings, "seed_demo_refresh", True)
+
+    class _Session:
+        def __enter__(self):
+            return db
+
+        def __exit__(self, *_exc) -> bool:
+            return False
+
+    monkeypatch.setattr(bootstrap, "SessionLocal", lambda: _Session())
+
+    # Групи вже є, але SEED_DEMO_REFRESH=1 просить перезаписати розклад.
+    bootstrap.main()
+    assert called == ["demo"]
+
+
 def test_restart_does_not_reset_existing_admin_password(
     db, monkeypatch: pytest.MonkeyPatch
 ) -> None:
