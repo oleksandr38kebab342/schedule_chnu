@@ -4,6 +4,7 @@
 створюється лише якщо його ще немає: повторний старт не змінює його пароль.
 Демо-дані створюються лише тоді, коли ввімкнено SEED_DEMO і в базі ще немає
 жодної групи, тож рестарт контейнера не перезаписує зміни з інтерфейсу.
+SEED_DEMO_REFRESH=1 разово перезаписує демо-розклад (для хостингу без консолі).
 """
 
 from sqlalchemy import func, select
@@ -27,6 +28,9 @@ def main() -> None:
 
     if groups == 0:
         print("Demo data: database is empty — seeding demo schedule…")
+        seed_demo.main()
+    elif settings.seed_demo_refresh:
+        print(f"Demo data: SEED_DEMO_REFRESH=1 — refreshing demo schedule ({groups} groups)…")
         seed_demo.main()
     else:
         print(f"Demo data: {groups} groups already exist — skip seed_demo")
