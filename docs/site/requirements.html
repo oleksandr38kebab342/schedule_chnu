@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=3c04bb9d">
+<link rel="stylesheet" href="site.css?v=23c1a8dd">
 </head>
 <body>
 <a class="skip-link" href="#main">Перейти до змісту</a>
@@ -242,14 +242,14 @@
 <tr>
 <td>NFR-01</td>
 <td>Продуктивність читання</td>
-<td>кешована відповідь ≤ 300 мс p95 (ціль)</td>
-<td>Redis, ручний прогін</td>
+<td>публічний розклад з кешу: p95 ≤ 300 мс за 100 одночасних запитів</td>
+<td><code>scripts/load_check.py</code>: p95 146–158 мс (100 / 50 запитів), 0 помилок</td>
 </tr>
 <tr>
 <td>NFR-02</td>
 <td>Безпека</td>
-<td>паролі хешуються; JWT; RBAC на backend</td>
-<td><code>auth</code>, тести</td>
+<td>bcrypt-хеші; JWT 8 год з відкликанням; права на backend; ліміт входу 5/хв; CSP</td>
+<td><code>core/security.py</code>, <code>nginx.conf</code>, тести</td>
 </tr>
 <tr>
 <td>NFR-03</td>
@@ -260,8 +260,8 @@
 <tr>
 <td>NFR-04</td>
 <td>Надійність</td>
-<td>healthchecks; міграції при старті; дані в томі</td>
-<td>Docker Compose</td>
+<td>healthchecks; міграції при старті; дані в томі; робота без Redis</td>
+<td>Docker Compose, <code>services/cache.py</code></td>
 </tr>
 <tr>
 <td>NFR-05</td>
@@ -272,20 +272,20 @@
 <tr>
 <td>NFR-06</td>
 <td>Доступність</td>
-<td>контраст, фокус, клавіатура, aria</td>
+<td>контраст, фокус, клавіатура, aria (повний аудит WCAG — поза MVP)</td>
 <td>UI-перевірка</td>
 </tr>
 <tr>
 <td>NFR-07</td>
 <td>Підтримуваність</td>
-<td>модульний моноліт, шари, тести</td>
-<td>структура <code>backend/</code></td>
+<td>модульний моноліт, шари, CI на кожен PR</td>
+<td>структура <code>backend/</code>, <code>ci.yml</code></td>
 </tr>
 <tr>
 <td>NFR-08</td>
 <td>Локалізація</td>
 <td>українська UI, українські дати/тижні</td>
-<td>UI, тести дат</td>
+<td>UI</td>
 </tr>
 </tbody>
 </table>
@@ -392,7 +392,7 @@
 </tr>
 </tbody>
 </table>
-<h3>UC-01 — Створити заняття (скорочено)</h3>
+<h3>UC-01 — Створити заняття (основний сценарій)</h3>
 <p><strong>Передумова:</strong> диспетчер увійшов, семестр і довідники завантажені.</p>
 <ol>
 <li>Диспетчер відкриває «Заняття» → «+ Заняття».</li>
@@ -413,6 +413,7 @@
 <li>[x] Документація та демо-дані актуальні.</li>
 </ul>
 <h2>7. Трасування</h2>
+<p>Повні специфікації use case для всіх елементів MVP — у пунктах <a href="p/s3-03.html">s3-03</a> і <a href="p/s4-01.html">s4-01</a>; технічні вимоги детально — у <a href="p/s2-11.html">s2-11</a>; дизайн — у <a href="https://www.figma.com/design/jDDlFaW5irn7LmzXvtNLLD">Figma</a>.</p>
 <p>Детальна матриця «вимога → тест» — у <a href="quality.html#rtm">Quality → RTM</a>.
 Історії та оцінки — у <a href="backlog.html">беклозі</a>.</p>
 </div>
@@ -423,7 +424,7 @@
 </main>
 </div>
 </div>
-<script src="site.js?v=3c04bb9d"></script>
+<script src="site.js?v=23c1a8dd"></script>
 
 </body>
 </html>
